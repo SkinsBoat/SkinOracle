@@ -1,5 +1,5 @@
 import React from "react";
-import { Eye, ShieldAlert, Target } from "lucide-react";
+import { Clock, Eye, ShieldAlert, Target } from "lucide-react";
 import {
   KnowledgeBullets,
   KnowledgeCallout,
@@ -353,6 +353,110 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
           <strong>Order or Trade ID</strong>, the exact item name, and the
           timestamp. Many venues can reverse an untouched purchase. Skin Oracle
           cannot cancel or refund third-party marketplace orders on your behalf.
+        </KnowledgeCallout>
+      </>
+    ),
+  },
+  {
+    id: "stale-listing-freshness",
+    category: "Valuation",
+    title: "Outdated Provider Data Makes Your Buy Ceilings Wrong",
+    summary:
+      "Accepted prices (buy ceilings) are calculated from the listings data your price providers supply across every market. If that data is expired — sold or unavailable items still showing as live — your ceilings drift away from the real market and can lead you into bad buys. Learn to spot stale data and know when not to trust your numbers.",
+    readTime: "3 min read",
+    badgeColor: "#22d3ee",
+    icon: <Clock size={18} style={{ color: "#22d3ee" }} />,
+    content: (
+      <>
+        <KnowledgeCallout tone="warning" title="Stale Data Quietly Poisons Your Ceilings">
+          Your accepted prices are only as good as the listings they were
+          calculated from. When a price provider&apos;s data is out of date — for
+          example sold or unavailable items still sitting in the feed because
+          updates were paused — your buy ceilings get built on supply that no
+          longer exists. Nothing looks broken: the numbers render normally, but
+          they describe a market that has already moved on.
+        </KnowledgeCallout>
+
+        <KnowledgeParagraph>
+          The chain is simple:{" "}
+          <strong>listings data → accepted-price consensus → buy ceilings → your
+          decisions</strong>. If the input is stale, every step after it is wrong.
+          A ceiling that is too high makes you overpay; one that is skewed by
+          phantom listings makes you chase deals that cannot be filled or miss the
+          ones that can. Stale data does not just hide opportunity — it quietly
+          pushes you toward <strong>bad decisions that look justified</strong>.
+        </KnowledgeParagraph>
+
+        <KnowledgeHeading>Where Outdated Data Comes From</KnowledgeHeading>
+        <KnowledgeBullets
+          items={[
+            <>
+              A price provider pauses or delays its updates — for example during
+              maintenance — and keeps returning old listings that look current.
+            </>,
+            <>
+              Items that were sold or delisted linger in a provider&apos;s data
+              long after they are gone, so they still count as available supply.
+            </>,
+            <>
+              One source stops refreshing while the rest keep moving, so the
+              blended market you calculate no longer matches reality.
+            </>,
+          ]}
+        />
+
+        <KnowledgeHeading>How It Shows Up in Your Terminal</KnowledgeHeading>
+        <KnowledgeBullets
+          items={[
+            <>
+              Listings that appear available but cannot be bought when you try to
+              execute.
+            </>,
+            <>
+              Prices that stay frozen — identical for a suspiciously long time —
+              while other markets move.
+            </>,
+            <>
+              Buy ceilings that look attractive but drift far from what you see
+              when you check a live source.
+            </>,
+          ]}
+        />
+
+        <KnowledgeCallout tone="info" title="Why Freshness Is the Whole Game">
+          We calculate on the expectation that listings data reflects the market{" "}
+          <strong>right now</strong> — not hours or days ago. When providers fall
+          behind, the safest move is to treat that data as untrustworthy rather
+          than calculate on it. Fresh, incomplete data beats complete but expired
+          data every time.
+        </KnowledgeCallout>
+
+        <KnowledgeHeading>What to Do</KnowledgeHeading>
+        <KnowledgeStepList
+          steps={[
+            {
+              title: "Watch your data's age",
+              body: "Check when your listings and accepted prices were last updated. If you cannot confirm they are recent, assume they are not.",
+            },
+            {
+              title: "Distrust frozen data",
+              body: "If prices have not moved across a whole market while others are moving, or a provider has been paused, treat its listings as expired until you confirm they are live again.",
+            },
+            {
+              title: "Recalculate after freshness returns",
+              body: "Once updates resume, recalculate accepted prices so your buy ceilings reflect the current market — not the frozen snapshot you were staring at.",
+            },
+            {
+              title: "Sanity-check before you act",
+              body: "Before committing to a deal, verify the item against a live source. A listing that does not exist on the actual market is not a ceiling worth trusting.",
+            },
+          ]}
+        />
+
+        <KnowledgeCallout tone="tip" title="Rule of thumb">
+          If you cannot verify the data is current, assume it is stale. Do not
+          calculate, size, or buy on expired data — it will lead you to wrong
+          decisions that look right.
         </KnowledgeCallout>
       </>
     ),

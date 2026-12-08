@@ -7,6 +7,7 @@ import { setPriceCache, priceCache } from "./oracle.ipc";
 import { SKINSNIPE_LOWEST_PRICES } from "../constants/apiUrls";
 import { saasAxios } from "../services/saasAxios";
 import { trendStore } from "../services/trendStore";
+import { broadcastTrendStoreUpdated } from "./trendEvents";
 import { MarketScanScope } from "../../shared/types/autoRefresh.types";
 import {
   toCanonicalMarketId,
@@ -415,6 +416,7 @@ export async function runSkinsnipeFetchCycle(
 
     // Merge fresh market data into localPriceCache (blocked platforms stripped)
     if (Object.keys(result.cache).length > 0) {
+      const freshCache = stripBlockedListings(result.cache);
       localPriceCache = stripBlockedListings({
         ...localPriceCache,
         ...result.cache,
@@ -424,9 +426,26 @@ export async function runSkinsnipeFetchCycle(
       // Snipe-scope scans are ephemeral execution refreshes over a narrow set
       // of venues; persist trend snapshots only for wide baseline scans.
       if (scope !== "snipe") {
-        trendStore
-          .saveDailySnapshots(localPriceCache)
-          .catch((err) => console.warn("[TrendStore] Auto-snapshot error:", err));
+        // Partial cycles (rate limit, auth failure, network drop, manual
+        // cancel) produce a biased venue mix. Writing them would replace
+        // today's point with a wrong median and carry stale prices forward,
+        // so only a fully completed wide cycle may feed trend history.
+        const completedWideCycle =
+          !result.aborted && result.failedMarkets.length === 0;
+        if (completedWideCycle) {
+          trendStore
+            .saveDailySnapshots(freshCache)
+            .then((res) => {
+              if (res.inserted > 0) broadcastTrendStoreUpdated();
+            })
+            .catch((err) =>
+              console.warn("[TrendStore] Auto-snapshot error:", err),
+            );
+        } else {
+          console.warn(
+            `[TrendStore] Skipping snapshot: wide cycle incomplete (${result.failedMarkets.length} market(s) failed${result.aborted ? ", aborted" : ""}). Live cache updated, trend history left untouched.`,
+          );
+        }
       }
     } else if (!result.criticalError && !result.aborted) {
       lastFetchedAt = new Date();
@@ -554,6 +573,9 @@ ipcMain.handle("market-cache:load-json", async (_, jsonContent: string) => {
       setPriceCache(localPriceCache);
       trendStore
         .saveDailySnapshots(localPriceCache)
+        .then((res) => {
+          if (res.inserted > 0) broadcastTrendStoreUpdated();
+        })
         .catch((err) => console.warn("[TrendStore] Auto-snapshot error:", err));
       broadcastCacheStatus();
       return {
@@ -689,6 +711,9 @@ ipcMain.handle(
         setPriceCache(localPriceCache);
         trendStore
           .saveDailySnapshots(localPriceCache)
+          .then((res) => {
+            if (res.inserted > 0) broadcastTrendStoreUpdated();
+          })
           .catch((err) =>
             console.warn("[TrendStore] Auto-snapshot error:", err),
           );

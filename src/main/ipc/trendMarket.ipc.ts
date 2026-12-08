@@ -2,6 +2,7 @@ import { ipcMain } from 'electron';
 import axios from 'axios';
 import { saasAxios } from '../services/saasAxios';
 import { trendStore } from '../services/trendStore';
+import { broadcastTrendStoreUpdated } from './trendEvents';
 import {
   isRequestHeldError,
   isStorageUnavailableError,
@@ -160,6 +161,7 @@ export function setupTrendMarketIPC() {
       // replace of the local price_snapshots table with the purchased pack.
       const replaceResult =
         await trendStore.replaceWithTrendPackFromUrl(downloadUrl);
+      broadcastTrendStoreUpdated();
 
       return {
         ...res.data,

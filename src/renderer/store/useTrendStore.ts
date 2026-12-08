@@ -36,9 +36,13 @@ function pruneCache(
 const inFlight = new Set<string>();
 const pendingItems = new Set<string>();
 let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+// Bumped whenever the cache is invalidated so responses that started before
+// a trend write cannot repopulate the map with pre-scan history.
+let cacheGeneration = 0;
 
 export const useTrendStore = create<TrendStoreState>((set, get) => {
   const flushBatch = async (days: number = 14) => {
+    bindTrendStoreUpdates();
     if (!window.electronAPI?.trendStore?.getHistoryBatch) {
       pendingItems.clear();
       return;
@@ -50,6 +54,7 @@ export const useTrendStore = create<TrendStoreState>((set, get) => {
     if (itemsToFetch.length === 0) return;
 
     itemsToFetch.forEach((name) => inFlight.add(name));
+    const runGeneration = cacheGeneration;
 
     try {
       // Chunk queries to SQLite in batches of 200 items
@@ -60,6 +65,8 @@ export const useTrendStore = create<TrendStoreState>((set, get) => {
           chunk,
           days,
         );
+        // Discard results that were requested before a trend-store write.
+        if (runGeneration !== cacheGeneration) break;
         if (history && Object.keys(history).length > 0) {
           set((state) => {
             const merged = { ...state.trendHistoryMap, ...history };
@@ -119,6 +126,7 @@ export const useTrendStore = create<TrendStoreState>((set, get) => {
     },
 
     clearCache: () => {
+      cacheGeneration++;
       inFlight.clear();
       pendingItems.clear();
       if (debounceTimer) clearTimeout(debounceTimer);
@@ -127,3 +135,20 @@ export const useTrendStore = create<TrendStoreState>((set, get) => {
     },
   };
 });
+
+// Main broadcasts "trend-store:updated" after every successful write (baseline
+// scan, stream, seed, clear, pack replace). Drop cached history so charts
+// re-read the SQLite series instead of freezing on the first snapshot.
+let trendUpdatesBound = false;
+function bindTrendStoreUpdates(): void {
+  if (trendUpdatesBound) return;
+  if (typeof window === "undefined") return;
+  const api = window.electronAPI;
+  if (!api?.trendStore?.onUpdated) return;
+  trendUpdatesBound = true;
+  api.trendStore.onUpdated(() => {
+    useTrendStore.getState().clearCache();
+  });
+}
+
+bindTrendStoreUpdates();

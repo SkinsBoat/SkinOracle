@@ -252,6 +252,13 @@ contextBridge.exposeInMainWorld("electronAPI", {
       safeInvoke<string | null>("trend-store:get-simulated-date"),
     getDbPath: () => safeInvoke<string>("trend-store:get-db-path"),
     revealInFolder: () => safeInvoke<boolean>("trend-store:reveal-in-folder"),
+    onUpdated: (callback: () => void) => {
+      const subscription = () => callback();
+      ipcRenderer.on("trend-store:updated", subscription);
+      return () => {
+        ipcRenderer.removeListener("trend-store:updated", subscription);
+      };
+    },
   },
 
   // ── CSFloat (buy orders & listings fired directly from user's device) ──

@@ -224,6 +224,7 @@ export interface ElectronAPI {
     getSimulatedDate: () => Promise<string | null>;
     getDbPath: () => Promise<string>;
     revealInFolder: () => Promise<boolean>;
+    onUpdated: (callback: () => void) => () => void;
   };
   csfloat: {
     getMe: () => Promise<any>;

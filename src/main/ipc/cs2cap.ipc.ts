@@ -6,6 +6,7 @@ import { Readable } from "stream";
 import { secureGet, STORAGE_KEYS } from "../../storage/secure-store";
 import { setLocalPriceCache } from "./skinsnipe.ipc";
 import { trendStore } from "../services/trendStore";
+import { broadcastTrendStoreUpdated } from "./trendEvents";
 import { Cs2CapStreamProgress, Cs2CapFetchResult } from "../../shared/types";
 import { MarketScanScope } from "../../shared/types/autoRefresh.types";
 import {
@@ -268,9 +269,14 @@ export async function runCs2CapStreamCycle(
       // Snipe-scope streams are ephemeral execution refreshes; only wide
       // baseline streams should feed historical trend snapshots.
       if (options?.scope !== "snipe") {
-        trendStore.saveDailySnapshots(cache).catch((err) => {
-          console.warn("[TrendStore] CS2Cap Auto-snapshot error:", err);
-        });
+        trendStore
+          .saveDailySnapshots(cache)
+          .then((res) => {
+            if (res.inserted > 0) broadcastTrendStoreUpdated();
+          })
+          .catch((err) => {
+            console.warn("[TrendStore] CS2Cap Auto-snapshot error:", err);
+          });
       }
     }
 

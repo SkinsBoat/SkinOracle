@@ -5,6 +5,7 @@ import * as zlib from "zlib";
 import { saasAxios, oracleAxios } from "../services/saasAxios";
 
 import { trendStore, TREND_RETENTION_DAYS } from "../services/trendStore";
+import { broadcastTrendStoreUpdated } from "./trendEvents";
 import {
   OracleStrategyProfile,
   NexusStrategyProfile,
@@ -274,15 +275,23 @@ ipcMain.handle("trend-store:get-stats", async () => {
 });
 
 ipcMain.handle("trend-store:prune", async (_, retentionDays?: number) => {
-  return trendStore.pruneOldSnapshots(retentionDays || TREND_RETENTION_DAYS);
+  const removed = await trendStore.pruneOldSnapshots(
+    retentionDays || TREND_RETENTION_DAYS,
+  );
+  if (removed > 0) broadcastTrendStoreUpdated();
+  return removed;
 });
 
 ipcMain.handle("trend-store:seed-mock-history", async (_, days?: number) => {
-  return trendStore.seedMockHistory(priceCache, days || 14);
+  const res = await trendStore.seedMockHistory(priceCache, days || 14);
+  broadcastTrendStoreUpdated();
+  return res;
 });
 
 ipcMain.handle("trend-store:clear", async () => {
-  return trendStore.clearAllSnapshots();
+  const cleared = await trendStore.clearAllSnapshots();
+  broadcastTrendStoreUpdated();
+  return cleared;
 });
 
 ipcMain.handle("trend-store:repair", async () => {
@@ -293,6 +302,7 @@ ipcMain.handle(
   "trend-store:set-simulated-date",
   async (_, date: string | null) => {
     trendStore.setSimulatedDate(date);
+    broadcastTrendStoreUpdated();
     return trendStore.getSimulatedDate();
   },
 );

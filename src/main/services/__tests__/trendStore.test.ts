@@ -108,6 +108,32 @@ describe("TrendStore SQLite Service", () => {
     expect(akTrend.overallAverages[1]).toBeCloseTo(13.05, 1);
   });
 
+  it("replaces the same day's point when a later scan runs (no first-snapshot freeze)", async () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const item = "AK-47 | Redline (Field-Tested)";
+
+    await store.saveDailySnapshots(
+      {
+        [item]: { n: item, l: [{ m: "csfloat", p: 10.0 }] },
+      },
+      today,
+    );
+    await store.saveDailySnapshots(
+      {
+        [item]: { n: item, l: [{ m: "csfloat", p: 20.0 }] },
+      },
+      today,
+    );
+
+    const stats = await store.getStats();
+    expect(stats.daysCount).toBe(1);
+    expect(stats.totalSnapshots).toBe(1);
+
+    const trends = await store.getTrendHistoryBatch([item], 14);
+    expect(trends[item].labels).toEqual([today]);
+    expect(trends[item].overallAverages[0]).toBeCloseTo(20.0, 2);
+  });
+
   it("prunes old snapshots outside the retention window", async () => {
     const cache = {
       "Item A": { l: [{ m: "csfloat", p: 10.0 }] },
