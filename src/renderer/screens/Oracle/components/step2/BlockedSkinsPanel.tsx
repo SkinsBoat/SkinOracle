@@ -1,5 +1,5 @@
+import { Ban, Shield, Trash2, X } from "lucide-react";
 import React from "react";
-import { Ban, X, Trash2, Shield } from "lucide-react";
 import { extractBaseName } from "../../utils/oracleUtils";
 
 interface BlockedSkinsPanelProps {
@@ -44,7 +44,8 @@ export const BlockedSkinsPanel: React.FC<BlockedSkinsPanelProps> = ({
           Blocked Skins
           {blockedSkins.length > 0 && (
             <span style={styles.countBadge}>
-              {blockedSkins.length} pattern{blockedSkins.length !== 1 ? "s" : ""} blocked
+              {blockedSkins.length} pattern
+              {blockedSkins.length !== 1 ? "s" : ""} blocked
             </span>
           )}
         </div>
@@ -104,7 +105,11 @@ export const BlockedSkinsPanel: React.FC<BlockedSkinsPanelProps> = ({
       {blockedSkins.length > 0 ? (
         <div style={styles.chipGrid}>
           {blockedSkins.map((name) => (
-            <div key={name} style={styles.chip} title={`Blocks all variants of: ${name}`}>
+            <div
+              key={name}
+              style={styles.chip}
+              title={`Blocks all variants of: ${name}`}
+            >
               <Ban size={10} style={styles.chipIcon} />
               <span style={styles.chipText}>{name}</span>
               <button

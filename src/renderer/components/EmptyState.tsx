@@ -7,7 +7,12 @@ interface EmptyStateProps {
   action?: { label: string; onClick: () => void };
 }
 
-export default function EmptyState({ icon, title, description, action }: EmptyStateProps) {
+export default function EmptyState({
+  icon,
+  title,
+  description,
+  action,
+}: EmptyStateProps) {
   return (
     <div style={styles.container}>
       <div style={styles.icon}>{icon}</div>

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const { saveDailySnapshots, axiosGet } = vi.hoisted(() => ({
   saveDailySnapshots: vi.fn(),
@@ -39,7 +39,9 @@ const MARKET_B = "dmarket";
 
 function listingSuccess(price: number) {
   return {
-    data: [{ n: "AK-47 | Redline (Field-Tested)", l: [{ m: MARKET_A, p: price }] }],
+    data: [
+      { n: "AK-47 | Redline (Field-Tested)", l: [{ m: MARKET_A, p: price }] },
+    ],
   };
 }
 
@@ -62,7 +64,10 @@ describe("Skinsnipe wide-cycle trend persistence gating", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     saveDailySnapshots.mockReset();
-    saveDailySnapshots.mockResolvedValue({ inserted: 1, snapshotDate: "2026-01-01" });
+    saveDailySnapshots.mockResolvedValue({
+      inserted: 1,
+      snapshotDate: "2026-01-01",
+    });
     axiosGet.mockReset();
   });
 
@@ -102,7 +107,9 @@ describe("Skinsnipe wide-cycle trend persistence gating", () => {
     saveDailySnapshots.mockClear();
     axiosGet.mockReset();
     axiosGet.mockResolvedValue({
-      data: [{ n: "AWP | Asiimov (Field-Tested)", l: [{ m: MARKET_A, p: 50 }] }],
+      data: [
+        { n: "AWP | Asiimov (Field-Tested)", l: [{ m: MARKET_A, p: 50 }] },
+      ],
     });
 
     await runCycle();

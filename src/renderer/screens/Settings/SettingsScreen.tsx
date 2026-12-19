@@ -1,21 +1,28 @@
-import React, { useState, useEffect } from "react";
+import {
+  Ban,
+  Bell,
+  Clock,
+  Cpu,
+  Database,
+  KeyRound,
+  Settings,
+  Sliders,
+  Star,
+} from "lucide-react";
+import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Settings, KeyRound, Database, Cpu, Ban, Bell, Clock, Sliders, Star } from "lucide-react";
-import { ApiKeysSection } from "./components/ApiKeysSection";
-import { NotificationsSection } from "./components/NotificationsSection";
-import { DataFreshnessSection } from "./components/DataFreshnessSection";
-import { DatabaseStorageSection } from "./components/DatabaseStorageSection";
-import { SystemDiagnosticsSection } from "./components/SystemDiagnosticsSection";
-import { BlockedSkinsSection } from "./components/BlockedSkinsSection";
-import { FavoriteSkinsSection } from "./components/FavoriteSkinsSection";
-import { AdvancedToolsSection } from "./components/AdvancedToolsSection";
 import { useOracleStore } from "../../store/useOracleStore";
+import { AdvancedToolsSection } from "./components/AdvancedToolsSection";
+import { ApiKeysSection } from "./components/ApiKeysSection";
+import { BlockedSkinsSection } from "./components/BlockedSkinsSection";
+import { DatabaseStorageSection } from "./components/DatabaseStorageSection";
+import { DataFreshnessSection } from "./components/DataFreshnessSection";
+import { FavoriteSkinsSection } from "./components/FavoriteSkinsSection";
+import { NotificationsSection } from "./components/NotificationsSection";
+import { SystemDiagnosticsSection } from "./components/SystemDiagnosticsSection";
 
 export type SettingsTabId =
-  | "api-keys"
-  | "notifications"
-  | "data-storage"
-  | "diagnostics";
+  "api-keys" | "notifications" | "data-storage" | "diagnostics";
 
 export type SettingsSubTabId =
   | "data-freshness"
@@ -79,7 +86,9 @@ function resolveTab(raw: string | null): {
 export default function SettingsScreen() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialResolved = resolveTab(searchParams.get("tab"));
-  const [activeTab, setActiveTab] = useState<SettingsTabId>(initialResolved.tab);
+  const [activeTab, setActiveTab] = useState<SettingsTabId>(
+    initialResolved.tab,
+  );
 
   const initialSub =
     (searchParams.get("sub") as SettingsSubTabId | null) ||
@@ -178,9 +187,12 @@ export default function SettingsScreen() {
             <Settings size={22} style={{ color: "var(--so-primary)" }} />
           </div>
           <div>
-            <h1 style={styles.pageTitle}>Settings &amp; System Configuration</h1>
+            <h1 style={styles.pageTitle}>
+              Settings &amp; System Configuration
+            </h1>
             <p style={styles.pageSubtitle}>
-              Configure local market data keys, manage embedded SQLite trend storage, and review environment diagnostics.
+              Configure local market data keys, manage embedded SQLite trend
+              storage, and review environment diagnostics.
             </p>
           </div>
         </div>
@@ -197,7 +209,8 @@ export default function SettingsScreen() {
                 style={getTabButtonStyle(isActive)}
                 onMouseEnter={(e) => {
                   if (!isActive) {
-                    e.currentTarget.style.backgroundColor = "var(--so-surface-card-hover)";
+                    e.currentTarget.style.backgroundColor =
+                      "var(--so-surface-card-hover)";
                     e.currentTarget.style.color = "var(--so-text-primary)";
                   }
                 }}
@@ -246,7 +259,8 @@ export default function SettingsScreen() {
                     onMouseLeave={(e) => {
                       if (!isActive) {
                         e.currentTarget.style.backgroundColor = "transparent";
-                        e.currentTarget.style.color = "var(--so-text-secondary)";
+                        e.currentTarget.style.color =
+                          "var(--so-text-secondary)";
                       }
                     }}
                   >
@@ -306,7 +320,9 @@ function getTabBadgeStyle(isActive: boolean): React.CSSProperties {
     fontWeight: 800,
     padding: "1px 6px",
     borderRadius: "4px",
-    backgroundColor: isActive ? "rgba(255, 255, 255, 0.2)" : "rgba(168, 85, 247, 0.15)",
+    backgroundColor: isActive
+      ? "rgba(255, 255, 255, 0.2)"
+      : "rgba(168, 85, 247, 0.15)",
     color: isActive ? "#ffffff" : "#c084fc",
     border: isActive ? "none" : "1px solid rgba(168, 85, 247, 0.3)",
     textTransform: "uppercase",
@@ -343,7 +359,9 @@ function getSubTabBadgeStyle(isActive: boolean): React.CSSProperties {
       ? "rgba(59, 130, 246, 0.2)"
       : "rgba(255, 255, 255, 0.06)",
     color: isActive ? "#93c5fd" : "var(--so-text-muted)",
-    border: isActive ? "1px solid rgba(96, 165, 250, 0.4)" : "1px solid transparent",
+    border: isActive
+      ? "1px solid rgba(96, 165, 250, 0.4)"
+      : "1px solid transparent",
     textTransform: "uppercase",
   };
 }

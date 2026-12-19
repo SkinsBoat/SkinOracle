@@ -1,32 +1,32 @@
-import React from "react";
 import {
-  Loader2,
-  Check,
   AlertCircle,
-  Zap,
+  Check,
   Database,
   Info,
+  Loader2,
   Square,
+  Zap,
 } from "lucide-react";
+import React from "react";
 import { cs2capLogo } from "../../../../../../assets/images";
-import { CS2CAP_PROVIDERS } from "../../../../../shared/cs2capProviders";
 import { isTradeMarket } from "../../../../../shared/canonicalMarkets";
-import {
-  MarketSelectionChip,
-  MarketSelectionToolbar,
-  MarketScopeToggle,
-  CacheStatusInfo,
-} from "./Step1Common";
-import { step1Styles } from "./step1Styles";
-import {
-  getStreamLiveButtonStyle,
-  getStreamingMeterStyle,
-  getStreamingMeterStatusStyle,
-} from "./step1Styles";
+import { CS2CAP_PROVIDERS } from "../../../../../shared/cs2capProviders";
 import {
   MarketScope,
   MarketScopePresets,
 } from "../../../../store/useOracleStore";
+import {
+  CacheStatusInfo,
+  MarketScopeToggle,
+  MarketSelectionChip,
+  MarketSelectionToolbar,
+} from "./Step1Common";
+import {
+  getStreamingMeterStatusStyle,
+  getStreamingMeterStyle,
+  getStreamLiveButtonStyle,
+  step1Styles,
+} from "./step1Styles";
 import { Step1CacheStatus } from "./types";
 
 export interface Cs2capProviderPanelProps {
@@ -103,7 +103,10 @@ export const Cs2capProviderPanel: React.FC<Cs2capProviderPanelProps> = ({
               style={step1Styles.providerHeaderLogo}
             />
             <h2 style={step1Styles.providerHeaderTitle}>CS2Cap</h2>
-            <span className="badge badge-cyan" style={step1Styles.cs2capLiveBadge}>
+            <span
+              className="badge badge-cyan"
+              style={step1Styles.cs2capLiveBadge}
+            >
               Live Stream
             </span>
           </div>
@@ -188,11 +191,17 @@ export const Cs2capProviderPanel: React.FC<Cs2capProviderPanelProps> = ({
             <Database size={16} style={step1Styles.cyanIcon} /> CS2Cap Streaming
             Pipeline
             {hasCs2capKey ? (
-              <span className="badge badge-success" style={step1Styles.badgeSmall}>
+              <span
+                className="badge badge-success"
+                style={step1Styles.badgeSmall}
+              >
                 PRO / QUANT ACTIVE
               </span>
             ) : (
-              <span className="badge badge-warning" style={step1Styles.badgeSmall}>
+              <span
+                className="badge badge-warning"
+                style={step1Styles.badgeSmall}
+              >
                 API KEY REQUIRED
               </span>
             )}
@@ -217,9 +226,7 @@ export const Cs2capProviderPanel: React.FC<Cs2capProviderPanelProps> = ({
                   !hasCs2capKey || cacheStatus.isFetching || isBatchEvaluating
                 }
                 style={getStreamLiveButtonStyle(
-                  !hasCs2capKey ||
-                    cacheStatus.isFetching ||
-                    isBatchEvaluating,
+                  !hasCs2capKey || cacheStatus.isFetching || isBatchEvaluating,
                 )}
               >
                 <Zap size={15} /> Stream Live Prices Snapshot
@@ -238,7 +245,9 @@ export const Cs2capProviderPanel: React.FC<Cs2capProviderPanelProps> = ({
 
         {/* Active Streaming Meter */}
         {cs2capProgress && (
-          <div style={getStreamingMeterStyle(cs2capProgress.status === "error")}>
+          <div
+            style={getStreamingMeterStyle(cs2capProgress.status === "error")}
+          >
             <div style={step1Styles.streamingMeterHeader}>
               <div
                 style={getStreamingMeterStatusStyle(

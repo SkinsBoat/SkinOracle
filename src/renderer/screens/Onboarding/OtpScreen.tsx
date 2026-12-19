@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { ArrowLeft, KeyRound, RotateCcw } from "lucide-react";
+import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { KeyRound, ArrowLeft, RotateCcw } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { oracleLogo, skinsBoatLogo } from "../../../../assets/images";
 
 interface Props {
@@ -163,7 +163,10 @@ export default function OtpScreen({ onSuccess }: Props) {
               onClick={handleResendCode}
               style={styles.actionBtn}
             >
-              <RotateCcw size={13} className={resending ? "animate-spin" : ""} />
+              <RotateCcw
+                size={13}
+                className={resending ? "animate-spin" : ""}
+              />
               {cooldown > 0 ? `Resend code (${cooldown}s)` : "Resend code"}
             </button>
 

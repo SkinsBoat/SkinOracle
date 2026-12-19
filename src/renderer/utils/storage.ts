@@ -47,9 +47,9 @@ export function setPersistedThreshold(
 }
 
 export const STORAGE_KEYS = {
-  CSFLOAT_STALL_URL: 'so_seller_csfloat_stall_url',
-  DMARKET_STORE_URL: 'so_seller_dmarket_store_url',
-  STORE_LINKS: 'so_seller_store_links',
+  CSFLOAT_STALL_URL: "so_seller_csfloat_stall_url",
+  DMARKET_STORE_URL: "so_seller_dmarket_store_url",
+  STORE_LINKS: "so_seller_store_links",
 } as const;
 
 // ─────────────────────────────────────────────────────────────────
@@ -74,18 +74,23 @@ export interface StoreLink {
 function generateStoreLinkId(): string {
   try {
     const uuid = (globalThis as any)?.crypto?.randomUUID;
-    if (typeof uuid === 'function') return uuid.call((globalThis as any).crypto);
+    if (typeof uuid === "function")
+      return uuid.call((globalThis as any).crypto);
   } catch {}
   return `store_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 }
 
 function normalizeMarketplace(marketplace: string): string {
-  const norm = (marketplace || '').trim().toLowerCase();
-  if (norm.includes('csfloat') || norm.includes('csgofloat') || norm === 'cs_float') {
-    return 'csfloat';
+  const norm = (marketplace || "").trim().toLowerCase();
+  if (
+    norm.includes("csfloat") ||
+    norm.includes("csgofloat") ||
+    norm === "cs_float"
+  ) {
+    return "csfloat";
   }
-  if (norm.includes('dmarket')) return 'dmarket';
-  if (norm.includes('skinscom')) return 'skinscom';
+  if (norm.includes("dmarket")) return "dmarket";
+  if (norm.includes("skinscom")) return "skinscom";
   return norm;
 }
 
@@ -99,12 +104,12 @@ export function getStoreLinks(): StoreLink[] {
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
     return parsed
-      .filter((entry) => entry && typeof entry === 'object' && entry.url)
+      .filter((entry) => entry && typeof entry === "object" && entry.url)
       .map((entry) => ({
         id: String(entry.id || generateStoreLinkId()),
-        marketplace: normalizeMarketplace(String(entry.marketplace || '')),
-        label: String(entry.label || ''),
-        url: String(entry.url || '').trim(),
+        marketplace: normalizeMarketplace(String(entry.marketplace || "")),
+        label: String(entry.label || ""),
+        url: String(entry.url || "").trim(),
         isDefault: Boolean(entry.isDefault),
       }))
       .filter((entry) => entry.url.length > 0);
@@ -138,7 +143,9 @@ function ensureSingleDefaultPerMarket(links: StoreLink[]): StoreLink[] {
     result.unshift(link);
   }
   // Guarantee each marketplace that has links also has a default.
-  const defaulted = new Set(result.filter((l) => l.isDefault).map((l) => l.marketplace));
+  const defaulted = new Set(
+    result.filter((l) => l.isDefault).map((l) => l.marketplace),
+  );
   for (const link of result) {
     if (!defaulted.has(link.marketplace)) {
       link.isDefault = true;
@@ -158,7 +165,7 @@ export interface StoreLinkInput {
 /** Add a new seller store link and return the persisted record. */
 export function addStoreLink(input: StoreLinkInput): StoreLink {
   const marketplace = normalizeMarketplace(input.marketplace);
-  const url = (input.url || '').trim();
+  const url = (input.url || "").trim();
   let links = getStoreLinks();
 
   const hasDefaultForMarket = links.some(
@@ -167,13 +174,15 @@ export function addStoreLink(input: StoreLinkInput): StoreLink {
   const link: StoreLink = {
     id: generateStoreLinkId(),
     marketplace,
-    label: (input.label || '').trim(),
+    label: (input.label || "").trim(),
     url,
     isDefault: input.isDefault ?? !hasDefaultForMarket,
   };
 
   links = links.map((l) =>
-    link.isDefault && l.marketplace === marketplace ? { ...l, isDefault: false } : l,
+    link.isDefault && l.marketplace === marketplace
+      ? { ...l, isDefault: false }
+      : l,
   );
   links.push(link);
   links = ensureSingleDefaultPerMarket(links);
@@ -184,7 +193,7 @@ export function addStoreLink(input: StoreLinkInput): StoreLink {
 /** Update mutable fields of an existing store link. */
 export function updateStoreLink(
   id: string,
-  patch: Partial<Omit<StoreLink, 'id'>>,
+  patch: Partial<Omit<StoreLink, "id">>,
 ): StoreLink | null {
   let updated: StoreLink | null = null;
   let links = getStoreLinks().map((link) => {
@@ -196,7 +205,8 @@ export function updateStoreLink(
         patch.marketplace !== undefined
           ? normalizeMarketplace(patch.marketplace)
           : link.marketplace,
-      label: patch.label !== undefined ? String(patch.label).trim() : link.label,
+      label:
+        patch.label !== undefined ? String(patch.label).trim() : link.label,
       url: patch.url !== undefined ? String(patch.url).trim() : link.url,
     };
     updated = next;
@@ -264,13 +274,13 @@ export function getSavedStoreUrl(marketplace: string): string {
   if (fromRegistry?.url) return fromRegistry.url;
 
   const norm = normalizeMarketplace(marketplace);
-  if (norm === 'csfloat') {
-    return safeGetItem(STORAGE_KEYS.CSFLOAT_STALL_URL) || '';
+  if (norm === "csfloat") {
+    return safeGetItem(STORAGE_KEYS.CSFLOAT_STALL_URL) || "";
   }
-  if (norm === 'dmarket') {
-    return safeGetItem(STORAGE_KEYS.DMARKET_STORE_URL) || '';
+  if (norm === "dmarket") {
+    return safeGetItem(STORAGE_KEYS.DMARKET_STORE_URL) || "";
   }
-  return '';
+  return "";
 }
 
 /**
@@ -281,12 +291,12 @@ export function getSavedStoreUrl(marketplace: string): string {
  */
 export function setSavedStoreUrl(marketplace: string, url: string): void {
   const norm = normalizeMarketplace(marketplace);
-  const trimmed = (url || '').trim();
+  const trimmed = (url || "").trim();
   if (!norm || !trimmed) return;
 
-  if (norm === 'csfloat') {
+  if (norm === "csfloat") {
     safeSetItem(STORAGE_KEYS.CSFLOAT_STALL_URL, trimmed);
-  } else if (norm === 'dmarket') {
+  } else if (norm === "dmarket") {
     safeSetItem(STORAGE_KEYS.DMARKET_STORE_URL, trimmed);
   }
 
@@ -303,12 +313,11 @@ export function setSavedStoreUrl(marketplace: string, url: string): void {
  * Helper to extract wear abbreviation (FN, MW, FT, WW, BS) from item market hash name.
  */
 export function extractWearFromName(name: string): string {
-  if (!name) return 'FT';
-  if (name.includes('(Factory New)')) return 'FN';
-  if (name.includes('(Minimal Wear)')) return 'MW';
-  if (name.includes('(Field-Tested)')) return 'FT';
-  if (name.includes('(Well-Worn)')) return 'WW';
-  if (name.includes('(Battle-Scarred)')) return 'BS';
-  return 'FT';
+  if (!name) return "FT";
+  if (name.includes("(Factory New)")) return "FN";
+  if (name.includes("(Minimal Wear)")) return "MW";
+  if (name.includes("(Field-Tested)")) return "FT";
+  if (name.includes("(Well-Worn)")) return "WW";
+  if (name.includes("(Battle-Scarred)")) return "BS";
+  return "FT";
 }
-

@@ -1,6 +1,6 @@
 import toast from "react-hot-toast";
-import { soundService } from "./soundService";
 import { useNotificationStore } from "../store/useNotificationStore";
+import { soundService } from "./soundService";
 
 export interface NotificationPayload {
   title: string;
@@ -75,7 +75,9 @@ class NotificationManager {
   /**
    * Dispatches deal alerts with automatic deduplication (alert ONLY on genuinely new listings)
    */
-  public notifyNewDeals(deals: Array<{ id: string; name: string; price?: number }>) {
+  public notifyNewDeals(
+    deals: Array<{ id: string; name: string; price?: number }>,
+  ) {
     const {
       soundEnabled,
       soundVolume,
@@ -119,7 +121,8 @@ class NotificationManager {
 
     const count = novelDeals.length;
     const firstDeal = novelDeals[0];
-    const title = count === 1 ? "Target Match Detected" : `${count} New Target Matches`;
+    const title =
+      count === 1 ? "Target Match Detected" : `${count} New Target Matches`;
     const body =
       count === 1
         ? `${firstDeal.name}${firstDeal.price ? ` - $${firstDeal.price.toFixed(2)}` : ""}`
@@ -190,7 +193,8 @@ class NotificationManager {
     }
 
     // Deliver OS Desktop Banner
-    const shouldShowOS = options.showOSNotification !== false && desktopNotificationsEnabled;
+    const shouldShowOS =
+      options.showOSNotification !== false && desktopNotificationsEnabled;
     if (shouldShowOS) {
       const isWindowHidden = document.hidden || !document.hasFocus();
       if (!onlyNotifyInBackground || isWindowHidden) {

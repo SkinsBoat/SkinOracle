@@ -1,23 +1,26 @@
-import React, { useState, useEffect, useMemo, useRef } from "react";
-import toast from "react-hot-toast";
 import { AlertTriangle, Loader2, Target } from "lucide-react";
-import { DmarketTargetItem, AcceptedPriceInfo } from "../../../../../shared/types";
-import { TargetAnalysis } from "../../dmarket-utils";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import toast from "react-hot-toast";
+import {
+  AcceptedPriceInfo,
+  DmarketTargetItem,
+} from "../../../../../shared/types";
 import {
   getPersistedThreshold,
   setPersistedThreshold,
 } from "../../../../utils/storage";
-import {
-  TargetTabProps,
-  FilterAction,
-  calculateTargetDrift,
-  isAdvancedTarget,
-  getTargetHoldInfo,
-} from "./types";
-import { TargetToolbar } from "./components/TargetToolbar";
+import { TargetAnalysis } from "../../dmarket-utils";
+import { TargetBatchBar } from "./components/TargetBatchBar";
 import { TargetCard } from "./components/TargetCard";
 import { TargetHistoryView } from "./components/TargetHistoryView";
-import { TargetBatchBar } from "./components/TargetBatchBar";
+import { TargetToolbar } from "./components/TargetToolbar";
+import {
+  calculateTargetDrift,
+  FilterAction,
+  getTargetHoldInfo,
+  isAdvancedTarget,
+  TargetTabProps,
+} from "./types";
 
 export type { TargetTabProps };
 
@@ -582,19 +585,21 @@ export const TargetTab: React.FC<TargetTabProps> = ({
     // 2. Delete unmatched targets if option checked
     if (deleteUnmatched && unmatchedTargets.length > 0) {
       const unmatchedIds = unmatchedTargets.map((t) => t.targetId);
-      toast.loading(
-        `Deleting ${unmatchedIds.length} unmatched target(s)...`,
-        { id: toastId },
-      );
+      toast.loading(`Deleting ${unmatchedIds.length} unmatched target(s)...`, {
+        id: toastId,
+      });
 
       if (window.electronAPI?.dmarket?.batchDeleteTargets) {
         try {
-          const res = await window.electronAPI.dmarket.batchDeleteTargets(unmatchedIds);
+          const res =
+            await window.electronAPI.dmarket.batchDeleteTargets(unmatchedIds);
           const results = res?.Result || [];
           const failedIds = new Set(
             results.filter((r) => !r.Successful).map((r) => r.TargetID),
           );
-          const successfullyDeletedIds = unmatchedIds.filter((id) => !failedIds.has(id));
+          const successfullyDeletedIds = unmatchedIds.filter(
+            (id) => !failedIds.has(id),
+          );
           deletedCount += successfullyDeletedIds.length;
           setTargets((prev) =>
             prev.filter((t) => !successfullyDeletedIds.includes(t.targetId)),
@@ -604,7 +609,10 @@ export const TargetTab: React.FC<TargetTabProps> = ({
             errors.push(`Failed to delete ${failedIds.size} unmatched targets`);
           }
         } catch (err: any) {
-          console.error("Batch delete API failed, falling back to sequential:", err);
+          console.error(
+            "Batch delete API failed, falling back to sequential:",
+            err,
+          );
           for (let j = 0; j < unmatchedTargets.length; j++) {
             const target = unmatchedTargets[j];
             try {
@@ -615,7 +623,9 @@ export const TargetTab: React.FC<TargetTabProps> = ({
               deletedCount++;
             } catch (delErr: any) {
               failCount++;
-              errors.push(`Delete ${target.title}: ${delErr?.message || "Failed"}`);
+              errors.push(
+                `Delete ${target.title}: ${delErr?.message || "Failed"}`,
+              );
             }
             if (j < unmatchedTargets.length - 1) {
               await new Promise((r) => setTimeout(r, 600));
@@ -633,7 +643,9 @@ export const TargetTab: React.FC<TargetTabProps> = ({
             deletedCount++;
           } catch (delErr: any) {
             failCount++;
-            errors.push(`Delete ${target.title}: ${delErr?.message || "Failed"}`);
+            errors.push(
+              `Delete ${target.title}: ${delErr?.message || "Failed"}`,
+            );
           }
           if (j < unmatchedTargets.length - 1) {
             await new Promise((r) => setTimeout(r, 600));
@@ -686,12 +698,15 @@ export const TargetTab: React.FC<TargetTabProps> = ({
 
     if (window.electronAPI?.dmarket?.batchDeleteTargets) {
       try {
-        const res = await window.electronAPI.dmarket.batchDeleteTargets(selectedIds);
+        const res =
+          await window.electronAPI.dmarket.batchDeleteTargets(selectedIds);
         const results = res?.Result || [];
         const failedIds = new Set(
           results.filter((r) => !r.Successful).map((r) => r.TargetID),
         );
-        const successfullyDeletedIds = selectedIds.filter((id) => !failedIds.has(id));
+        const successfullyDeletedIds = selectedIds.filter(
+          (id) => !failedIds.has(id),
+        );
         successCount = successfullyDeletedIds.length;
         setTargets((prev) =>
           prev.filter((t) => !successfullyDeletedIds.includes(t.targetId)),
@@ -702,7 +717,10 @@ export const TargetTab: React.FC<TargetTabProps> = ({
           deleteErrors.push(`Failed to delete ${failedIds.size} target(s)`);
         }
       } catch (err: any) {
-        console.error("Batch delete API failed, falling back to sequential delete:", err);
+        console.error(
+          "Batch delete API failed, falling back to sequential delete:",
+          err,
+        );
         for (let i = 0; i < selectedIds.length; i++) {
           const targetId = selectedIds[i];
           try {
@@ -829,9 +847,8 @@ export const TargetTab: React.FC<TargetTabProps> = ({
   // Targets with no matching Oracle accepted price after prices were loaded
   const unmatchedCount = useMemo(() => {
     if (!hasMatchedPrices) return 0;
-    return targets.filter(
-      (t) => !targetAnalysis[t.targetId]?.acceptedPrice,
-    ).length;
+    return targets.filter((t) => !targetAnalysis[t.targetId]?.acceptedPrice)
+      .length;
   }, [targets, targetAnalysis, hasMatchedPrices]);
 
   const actionRequiredTargets = useMemo(() => {
@@ -966,9 +983,12 @@ export const TargetTab: React.FC<TargetTabProps> = ({
   const handleToggleSelectTarget = (targetId: string) => {
     const target = targets.find((t) => t.targetId === targetId);
     if (target && isAdvancedTarget(target)) {
-      toast.error("Advanced targets with custom attributes cannot be batch updated", {
-        id: "adv-target-select",
-      });
+      toast.error(
+        "Advanced targets with custom attributes cannot be batch updated",
+        {
+          id: "adv-target-select",
+        },
+      );
       return;
     }
     setSelectedTargets((prev) => ({
@@ -1017,7 +1037,11 @@ export const TargetTab: React.FC<TargetTabProps> = ({
         <>
           {loading ? (
             <div style={styles.loadingWrapper}>
-              <Loader2 size={32} className="spin" style={styles.loadingSpinner} />
+              <Loader2
+                size={32}
+                className="spin"
+                style={styles.loadingSpinner}
+              />
               <div>Loading active targets from DMarket...</div>
             </div>
           ) : targets.length === 0 ? (
@@ -1123,7 +1147,9 @@ const FILTER_LABELS: Record<FilterAction, string> = {
 const getFilterLabel = (filter: FilterAction): string =>
   FILTER_LABELS[filter] ?? "All";
 
-const getCardsGridStyle = (hasSelectedTargets: boolean): React.CSSProperties => ({
+const getCardsGridStyle = (
+  hasSelectedTargets: boolean,
+): React.CSSProperties => ({
   display: "grid",
   gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
   gap: "10px",

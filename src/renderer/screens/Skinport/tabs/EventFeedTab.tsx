@@ -1,36 +1,30 @@
-import React, { useEffect, useMemo, useState } from "react";
 import { Radio, Square, Trash2 } from "lucide-react";
-import type { AcceptedPriceEntry } from "../../../hooks/useAcceptedPrices";
+import React, { useEffect, useMemo, useState } from "react";
 import type { SkinportSale } from "../../../../shared/types/skinport.types";
-import { handleSkinportReferenceLink } from "../../../utils/marketUrls";
-import {
-  type SkinportFilterState,
-  type WearKey,
-} from "../constants";
-import {
-  loadPersistedEventFilters,
-  persistEventFilters,
-} from "../utils/skinportFilterStorage";
-import {
-  buildCeilingMap,
-  selectVisibleSales,
-} from "../utils/skinportFilters";
-import { calculateEventVelocity } from "../utils/skinportUtils";
-import { useSkinportEventStream } from "../hooks/useSkinportEventStream";
-import {
-  useSkinportDealAlerts,
-  isAlertEligible,
-  type SkinportDealAlert,
-} from "../hooks/useSkinportDealAlerts";
+import type { AcceptedPriceEntry } from "../../../hooks/useAcceptedPrices";
 import { useNotificationStore } from "../../../store/useNotificationStore";
-import { SkinportSaleCard } from "../components/SkinportSaleCard";
-import { SkinportStreamHUD } from "../components/SkinportStreamHUD";
-import { SkinportStreamTape } from "../components/SkinportStreamTape";
+import { handleSkinportReferenceLink } from "../../../utils/marketUrls";
+import { SkinportFilterBar } from "../components/SkinportFilterBar";
 import {
   SkinportLookupModal,
   type SkinportLookupItem,
 } from "../components/SkinportLookupModal";
-import { SkinportFilterBar } from "../components/SkinportFilterBar";
+import { SkinportSaleCard } from "../components/SkinportSaleCard";
+import { SkinportStreamHUD } from "../components/SkinportStreamHUD";
+import { SkinportStreamTape } from "../components/SkinportStreamTape";
+import { type SkinportFilterState, type WearKey } from "../constants";
+import {
+  isAlertEligible,
+  useSkinportDealAlerts,
+  type SkinportDealAlert,
+} from "../hooks/useSkinportDealAlerts";
+import { useSkinportEventStream } from "../hooks/useSkinportEventStream";
+import { buildCeilingMap, selectVisibleSales } from "../utils/skinportFilters";
+import {
+  loadPersistedEventFilters,
+  persistEventFilters,
+} from "../utils/skinportFilterStorage";
+import { calculateEventVelocity } from "../utils/skinportUtils";
 
 /** How long a freshly arrived row keeps its arrival flash. */
 const ARRIVAL_FLASH_MS = 1500;

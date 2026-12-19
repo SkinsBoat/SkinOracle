@@ -1,21 +1,21 @@
-import React, { useState, useEffect, useRef } from "react";
 import {
-  Check,
   AlertTriangle,
-  Filter,
+  Check,
   CheckSquare,
+  Crosshair,
+  Filter,
   Square,
   Target,
-  Crosshair,
 } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  isMarketMatch,
+  toCanonicalMarketId,
+} from "../../../../../shared/canonicalMarkets";
 import { MarketLogo } from "../../../../components/MarketLogo";
 import {
-  toCanonicalMarketId,
-  isMarketMatch,
-} from "../../../../../shared/canonicalMarkets";
-import {
-  QuantityIntegrityReport,
   formatTimeAgo,
+  QuantityIntegrityReport,
 } from "../../utils/oracleUtils";
 
 // ── Shared Data Resolution Helpers ─────────────────────────────────────────
@@ -113,9 +113,7 @@ export const TradeMarketFilterCard: React.FC<TradeMarketFilterCardProps> = ({
 
       <span>Hide Trade</span>
 
-      <span style={styles.tradeFilterCountBadge}>
-        ({tradeCount})
-      </span>
+      <span style={styles.tradeFilterCountBadge}>({tradeCount})</span>
     </div>
   );
 };
@@ -168,7 +166,13 @@ export const MarketSelectionChip: React.FC<MarketSelectionChipProps> = ({
           ? "Trade-bot / Steam market (prices may reflect marked-up credit or Steam fees) | Click to toggle | Right-click to solo"
           : "Click to toggle | Right-click to solo"
       }
-      style={getMarketChipStyle(isSelected, isTrade, isCyan, accentColor, variant)}
+      style={getMarketChipStyle(
+        isSelected,
+        isTrade,
+        isCyan,
+        accentColor,
+        variant,
+      )}
     >
       <div
         style={getMarketChipCheckboxStyle(
@@ -184,9 +188,7 @@ export const MarketSelectionChip: React.FC<MarketSelectionChipProps> = ({
 
       <MarketLogo marketId={id} marketName={name} size={15} />
 
-      <span style={styles.marketChipName}>
-        {name}
-      </span>
+      <span style={styles.marketChipName}>{name}</span>
 
       {isTrade && (
         <span
@@ -390,7 +392,12 @@ export const MarketSelectionToolbar: React.FC<MarketSelectionToolbarProps> = ({
         </div>
         <span
           className={`badge ${badgeClassName}`}
-          style={getToolbarBadgeStyle(badgeClassName, accentColor, badgeTextColor, badgeBorderColor)}
+          style={getToolbarBadgeStyle(
+            badgeClassName,
+            accentColor,
+            badgeTextColor,
+            badgeBorderColor,
+          )}
         >
           {selectedCount} of {visibleTotal} {itemTypeLabel} Selected
         </span>
@@ -876,4 +883,3 @@ const styles: Record<string, React.CSSProperties> = {
     border: "1px solid var(--so-border-medium)",
   },
 };
-

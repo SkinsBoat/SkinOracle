@@ -1,26 +1,26 @@
+import { Radar } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { Radar } from "lucide-react";
-import { SoCloseResultItem } from "../../../shared/types";
 import { getMarketDisplayName } from "../../../shared/canonicalMarkets";
+import { SoCloseResultItem } from "../../../shared/types";
 import { WorkstationHeader } from "../../components/WorkstationHeader";
+import { useOracleStore } from "../../store/useOracleStore";
 import { getMarketItemUrl } from "../../utils/marketUrls";
-import { exportNodeAsPng } from "../Oracle/utils/lookupImageExport";
 import {
   CSFloatLookupModal,
   LookupModalItemData,
 } from "../CSFloat/modals/CSFloatLookupModal";
-import { useSoCloseScanner } from "./hooks/useSoCloseScanner";
-import { SNOOZE_OPTIONS, makeSnoozeKey } from "./hooks/useSnoozeStore";
-import { useOracleStore } from "../../store/useOracleStore";
+import { exportNodeAsPng } from "../Oracle/utils/lookupImageExport";
 import { extractBaseName } from "../Oracle/utils/oracleUtils";
-import { SoCloseStatusBar } from "./components/SoCloseStatusBar";
-import { SoCloseControls } from "./components/SoCloseControls";
-import { SoCloseResultsGrid } from "./components/SoCloseResultsGrid";
 import {
   SoCloseContextMenu,
   SoCloseContextMenuState,
 } from "./components/SoCloseContextMenu";
+import { SoCloseControls } from "./components/SoCloseControls";
+import { SoCloseResultsGrid } from "./components/SoCloseResultsGrid";
+import { SoCloseStatusBar } from "./components/SoCloseStatusBar";
+import { makeSnoozeKey, SNOOZE_OPTIONS } from "./hooks/useSnoozeStore";
+import { useSoCloseScanner } from "./hooks/useSoCloseScanner";
 
 const CONFIG_OPEN_STORAGE_KEY = "soclose_config_open";
 
@@ -83,12 +83,12 @@ export default function SoCloseWorkstationScreen() {
     try {
       if (window.electronAPI?.marketCache?.get) {
         const cache = await window.electronAPI.marketCache.get();
-        const cacheItem = cache ? cache[item.name] || cache[item.name.trim()] : null;
+        const cacheItem = cache
+          ? cache[item.name] || cache[item.name.trim()]
+          : null;
         if (cacheItem) {
           setLookupModalItem((prev) =>
-            prev && prev.name === item.name
-              ? { ...prev, cacheItem }
-              : prev,
+            prev && prev.name === item.name ? { ...prev, cacheItem } : prev,
           );
         }
       }

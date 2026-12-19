@@ -1,4 +1,4 @@
-import { app, BrowserWindow, Menu, shell, ipcMain, dialog } from "electron";
+import { app, BrowserWindow, dialog, ipcMain, Menu, shell } from "electron";
 import * as path from "path";
 import { APP_RELEASES_URL } from "./constants/apiUrls";
 import {
@@ -12,26 +12,26 @@ let currentGateResult: VersionCheckResponse | null = null;
 // ─────────────────────────────────────────────────────────────────
 // IPC Handlers (imported separately for clarity)
 // ─────────────────────────────────────────────────────────────────
+import "../storage/secure-store";
 import "./ipc/auth.ipc";
-import "./ipc/oracle.ipc";
-import "./ipc/skinsnipe.ipc";
+import { setupAutoRefreshIPC } from "./ipc/autoRefresh.ipc";
+import { setupBalanceIPC } from "./ipc/balance.ipc";
 import "./ipc/cs2cap.ipc";
 import "./ipc/csfloat.ipc";
-import "./ipc/skinport.ipc";
-import "./ipc/dmarket.ipc";
-import "./ipc/steam.ipc";
-import "./ipc/raid.ipc";
-import "./ipc/updater.ipc";
-import { setupBalanceIPC } from "./ipc/balance.ipc";
 import { setupDealMakerIPC } from "./ipc/dealmaker.ipc";
-import { setupNotificationIPC } from "./ipc/notification.ipc";
-import { setupTrendMarketIPC } from "./ipc/trendMarket.ipc";
-import { setupAutoRefreshIPC } from "./ipc/autoRefresh.ipc";
+import "./ipc/dmarket.ipc";
 import { setupMediaIPC } from "./ipc/media.ipc";
+import { setupNotificationIPC } from "./ipc/notification.ipc";
+import "./ipc/oracle.ipc";
+import "./ipc/raid.ipc";
+import "./ipc/skinport.ipc";
+import "./ipc/skinsnipe.ipc";
+import "./ipc/steam.ipc";
+import { setupTrendMarketIPC } from "./ipc/trendMarket.ipc";
+import "./ipc/updater.ipc";
 import { setupWebRtcIPC } from "./ipc/webrtc.ipc";
-import "../storage/secure-store";
 import { autoUpdateService } from "./services/autoUpdater";
-import { setMainWindow, focusMainWindow } from "./windowManager";
+import { focusMainWindow, setMainWindow } from "./windowManager";
 
 // Windows toast notifications are bound to an AppUserModelID. It MUST match
 // electron-builder's `appId` so a notification click activates THIS running app

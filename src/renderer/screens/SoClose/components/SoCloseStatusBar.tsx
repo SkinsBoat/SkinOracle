@@ -1,16 +1,16 @@
-import React, { useEffect, useRef } from "react";
 import { Bell, BellOff, RefreshCw } from "lucide-react";
+import React, { useEffect, useRef } from "react";
 import { WorkstationDataStatusCards } from "../../../components/WorkstationDataStatusCards";
+import { notificationManager } from "../../../services/notificationManager";
+import { useNotificationStore } from "../../../store/useNotificationStore";
+import { OracleQuickActions } from "../../Oracle/components/OracleQuickActions";
+import { getAlertSwitchBtnStyle } from "../../Oracle/components/step1/step1Styles";
+import { formatTimeAgo } from "../../Oracle/utils/oracleUtils";
 import {
   SoCloseAcceptedMeta,
   SoCloseCacheStatus,
   SoCloseScanSummary,
 } from "../hooks/useSoCloseScanner";
-import { formatTimeAgo } from "../../Oracle/utils/oracleUtils";
-import { getAlertSwitchBtnStyle } from "../../Oracle/components/step1/step1Styles";
-import { useNotificationStore } from "../../../store/useNotificationStore";
-import { notificationManager } from "../../../services/notificationManager";
-import { OracleQuickActions } from "../../Oracle/components/OracleQuickActions";
 
 export interface SoCloseStatusBarProps {
   cacheStatus: SoCloseCacheStatus;

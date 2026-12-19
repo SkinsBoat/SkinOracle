@@ -1,19 +1,19 @@
+import axios from "axios";
 import { app, BrowserWindow, ipcMain, IpcMainInvokeEvent } from "electron";
 import * as fs from "fs";
 import * as path from "path";
-import axios from "axios";
+import {
+  isBlockedMarket,
+  toCanonicalMarketId,
+} from "../../shared/canonicalMarkets";
+import { MarketScanScope } from "../../shared/types/autoRefresh.types";
 import { secureGet, STORAGE_KEYS } from "../../storage/secure-store";
-import { setPriceCache, priceCache } from "./oracle.ipc";
 import { SKINSNIPE_LOWEST_PRICES } from "../constants/apiUrls";
+import { getAppUserAgent } from "../constants/userAgent";
 import { saasAxios } from "../services/saasAxios";
 import { trendStore } from "../services/trendStore";
+import { priceCache, setPriceCache } from "./oracle.ipc";
 import { broadcastTrendStoreUpdated } from "./trendEvents";
-import { MarketScanScope } from "../../shared/types/autoRefresh.types";
-import {
-  toCanonicalMarketId,
-  isBlockedMarket,
-} from "../../shared/canonicalMarkets";
-import { getAppUserAgent } from "../constants/userAgent";
 
 // ─────────────────────────────────────────────────────────────────
 // Skinsnipe price fetching — runs on the trader's device using the

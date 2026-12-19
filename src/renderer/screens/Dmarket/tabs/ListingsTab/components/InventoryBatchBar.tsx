@@ -1,5 +1,5 @@
+import { ArrowUpRight, Loader2, PlusCircle, Zap } from "lucide-react";
 import React from "react";
-import { Loader2, PlusCircle, ArrowUpRight, Zap } from "lucide-react";
 import { steamLogo } from "../../../../../utils/marketLogos";
 
 export interface InventoryBatchBarProps {

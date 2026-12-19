@@ -1,14 +1,14 @@
-import React from "react";
 import {
-  Loader2,
-  RefreshCw,
-  Sliders,
+  CheckSquare,
   ChevronLeft,
   ChevronRight,
   History,
-  CheckSquare,
+  Loader2,
+  RefreshCw,
+  Sliders,
   Wallet,
 } from "lucide-react";
+import React from "react";
 import { FilterAction } from "../types";
 
 export interface TargetToolbarProps {
@@ -39,13 +39,7 @@ export interface TargetToolbarProps {
 }
 
 type ChipType =
-  | "all"
-  | "action"
-  | "drift"
-  | "unmatched"
-  | "safe"
-  | "hold"
-  | "exceeds";
+  "all" | "action" | "drift" | "unmatched" | "safe" | "hold" | "exceeds";
 
 const getFilterSelectLabel = (filter: FilterAction, count: number): string => {
   switch (filter) {
@@ -176,7 +170,9 @@ export const TargetToolbar: React.FC<TargetToolbarProps> = ({
                 type="button"
                 onClick={() =>
                   setFilterAction(
-                    filterAction === "action_required" ? "all" : "action_required",
+                    filterAction === "action_required"
+                      ? "all"
+                      : "action_required",
                   )
                 }
                 style={getFilterChipStyle(
@@ -248,7 +244,9 @@ export const TargetToolbar: React.FC<TargetToolbarProps> = ({
               <button
                 type="button"
                 onClick={() =>
-                  setFilterAction(filterAction === "exceeds" ? "all" : "exceeds")
+                  setFilterAction(
+                    filterAction === "exceeds" ? "all" : "exceeds",
+                  )
                 }
                 style={getFilterChipStyle(
                   filterAction === "exceeds",

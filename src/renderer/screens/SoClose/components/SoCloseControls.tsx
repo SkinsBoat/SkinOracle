@@ -1,4 +1,3 @@
-import React from "react";
 import {
   ChevronDown,
   Database,
@@ -8,6 +7,7 @@ import {
   Sliders,
   Target,
 } from "lucide-react";
+import React from "react";
 import {
   getMarketDisplayName,
   isMarketMatch,

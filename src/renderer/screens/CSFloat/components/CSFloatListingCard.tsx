@@ -1,29 +1,29 @@
-import React from "react";
 import {
-  ExternalLink,
-  Eye,
-  Lock,
-  Globe,
   AlertTriangle,
   CheckCircle2,
-  Loader2,
-  PlusCircle,
-  Edit3,
-  Trash2,
   CheckSquare,
-  Square,
-  Zap,
+  Edit3,
+  ExternalLink,
+  Eye,
+  Globe,
+  Loader2,
+  Lock,
+  PlusCircle,
   RotateCw,
+  Square,
+  Trash2,
+  Zap,
 } from "lucide-react";
+import React from "react";
 import {
-  ListingAnalysis,
   CsFloatInventoryItem,
   CsFloatItemBuyOrder,
+  ListingAnalysis,
 } from "../../../../shared/types";
-import { CopyMarketHashButton } from "../../../components/CopyMarketHashButton";
-import TrendSparkline from "../../../components/TrendSparkline";
-import { SkinImage } from "../../../components/SkinImage";
 import { resolveItemImageUrl } from "../../../../shared/utils/itemImageUrl";
+import { CopyMarketHashButton } from "../../../components/CopyMarketHashButton";
+import { SkinImage } from "../../../components/SkinImage";
+import TrendSparkline from "../../../components/TrendSparkline";
 
 export type { ListingAnalysis, CsFloatInventoryItem, CsFloatItemBuyOrder };
 
@@ -221,7 +221,10 @@ export const CSFloatListingCard: React.FC<CSFloatListingCardProps> = ({
 
             {/* Analysis Badge */}
             {!isListed ? (
-              <span className="badge badge-secondary" style={styles.badgeReadyToList}>
+              <span
+                className="badge badge-secondary"
+                style={styles.badgeReadyToList}
+              >
                 READY TO LIST
               </span>
             ) : analysis ? (
@@ -248,7 +251,10 @@ export const CSFloatListingCard: React.FC<CSFloatListingCardProps> = ({
                 </span>
               )
             ) : (
-              <span className="badge badge-secondary" style={styles.badgeListed}>
+              <span
+                className="badge badge-secondary"
+                style={styles.badgeListed}
+              >
                 LISTED
               </span>
             )}
@@ -261,20 +267,10 @@ export const CSFloatListingCard: React.FC<CSFloatListingCardProps> = ({
 
       {/* Title & Float */}
       <div style={styles.titleWearContainer}>
-        <div style={styles.cleanTitleText}>
-          {cleanTitle}
-        </div>
+        <div style={styles.cleanTitleText}>{cleanTitle}</div>
         <div style={styles.wearFloatRow}>
-          {wearShortcut && (
-            <span style={styles.wearText}>
-              {wearShortcut}
-            </span>
-          )}
-          {floatVal && (
-            <span style={styles.floatText}>
-              f: {floatVal}
-            </span>
-          )}
+          {wearShortcut && <span style={styles.wearText}>{wearShortcut}</span>}
+          {floatVal && <span style={styles.floatText}>f: {floatVal}</span>}
         </div>
       </div>
 
@@ -403,10 +399,7 @@ export const CSFloatListingCard: React.FC<CSFloatListingCardProps> = ({
       </div>
 
       {/* Action Button */}
-      <div
-        style={styles.actionsRow}
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div style={styles.actionsRow} onClick={(e) => e.stopPropagation()}>
         {item.is_sold ? (
           <div style={styles.soldBanner}>
             <CheckCircle2 size={12} style={styles.soldBannerIcon} />
@@ -415,7 +408,9 @@ export const CSFloatListingCard: React.FC<CSFloatListingCardProps> = ({
         ) : !isListed ? (
           <>
             <button
-              onClick={() => onCreateListing(item, analysis?.targetListingPrice)}
+              onClick={() =>
+                onCreateListing(item, analysis?.targetListingPrice)
+              }
               disabled={isProcessing || !analysis?.targetListingPrice}
               className="btn btn-primary btn-sm"
               style={styles.listBtn}
@@ -556,7 +551,9 @@ const getListedPriceStyle = (hasPrice: boolean): React.CSSProperties => ({
   color: hasPrice ? "var(--so-text-primary)" : "var(--so-text-muted)",
 });
 
-const getTargetListingPriceStyle = (hasTarget: boolean): React.CSSProperties => ({
+const getTargetListingPriceStyle = (
+  hasTarget: boolean,
+): React.CSSProperties => ({
   fontWeight: 800,
   color: hasTarget ? "var(--so-success-text)" : "var(--so-text-muted)",
 });

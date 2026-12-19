@@ -4,9 +4,7 @@ import type {
   SkinportStreamEvent,
   SkinportStreamStatus,
 } from "../../../../shared/types/skinport.types";
-import {
-  type SkinportFeedEntry,
-} from "../utils/skinportFilters";
+import { type SkinportFeedEntry } from "../utils/skinportFilters";
 import { saleIdentity } from "../utils/skinportUtils";
 
 /**

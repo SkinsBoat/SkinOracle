@@ -1,9 +1,6 @@
-import { describe, it, expect } from "vitest";
-import {
-  isDmarketP2POffer,
-  getDmarketListingMode,
-} from "../dmarket-utils";
+import { describe, expect, it } from "vitest";
 import { DmarketOfferItem } from "../../../../shared/types";
+import { getDmarketListingMode, isDmarketP2POffer } from "../dmarket-utils";
 
 describe("DMarket P2P vs Bot Listing Classification", () => {
   const mockP2POffer: DmarketOfferItem = {

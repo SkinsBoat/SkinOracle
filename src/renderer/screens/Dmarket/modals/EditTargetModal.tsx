@@ -1,9 +1,16 @@
-import React, { useState, useEffect } from "react";
-import { Edit3, X, Loader2, CheckCircle2, AlertTriangle, Clock } from "lucide-react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  Clock,
+  Edit3,
+  Loader2,
+  X,
+} from "lucide-react";
+import React, { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { DmarketTargetItem } from "../../../../shared/types";
 import { TargetAnalysis } from "../dmarket-utils";
-import { isAdvancedTarget, getTargetHoldInfo } from "../tabs/TargetTab/types";
-import toast from "react-hot-toast";
+import { getTargetHoldInfo, isAdvancedTarget } from "../tabs/TargetTab/types";
 
 interface EditTargetModalProps {
   target: DmarketTargetItem | null;
@@ -182,7 +189,9 @@ export const EditTargetModal: React.FC<EditTargetModalProps> = ({
           >
             <AlertTriangle size={16} style={{ flexShrink: 0 }} />
             <span>
-              This is an <strong>ADVANCED</strong> target with custom attributes (paint seed, float, etc.). Updating is disabled to prevent losing custom target parameters.
+              This is an <strong>ADVANCED</strong> target with custom attributes
+              (paint seed, float, etc.). Updating is disabled to prevent losing
+              custom target parameters.
             </span>
           </div>
         )}
@@ -203,7 +212,9 @@ export const EditTargetModal: React.FC<EditTargetModalProps> = ({
           >
             <Clock size={16} style={{ flexShrink: 0 }} />
             <span>
-              Target is under DMarket's <strong>11-minute hold</strong> (<strong>{holdInfo.formattedRemaining}</strong> remaining). Updates will be rejected by DMarket until the hold window expires.
+              Target is under DMarket's <strong>11-minute hold</strong> (
+              <strong>{holdInfo.formattedRemaining}</strong> remaining). Updates
+              will be rejected by DMarket until the hold window expires.
             </span>
           </div>
         )}

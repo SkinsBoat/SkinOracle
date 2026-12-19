@@ -1,11 +1,5 @@
+import { Info, LayoutGrid, Loader2, RotateCw, Table2 } from "lucide-react";
 import React from "react";
-import {
-  Info,
-  LayoutGrid,
-  Loader2,
-  RotateCw,
-  Table2,
-} from "lucide-react";
 import {
   CATEGORY_BADGES,
   DEFAULT_MAX_CLOSENESS,

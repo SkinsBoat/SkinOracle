@@ -100,10 +100,7 @@ function matchProvider(hostname: string): RaidProviderInfo | undefined {
 }
 
 /** Extract a seller handle from path segments using the provider's prefixes. */
-function extractHandle(
-  segments: string[],
-  provider: RaidProviderInfo,
-): string {
+function extractHandle(segments: string[], provider: RaidProviderInfo): string {
   const lower = segments.map((s) => s.toLowerCase());
   for (const prefix of provider.storefrontPrefixes) {
     const idx = lower.indexOf(prefix.toLowerCase());
@@ -116,7 +113,10 @@ function extractHandle(
     : "";
 }
 
-function buildSkinportRef(handle: string, originalUrl: string): RaidParseResult {
+function buildSkinportRef(
+  handle: string,
+  originalUrl: string,
+): RaidParseResult {
   if (!STOREFRONT_HANDLE_RE.test(handle)) {
     return {
       ok: false,
@@ -179,10 +179,7 @@ function buildDmarketRef(
   };
 }
 
-function buildSteamRef(
-  steamId: string,
-  originalUrl: string,
-): RaidParseResult {
+function buildSteamRef(steamId: string, originalUrl: string): RaidParseResult {
   if (!STEAM_ID64_RE.test(steamId)) {
     return {
       ok: false,
@@ -365,7 +362,9 @@ function toSanitizedResult(result: RaidParseResult): RaidParseResult {
  * 0x saga address. It never returns the raw clipboard string.
  */
 export function parseStorefrontClipboard(raw: string): RaidParseResult {
-  const text = String(raw ?? "").trim().slice(0, CLIPBOARD_MAX_LENGTH);
+  const text = String(raw ?? "")
+    .trim()
+    .slice(0, CLIPBOARD_MAX_LENGTH);
   if (!text) {
     return { ok: false, error: "Clipboard is empty." };
   }

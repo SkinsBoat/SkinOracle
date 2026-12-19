@@ -1,7 +1,7 @@
-import React from "react";
 import { Ban, Clock, Download, Lock, Star } from "lucide-react";
+import React from "react";
 import { SoCloseResultItem } from "../../../../shared/types";
-import { SNOOZE_OPTIONS, SnoozeOption } from "../hooks/useSnoozeStore";
+import { SnoozeOption, SNOOZE_OPTIONS } from "../hooks/useSnoozeStore";
 
 export interface SoCloseContextMenuState {
   x: number;
@@ -77,7 +77,9 @@ export const SoCloseContextMenu: React.FC<SoCloseContextMenuProps> = ({
           <Ban size={13} style={styles.blockMenuIcon} /> Block skin
         </button>
 
-        {lockedSkins.includes(`${menu.item.name}__${menu.item.market || "csfloat"}`) ? (
+        {lockedSkins.includes(
+          `${menu.item.name}__${menu.item.market || "csfloat"}`,
+        ) ? (
           <button
             type="button"
             role="menuitem"

@@ -1,7 +1,14 @@
-import React from 'react';
-import { Crosshair, Gavel, Handshake, Layers, Package, TrendingUp } from 'lucide-react';
-import { RaidAuditSummary } from '../../../../shared/types/raid.types';
-import { formatUsd } from '../utils/raidUtils';
+import {
+  Crosshair,
+  Gavel,
+  Handshake,
+  Layers,
+  Package,
+  TrendingUp,
+} from "lucide-react";
+import React from "react";
+import { RaidAuditSummary } from "../../../../shared/types/raid.types";
+import { formatUsd } from "../utils/raidUtils";
 
 export interface RaidStatCardsProps {
   summary: RaidAuditSummary;
@@ -12,13 +19,11 @@ export interface RaidStatCardsProps {
  * Raid Zone size, potential profit, total stock value, ceiling coverage,
  * and (when the seller accepts offers) how many listings accept an offer.
  */
-export const RaidStatCards: React.FC<RaidStatCardsProps> = ({
-  summary,
-}) => {
+export const RaidStatCards: React.FC<RaidStatCardsProps> = ({ summary }) => {
   const coverage =
     summary.totalItems > 0
       ? `${summary.valuedItems}/${summary.totalItems}`
-      : '0/0';
+      : "0/0";
 
   return (
     <div style={styles.row}>
@@ -86,68 +91,70 @@ const StatTile: React.FC<StatTileProps> = ({
 
 const styles: Record<string, React.CSSProperties> = {
   row: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-    gap: '10px',
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+    gap: "10px",
   },
   tileIconWrapper: {
-    width: '26px',
-    height: '26px',
-    borderRadius: '6px',
-    backgroundColor: 'rgba(255, 255, 255, 0.04)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
+    width: "26px",
+    height: "26px",
+    borderRadius: "6px",
+    backgroundColor: "rgba(255, 255, 255, 0.04)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
     flexShrink: 0,
   },
-  raidIcon: { color: 'var(--so-primary-light)' },
-  profitIcon: { color: 'var(--so-primary)' },
-  valueIcon: { color: '#38bdf8' },
-  offerIcon: { color: '#38bdf8' },
-  coverageIcon: { color: '#a855f7' },
+  raidIcon: { color: "var(--so-primary-light)" },
+  profitIcon: { color: "var(--so-primary)" },
+  valueIcon: { color: "#38bdf8" },
+  offerIcon: { color: "#38bdf8" },
+  coverageIcon: { color: "#a855f7" },
   tileTextGroup: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '1px',
+    display: "flex",
+    flexDirection: "column",
+    gap: "1px",
     minWidth: 0,
   },
   tileValue: {
-    fontSize: '15px',
+    fontSize: "15px",
     fontWeight: 800,
-    color: 'var(--so-text-primary, #f8fafc)',
-    letterSpacing: '-0.2px',
+    color: "var(--so-text-primary, #f8fafc)",
+    letterSpacing: "-0.2px",
     lineHeight: 1.1,
   },
   tileLabel: {
-    fontSize: '11px',
+    fontSize: "11px",
     fontWeight: 600,
-    color: 'var(--so-text-muted, #94a3b8)',
-    textTransform: 'uppercase',
-    letterSpacing: '0.4px',
-    whiteSpace: 'nowrap',
+    color: "var(--so-text-muted, #94a3b8)",
+    textTransform: "uppercase",
+    letterSpacing: "0.4px",
+    whiteSpace: "nowrap",
   },
 };
 
 function getTileStyle(accent: boolean): React.CSSProperties {
   return {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-    padding: '10px 12px',
-    borderRadius: '10px',
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    padding: "10px 12px",
+    borderRadius: "10px",
     backgroundColor: accent
-      ? 'rgba(37, 99, 235, 0.08)'
-      : 'var(--so-surface-card, #131720)',
+      ? "rgba(37, 99, 235, 0.08)"
+      : "var(--so-surface-card, #131720)",
     border: accent
-      ? '1px solid rgba(37, 99, 235, 0.35)'
-      : '1px solid var(--so-border-subtle, #1e2430)',
-    boxSizing: 'border-box',
+      ? "1px solid rgba(37, 99, 235, 0.35)"
+      : "1px solid var(--so-border-subtle, #1e2430)",
+    boxSizing: "border-box",
   };
 }
 
 function getTileValueStyle(accent: boolean): React.CSSProperties {
   return {
     ...styles.tileValue,
-    color: accent ? 'var(--so-primary-light)' : 'var(--so-text-primary, #f8fafc)',
+    color: accent
+      ? "var(--so-primary-light)"
+      : "var(--so-text-primary, #f8fafc)",
   };
 }

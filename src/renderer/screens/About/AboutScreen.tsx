@@ -1,39 +1,45 @@
-import React, { useEffect, useState } from "react";
-import toast from "react-hot-toast";
 import {
-  ExternalLink,
-  ShieldCheck,
-  Cpu,
-  Layers,
-  Send,
-  Mail,
-  Copy,
   Check,
-  Sparkles,
-  Terminal,
-  HelpCircle,
+  CheckCircle2,
   ChevronDown,
   ChevronUp,
-  KeyRound,
-  Database,
   Coins,
-  CheckCircle2,
+  Copy,
+  Cpu,
+  Database,
+  ExternalLink,
+  HelpCircle,
+  KeyRound,
+  Layers,
+  Mail,
   RefreshCw,
+  Send,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
 } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { oracleLogo, skinsBoatLogo } from "../../../../assets/images";
-import {
-  DISCORD_COMMUNITY_URL,
-  TELEGRAM_COMMUNITY_URL,
-  SUPPORT_EMAIL,
-  SKINSBOAT_WEBSITE_URL,
-  GITHUB_REPO_URL,
-  APP_RELEASES_URL,
-  MICROSOFT_STORE_WEB_URL,
-} from "../../constants/brandUrls";
 import { UpdateStatusState } from "../../../shared/types";
+import {
+  APP_RELEASES_URL,
+  DISCORD_COMMUNITY_URL,
+  GITHUB_REPO_URL,
+  MICROSOFT_STORE_WEB_URL,
+  SKINSBOAT_WEBSITE_URL,
+  SUPPORT_EMAIL,
+  TELEGRAM_COMMUNITY_URL,
+} from "../../constants/brandUrls";
 
 // Clean GitHub SVG Icon
-function GithubIcon({ size = 16, className = "" }: { size?: number; className?: string }) {
+function GithubIcon({
+  size = 16,
+  className = "",
+}: {
+  size?: number;
+  className?: string;
+}) {
   return (
     <svg
       width={size}
@@ -49,7 +55,13 @@ function GithubIcon({ size = 16, className = "" }: { size?: number; className?: 
 }
 
 // Clean Discord SVG Icon
-function DiscordIcon({ size = 20, className = "" }: { size?: number; className?: string }) {
+function DiscordIcon({
+  size = 20,
+  className = "",
+}: {
+  size?: number;
+  className?: string;
+}) {
   return (
     <svg
       width={size}
@@ -95,7 +107,9 @@ export default function AboutScreen() {
   const [emailCopied, setEmailCopied] = useState<boolean>(false);
   const [expandedFaqId, setExpandedFaqId] = useState<string | null>(null);
   const [isCheckingUpdate, setIsCheckingUpdate] = useState<boolean>(false);
-  const [updateState, setUpdateState] = useState<UpdateStatusState | null>(null);
+  const [updateState, setUpdateState] = useState<UpdateStatusState | null>(
+    null,
+  );
 
   useEffect(() => {
     // Fetch live app version through preload IPC
@@ -167,27 +181,44 @@ export default function AboutScreen() {
       icon: <KeyRound size={18} style={{ color: "#38bdf8" }} />,
       category: "Security & Setup",
       badgeColor: "#38bdf8",
-      question: "Are marketplace API keys required, and are my credentials ever uploaded or shared?",
+      question:
+        "Are marketplace API keys required, and are my credentials ever uploaded or shared?",
       answerContent: (
         <div style={styles.faqBody}>
           <div style={styles.faqHighlightBox}>
-            <CheckCircle2 size={16} style={{ color: "#10b981", flexShrink: 0, marginTop: "2px" }} />
+            <CheckCircle2
+              size={16}
+              style={{ color: "#10b981", flexShrink: 0, marginTop: "2px" }}
+            />
             <div style={styles.faqHighlightText}>
-              <strong>No, marketplace keys are completely optional!</strong> You can run Skin Oracle, monitor valuations, calculate buy ceilings, and scan for undervalued deals via the{" "}
-              <strong style={{ color: "var(--so-primary-light, #93c5fd)" }}>SoClose Scanner</strong> without connecting any marketplace API keys.
+              <strong>No, marketplace keys are completely optional!</strong> You
+              can run Skin Oracle, monitor valuations, calculate buy ceilings,
+              and scan for undervalued deals via the{" "}
+              <strong style={{ color: "var(--so-primary-light, #93c5fd)" }}>
+                SoClose Scanner
+              </strong>{" "}
+              without connecting any marketplace API keys.
             </div>
           </div>
           <p style={styles.faqParagraph}>
-            You only need to configure a <strong>Price Source</strong> (such as Skinsnipe or CS2Cap) so the terminal can stream
-            live listing prices and market depth feeds.
+            You only need to configure a <strong>Price Source</strong> (such as
+            Skinsnipe or CS2Cap) so the terminal can stream live listing prices
+            and market depth feeds.
           </p>
           <p style={styles.faqParagraph}>
-            Third-party marketplace API keys (CSFloat or DMarket) are <strong>strictly optional</strong>. They are only
-            required if you wish to trigger direct one-click trade execution or automated listing actions directly from
-            your local machine.
+            Third-party marketplace API keys (CSFloat or DMarket) are{" "}
+            <strong>strictly optional</strong>. They are only required if you
+            wish to trigger direct one-click trade execution or automated
+            listing actions directly from your local machine.
           </p>
           <p style={styles.faqParagraph}>
-            <strong>Zero-Trust Guarantee:</strong> Even when configured, your keys are <strong>never uploaded, shared, or sent</strong> to SkinsBoat servers. All credentials and signing secrets remain encrypted exclusively on your local machine using your operating system's native hardware keychain (Windows DPAPI, macOS Keychain, or Linux Secret Service), and all trading requests fire directly from your local residential IP.
+            <strong>Zero-Trust Guarantee:</strong> Even when configured, your
+            keys are <strong>never uploaded, shared, or sent</strong> to
+            SkinsBoat servers. All credentials and signing secrets remain
+            encrypted exclusively on your local machine using your operating
+            system's native hardware keychain (Windows DPAPI, macOS Keychain, or
+            Linux Secret Service), and all trading requests fire directly from
+            your local residential IP.
           </p>
         </div>
       ),
@@ -204,19 +235,24 @@ export default function AboutScreen() {
             <div style={styles.faqCardCol}>
               <div style={styles.faqColHeader}>
                 <span style={styles.freeBadge}>100% FREE</span>
-                <span style={styles.faqColTitle}>Everyday Workstation Usage</span>
+                <span style={styles.faqColTitle}>
+                  Everyday Workstation Usage
+                </span>
               </div>
               <ul style={styles.faqBulletList}>
                 <li>
-                  <strong>All Workstation Tabs:</strong> CSFloat Workstation, DMarket Workstation, and SoClose Scanner.
+                  <strong>All Workstation Tabs:</strong> CSFloat Workstation,
+                  DMarket Workstation, and SoClose Scanner.
                 </li>
                 <li>
-                  <strong>Reusing Accepted Prices:</strong> Once you calculate your accepted prices (buy ceilings), you can use them freely
-                  across all app sections (for buy orders, buy targets, and deal sniping) with zero additional charge.
+                  <strong>Reusing Accepted Prices:</strong> Once you calculate
+                  your accepted prices (buy ceilings), you can use them freely
+                  across all app sections (for buy orders, buy targets, and deal
+                  sniping) with zero additional charge.
                 </li>
                 <li>
-                  <strong>Local Database & Storage:</strong> Unlimited local snapshot history and trends queries on your
-                  machine.
+                  <strong>Local Database & Storage:</strong> Unlimited local
+                  snapshot history and trends queries on your machine.
                 </li>
               </ul>
             </div>
@@ -224,21 +260,27 @@ export default function AboutScreen() {
             <div style={styles.faqCardCol}>
               <div style={styles.faqColHeader}>
                 <span style={styles.paidBadge}>PAID FEATURE</span>
-                <span style={styles.faqColTitle}>Calculating Accepted Prices (Buy Ceilings)</span>
+                <span style={styles.faqColTitle}>
+                  Calculating Accepted Prices (Buy Ceilings)
+                </span>
               </div>
               <ul style={styles.faqBulletList}>
                 <li>
-                  <strong>Only Calculating Accepted Prices is Paid:</strong> You only pay when evaluating and calculating accepted prices (buy ceilings).
-                  Once calculated, you can use them as your purchasing targets, buy orders, and sniper thresholds across all
-                  app sections completely for free with zero extra charges.
+                  <strong>Only Calculating Accepted Prices is Paid:</strong> You
+                  only pay when evaluating and calculating accepted prices (buy
+                  ceilings). Once calculated, you can use them as your
+                  purchasing targets, buy orders, and sniper thresholds across
+                  all app sections completely for free with zero extra charges.
                 </li>
                 <li>
-                  <strong>One-Time Calculation, Infinite Reuse:</strong> You only need to calculate your accepted prices once; then
-                  you can freely apply them across CSFloat, DMarket, and SoClose.
+                  <strong>One-Time Calculation, Infinite Reuse:</strong> You
+                  only need to calculate your accepted prices once; then you can
+                  freely apply them across CSFloat, DMarket, and SoClose.
                 </li>
                 <li>
-                  <strong>Baseline Prerequisite:</strong> An active Price Source (such as Skinsnipe or CS2Cap) is
-                  required as the base feed to calculate accepted prices.
+                  <strong>Baseline Prerequisite:</strong> An active Price Source
+                  (such as Skinsnipe or CS2Cap) is required as the base feed to
+                  calculate accepted prices.
                 </li>
               </ul>
             </div>
@@ -251,30 +293,47 @@ export default function AboutScreen() {
       icon: <ShieldCheck size={18} style={{ color: "#10b981" }} />,
       category: "Valuation Engine & Risk Safety",
       badgeColor: "#10b981",
-      question: "Why did I evaluate 10,000 items, but the engine only returned ~7,000 accepted prices?",
+      question:
+        "Why did I evaluate 10,000 items, but the engine only returned ~7,000 accepted prices?",
       answerContent: (
         <div style={styles.faqBody}>
           <div style={styles.faqHighlightBox}>
-            <CheckCircle2 size={16} style={{ color: "#10b981", flexShrink: 0, marginTop: "2px" }} />
+            <CheckCircle2
+              size={16}
+              style={{ color: "#10b981", flexShrink: 0, marginTop: "2px" }}
+            />
             <div style={styles.faqHighlightText}>
-              <strong>Capital Protection by Design:</strong> Even after items pass your pre-filters, the valuation engine intentionally discards any item that violates your risk profile or fails automated safety shields. You only receive buy ceilings on safe, liquid, and profitable deals.
+              <strong>Capital Protection by Design:</strong> Even after items
+              pass your pre-filters, the valuation engine intentionally discards
+              any item that violates your risk profile or fails automated safety
+              shields. You only receive buy ceilings on safe, liquid, and
+              profitable deals.
             </div>
           </div>
           <div style={styles.faqGridTwoCol}>
             <div style={styles.faqCardCol}>
               <div style={styles.faqColHeader}>
                 <span style={styles.criteriaBadge}>RISK PROFILE</span>
-                <span style={styles.faqColTitle}>1. Strategy & Risk Profile Rules</span>
+                <span style={styles.faqColTitle}>
+                  1. Strategy & Risk Profile Rules
+                </span>
               </div>
               <ul style={styles.faqBulletList}>
                 <li>
-                  <strong>Target Margin & ROI Hurdles:</strong> Your selected strategy profile (Conservative, Balanced, or Aggressive) mandates minimum required margins. If an item cannot safely yield your target spread, no buy ceiling is output.
+                  <strong>Target Margin & ROI Hurdles:</strong> Your selected
+                  strategy profile (Conservative, Balanced, or Aggressive)
+                  mandates minimum required margins. If an item cannot safely
+                  yield your target spread, no buy ceiling is output.
                 </li>
                 <li>
-                  <strong>Sales Velocity Requirements:</strong> Items lacking the turnover speed required by your risk profile are removed to prevent locking up capital in slow-moving inventory.
+                  <strong>Sales Velocity Requirements:</strong> Items lacking
+                  the turnover speed required by your risk profile are removed
+                  to prevent locking up capital in slow-moving inventory.
                 </li>
                 <li>
-                  <strong>Trend & Volatility Damping:</strong> In OracleNexus v2, skins exhibiting negative price momentum, decaying trend slopes, or excessive volatility are pruned.
+                  <strong>Trend & Volatility Damping:</strong> In OracleNexus
+                  v2, skins exhibiting negative price momentum, decaying trend
+                  slopes, or excessive volatility are pruned.
                 </li>
               </ul>
             </div>
@@ -282,23 +341,36 @@ export default function AboutScreen() {
             <div style={styles.faqCardCol}>
               <div style={styles.faqColHeader}>
                 <span style={styles.riskBadge}>ENGINE SAFETY</span>
-                <span style={styles.faqColTitle}>2. Pricing Engine Safety Shields</span>
+                <span style={styles.faqColTitle}>
+                  2. Pricing Engine Safety Shields
+                </span>
               </div>
               <ul style={styles.faqBulletList}>
                 <li>
-                  <strong>Zero / Stale Liquidity Suppression:</strong> The engine automatically rejects skins without verified recent trade sales, preventing you from acquiring dead inventory.
+                  <strong>Zero / Stale Liquidity Suppression:</strong> The
+                  engine automatically rejects skins without verified recent
+                  trade sales, preventing you from acquiring dead inventory.
                 </li>
                 <li>
-                  <strong>Anti-Manipulation & Spike Filtering:</strong> Artificial listing spikes, spoofed ask prices, and manipulative marketplace outliers are discarded by volatility algorithms.
+                  <strong>Anti-Manipulation & Spike Filtering:</strong>{" "}
+                  Artificial listing spikes, spoofed ask prices, and
+                  manipulative marketplace outliers are discarded by volatility
+                  algorithms.
                 </li>
                 <li>
-                  <strong>Cross-Market Disconnects:</strong> When market data sources diverge sharply and consensus confidence is low, the engine refuses to guess an unhedged price.
+                  <strong>Cross-Market Disconnects:</strong> When market data
+                  sources diverge sharply and consensus confidence is low, the
+                  engine refuses to guess an unhedged price.
                 </li>
               </ul>
             </div>
           </div>
           <p style={styles.faqParagraph}>
-            In short: evaluating 10,000 pre-filtered items and receiving ~7,000 accepted prices is the engine operating exactly as intended. The remaining ~3,000 items were identified as hazardous or unhedged risks that would otherwise expose your capital to bad debt or unsellable stock.
+            In short: evaluating 10,000 pre-filtered items and receiving ~7,000
+            accepted prices is the engine operating exactly as intended. The
+            remaining ~3,000 items were identified as hazardous or unhedged
+            risks that would otherwise expose your capital to bad debt or
+            unsellable stock.
           </p>
         </div>
       ),
@@ -308,31 +380,47 @@ export default function AboutScreen() {
       icon: <Database size={18} style={{ color: "#a855f7" }} />,
       category: "Trends & Local SQLite DB",
       badgeColor: "#a855f7",
-      question: "What happens if I refresh prices for items already saved in my local trends?",
+      question:
+        "What happens if I refresh prices for items already saved in my local trends?",
       answerContent: (
         <div style={styles.faqBody}>
           <div style={styles.faqHighlightBox}>
-            <CheckCircle2 size={16} style={{ color: "#10b981", flexShrink: 0, marginTop: "2px" }} />
+            <CheckCircle2
+              size={16}
+              style={{ color: "#10b981", flexShrink: 0, marginTop: "2px" }}
+            />
             <div style={styles.faqHighlightText}>
-              <strong>Zero data loss or duplication.</strong> The local trends and Accepted Prices engine operates on
-              an atomic SQLite schema:
+              <strong>Zero data loss or duplication.</strong> The local trends
+              and Accepted Prices engine operates on an atomic SQLite schema:
             </div>
           </div>
           <p style={styles.faqParagraph}>
-            When you refresh prices or scan latest market listings, the database executes an <code>INSERT OR REPLACE</code> keyed on{" "}
-            <code>(item_name, snapshot_date)</code>. If today’s snapshot already exists, it seamlessly refreshes today's
-            computed median price and active listing count with the freshest market numbers.
+            When you refresh prices or scan latest market listings, the database
+            executes an <code>INSERT OR REPLACE</code> keyed on{" "}
+            <code>(item_name, snapshot_date)</code>. If today’s snapshot already
+            exists, it seamlessly refreshes today's computed median price and
+            active listing count with the freshest market numbers.
           </p>
           <p style={styles.faqParagraph}>
-            Crucially, historical snapshots from previous days are <strong>completely preserved</strong>. This maintains
-            your rolling 7-day, 14-day, and 30-day historical trend windows, which the <strong>OracleNexus v2</strong>{" "}
-            engine uses for momentum, elasticity, and volatility damping calculations.
+            Crucially, historical snapshots from previous days are{" "}
+            <strong>completely preserved</strong>. This maintains your rolling
+            7-day, 14-day, and 30-day historical trend windows, which the{" "}
+            <strong>OracleNexus v2</strong> engine uses for momentum,
+            elasticity, and volatility damping calculations.
           </p>
           <div style={styles.faqDbInfoNote}>
-            <Database size={15} style={{ color: "#a855f7", flexShrink: 0, marginTop: "2px" }} />
+            <Database
+              size={15}
+              style={{ color: "#a855f7", flexShrink: 0, marginTop: "2px" }}
+            />
             <span style={styles.faqDbInfoText}>
-              Snapshot database is saved locally as <code>analytics.sqlite</code>. You can inspect storage metrics, prune retention, or open the local directory in{" "}
-              <strong style={{ color: "var(--so-primary-light, #93c5fd)" }}>Settings &gt; Database &amp; Storage</strong>.
+              Snapshot database is saved locally as{" "}
+              <code>analytics.sqlite</code>. You can inspect storage metrics,
+              prune retention, or open the local directory in{" "}
+              <strong style={{ color: "var(--so-primary-light, #93c5fd)" }}>
+                Settings &gt; Database &amp; Storage
+              </strong>
+              .
             </span>
           </div>
         </div>
@@ -350,7 +438,11 @@ export default function AboutScreen() {
           {/* Main Title & Brand Identity */}
           <div style={styles.heroBrandWrap}>
             <div style={styles.heroLogoBox}>
-              <img src={oracleLogo} alt="Skin Oracle" style={styles.heroLogoImg} />
+              <img
+                src={oracleLogo}
+                alt="Skin Oracle"
+                style={styles.heroLogoImg}
+              />
             </div>
 
             <div style={styles.heroMetaWrap}>
@@ -368,7 +460,8 @@ export default function AboutScreen() {
                 </span>
               </div>
               <p style={styles.heroDescription}>
-                Official High-Frequency CS2 Valuation, Market Depth Analysis & Multi-Market Trading Workstation
+                Official High-Frequency CS2 Valuation, Market Depth Analysis &
+                Multi-Market Trading Workstation
               </p>
             </div>
           </div>
@@ -380,7 +473,8 @@ export default function AboutScreen() {
             style={styles.coBrandBadge}
             onMouseEnter={(e) => {
               e.currentTarget.style.borderColor = "var(--so-primary)";
-              e.currentTarget.style.backgroundColor = "var(--so-surface-card-hover)";
+              e.currentTarget.style.backgroundColor =
+                "var(--so-surface-card-hover)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.borderColor = "var(--so-border-strong)";
@@ -388,13 +482,20 @@ export default function AboutScreen() {
             }}
           >
             <div style={styles.coBrandLogoBox}>
-              <img src={skinsBoatLogo} alt="SkinsBoat" style={styles.coBrandLogoImg} />
+              <img
+                src={skinsBoatLogo}
+                alt="SkinsBoat"
+                style={styles.coBrandLogoImg}
+              />
             </div>
             <div>
               <div style={styles.coBrandSubLabel}>A SKINSBOAT PRODUCT</div>
               <div style={styles.coBrandMainLabel}>
                 SkinsBoat
-                <ExternalLink size={12} style={{ color: "var(--so-text-muted)" }} />
+                <ExternalLink
+                  size={12}
+                  style={{ color: "var(--so-text-muted)" }}
+                />
               </div>
             </div>
           </div>
@@ -410,7 +511,8 @@ export default function AboutScreen() {
               style={getPrimaryBtnStyle(isCheckingUpdate)}
               onMouseEnter={(e) => {
                 if (!isCheckingUpdate) {
-                  e.currentTarget.style.backgroundColor = "var(--so-primary-hover)";
+                  e.currentTarget.style.backgroundColor =
+                    "var(--so-primary-hover)";
                 }
               }}
               onMouseLeave={(e) => {
@@ -427,10 +529,12 @@ export default function AboutScreen() {
               onClick={() => handleOpenExternal(APP_RELEASES_URL)}
               style={styles.secondaryBtn}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = "var(--so-surface-card-hover)";
+                e.currentTarget.style.backgroundColor =
+                  "var(--so-surface-card-hover)";
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = "var(--so-surface-panel)";
+                e.currentTarget.style.backgroundColor =
+                  "var(--so-surface-panel)";
               }}
             >
               <GithubIcon size={14} />
@@ -453,7 +557,11 @@ export default function AboutScreen() {
           </div>
 
           <div style={styles.updateStatusWrap}>
-            <span style={getUpdateStatusDotStyle(updateState?.status === "available")} />
+            <span
+              style={getUpdateStatusDotStyle(
+                updateState?.status === "available",
+              )}
+            />
             <span>
               {updateState?.status === "available"
                 ? `Update v${updateState.info?.version || "new"} is available`
@@ -477,7 +585,8 @@ export default function AboutScreen() {
             style={styles.contactCard}
             onMouseEnter={(e) => {
               e.currentTarget.style.borderColor = "#5865F2";
-              e.currentTarget.style.backgroundColor = "var(--so-surface-card-hover)";
+              e.currentTarget.style.backgroundColor =
+                "var(--so-surface-card-hover)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.borderColor = "var(--so-border-medium)";
@@ -502,7 +611,8 @@ export default function AboutScreen() {
             style={styles.contactCard}
             onMouseEnter={(e) => {
               e.currentTarget.style.borderColor = "#0088cc";
-              e.currentTarget.style.backgroundColor = "var(--so-surface-card-hover)";
+              e.currentTarget.style.backgroundColor =
+                "var(--so-surface-card-hover)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.borderColor = "var(--so-border-medium)";
@@ -555,7 +665,9 @@ export default function AboutScreen() {
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.borderColor = "var(--so-border-medium)";
-                e.currentTarget.style.color = emailCopied ? "#38bdf8" : "var(--so-text-muted)";
+                e.currentTarget.style.color = emailCopied
+                  ? "#38bdf8"
+                  : "var(--so-text-muted)";
               }}
             >
               {emailCopied ? <Check size={14} /> : <Copy size={14} />}
@@ -571,7 +683,9 @@ export default function AboutScreen() {
             <HelpCircle size={18} style={{ color: "var(--so-primary)" }} />
             Frequently Asked Questions
           </h2>
-          <span style={styles.faqHeaderHint}>Instant answers to setup, trends, and pricing</span>
+          <span style={styles.faqHeaderHint}>
+            Instant answers to setup, trends, and pricing
+          </span>
         </div>
 
         <div style={styles.faqContainer}>
@@ -582,17 +696,22 @@ export default function AboutScreen() {
                 key={faq.id}
                 style={{
                   ...styles.faqItemCard,
-                  borderColor: isExpanded ? "var(--so-border-strong)" : "var(--so-border-subtle)",
+                  borderColor: isExpanded
+                    ? "var(--so-border-strong)"
+                    : "var(--so-border-subtle)",
                 }}
               >
                 <button
                   onClick={() => toggleFaq(faq.id)}
                   style={{
                     ...styles.faqHeaderButton,
-                    backgroundColor: isExpanded ? "var(--so-surface-card-hover)" : "var(--so-surface-card)",
+                    backgroundColor: isExpanded
+                      ? "var(--so-surface-card-hover)"
+                      : "var(--so-surface-card)",
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = "var(--so-surface-card-hover)";
+                    e.currentTarget.style.backgroundColor =
+                      "var(--so-surface-card-hover)";
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.backgroundColor = isExpanded
@@ -621,14 +740,24 @@ export default function AboutScreen() {
 
                   <div style={styles.faqToggleIconBox}>
                     {isExpanded ? (
-                      <ChevronUp size={18} style={{ color: "var(--so-primary)" }} />
+                      <ChevronUp
+                        size={18}
+                        style={{ color: "var(--so-primary)" }}
+                      />
                     ) : (
-                      <ChevronDown size={18} style={{ color: "var(--so-text-muted)" }} />
+                      <ChevronDown
+                        size={18}
+                        style={{ color: "var(--so-text-muted)" }}
+                      />
                     )}
                   </div>
                 </button>
 
-                {isExpanded && <div style={styles.faqExpandedContent}>{faq.answerContent}</div>}
+                {isExpanded && (
+                  <div style={styles.faqExpandedContent}>
+                    {faq.answerContent}
+                  </div>
+                )}
               </div>
             );
           })}
@@ -650,9 +779,11 @@ export default function AboutScreen() {
               <h3 style={styles.archCardTitle}>Zero-Trust Local Key Storage</h3>
             </div>
             <p style={styles.archCardText}>
-              All marketplace credentials (CSFloat API Keys, DMarket Keypairs, tokens) are encrypted locally
-              using your operating system's native hardware keychain (Windows DPAPI, macOS Keychain, Linux Secret Service).
-              No third-party trading keys ever touch the SkinsBoat cloud.
+              All marketplace credentials (CSFloat API Keys, DMarket Keypairs,
+              tokens) are encrypted locally using your operating system's native
+              hardware keychain (Windows DPAPI, macOS Keychain, Linux Secret
+              Service). No third-party trading keys ever touch the SkinsBoat
+              cloud.
             </p>
           </div>
 
@@ -663,9 +794,10 @@ export default function AboutScreen() {
               <h3 style={styles.archCardTitle}>Direct Local IP Execution</h3>
             </div>
             <p style={styles.archCardText}>
-              Workstation orders, target listings, and price sweeps are executed directly from your desktop machine to
-              marketplace endpoints. Your trading requests carry your legitimate residential IP, preventing cloud proxy rate
-              limits and marketplace bot flags.
+              Workstation orders, target listings, and price sweeps are executed
+              directly from your desktop machine to marketplace endpoints. Your
+              trading requests carry your legitimate residential IP, preventing
+              cloud proxy rate limits and marketplace bot flags.
             </p>
           </div>
 
@@ -676,9 +808,11 @@ export default function AboutScreen() {
               <h3 style={styles.archCardTitle}>Dual-Tier Valuation Engines</h3>
             </div>
             <p style={styles.archCardText}>
-              Skin Oracle harnesses both <strong>SkinOracle v20 Standard</strong> (heuristic multi-market consensus) and{" "}
-              <strong>OracleNexus v2</strong> (machine-learned momentum & trend elasticity). Evaluate thousands of CS2 items
-              in milliseconds with hyper-stable volatility damping.
+              Skin Oracle harnesses both{" "}
+              <strong>SkinOracle v20 Standard</strong> (heuristic multi-market
+              consensus) and <strong>OracleNexus v2</strong> (machine-learned
+              momentum & trend elasticity). Evaluate thousands of CS2 items in
+              milliseconds with hyper-stable volatility damping.
             </p>
           </div>
         </div>
@@ -687,9 +821,11 @@ export default function AboutScreen() {
       {/* ── 5. Legal Disclaimer & Source Information ── */}
       <div style={styles.footerContainer}>
         <div>
-          Skin Oracle is an official desktop trading terminal developed and maintained by the <strong>SkinsBoat</strong>{" "}
-          team. Not affiliated with Valve Corporation, Counter-Strike 2, CSFloat, or DMarket. All trademarks
-          and registered trademarks are the property of their respective owners.
+          Skin Oracle is an official desktop trading terminal developed and
+          maintained by the <strong>SkinsBoat</strong> team. Not affiliated with
+          Valve Corporation, Counter-Strike 2, CSFloat, or DMarket. All
+          trademarks and registered trademarks are the property of their
+          respective owners.
         </div>
         <div style={styles.footerLinksRow}>
           <span>© 2026 SkinsBoat. All rights reserved.</span>
@@ -722,7 +858,9 @@ const getPrimaryBtnStyle = (isChecking: boolean): React.CSSProperties => ({
   opacity: isChecking ? 0.75 : 1,
 });
 
-const getUpdateStatusDotStyle = (isAvailable: boolean): React.CSSProperties => ({
+const getUpdateStatusDotStyle = (
+  isAvailable: boolean,
+): React.CSSProperties => ({
   ...styles.updateStatusDot,
   backgroundColor: isAvailable ? "#f59e0b" : "#10b981",
 });

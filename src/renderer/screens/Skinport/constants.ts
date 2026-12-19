@@ -19,7 +19,6 @@ export type WearKey = "fn" | "mw" | "ft" | "ww" | "bs";
 /** Presentation density: high-density tape (table) vs matrix cards (grid). */
 export type SkinportViewMode = "tape" | "grid";
 
-
 export interface WearRange {
   key: WearKey;
   label: string;

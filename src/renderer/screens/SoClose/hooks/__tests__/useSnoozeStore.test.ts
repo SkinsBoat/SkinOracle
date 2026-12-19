@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  SNOOZE_OPTIONS,
   makeSnoozeKey,
+  SNOOZE_OPTIONS,
   useSnoozeStore,
 } from "../useSnoozeStore";
 

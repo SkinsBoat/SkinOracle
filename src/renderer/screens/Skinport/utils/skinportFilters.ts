@@ -4,6 +4,11 @@ import type {
 } from "../../../../shared/types/skinport.types";
 import type { AcceptedPriceEntry } from "../../../hooks/useAcceptedPrices";
 import {
+  type CategoryFilter,
+  type SkinportFilterState,
+  type WearKey,
+} from "../constants";
+import {
   classifySkinportItem,
   computeCloseness,
   isSouvenirName,
@@ -12,11 +17,6 @@ import {
   wearKeyFromFloat,
   wearKeyFromName,
 } from "./skinportUtils";
-import {
-  type CategoryFilter,
-  type SkinportFilterState,
-  type WearKey,
-} from "../constants";
 
 export interface CeilingEntry {
   cents: number;
@@ -87,10 +87,7 @@ function inPriceRange(
 // Ordering is fixed: market items use the SoClose default (closeness
 // ascending) and the live feed uses newest-first.
 
-function itemCloseness(
-  item: SkinportMarketItem,
-  ceilings: CeilingMap,
-): number {
+function itemCloseness(item: SkinportMarketItem, ceilings: CeilingMap): number {
   return (
     computeCloseness(
       itemPriceCents(item) ?? Infinity,

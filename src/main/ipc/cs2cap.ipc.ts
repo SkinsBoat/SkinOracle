@@ -1,21 +1,21 @@
 // CS2Cap integration — see src/main/services/CS2CAP_API.md before changing it.
-import { ipcMain, IpcMainInvokeEvent, BrowserWindow } from "electron";
 import axios from "axios";
+import { BrowserWindow, ipcMain, IpcMainInvokeEvent } from "electron";
 import * as readline from "readline";
 import { Readable } from "stream";
-import { secureGet, STORAGE_KEYS } from "../../storage/secure-store";
-import { setLocalPriceCache } from "./skinsnipe.ipc";
-import { trendStore } from "../services/trendStore";
-import { broadcastTrendStoreUpdated } from "./trendEvents";
-import { Cs2CapStreamProgress, Cs2CapFetchResult } from "../../shared/types";
+import { Cs2CapFetchResult, Cs2CapStreamProgress } from "../../shared/types";
 import { MarketScanScope } from "../../shared/types/autoRefresh.types";
+import { secureGet, STORAGE_KEYS } from "../../storage/secure-store";
+import { getAppUserAgent } from "../constants/userAgent";
 import {
-  parseCs2CapLine,
-  getMarketCounts,
   buildCs2CapStreamUrl,
+  getMarketCounts,
+  parseCs2CapLine,
   PriceCache,
 } from "../services/cs2capParser";
-import { getAppUserAgent } from "../constants/userAgent";
+import { trendStore } from "../services/trendStore";
+import { setLocalPriceCache } from "./skinsnipe.ipc";
+import { broadcastTrendStoreUpdated } from "./trendEvents";
 
 let isFetching = false;
 let cancelRequested = false;

@@ -1,13 +1,13 @@
-import React from "react";
 import {
   AlertTriangle,
-  Trash2,
-  Zap,
-  Loader2,
   CheckSquare,
+  Loader2,
   Square,
+  Trash2,
   Wallet,
+  Zap,
 } from "lucide-react";
+import React from "react";
 
 export interface TargetBatchBarProps {
   selectedCount: number;
@@ -194,7 +194,9 @@ export const TargetBatchBar: React.FC<TargetBatchBarProps> = ({
 
 // ── EXTRACTED STYLES & DYNAMIC STYLE HELPERS ─────────────────────────
 
-const getBatchBarContainerStyle = (isSidebarExpanded: boolean): React.CSSProperties => ({
+const getBatchBarContainerStyle = (
+  isSidebarExpanded: boolean,
+): React.CSSProperties => ({
   position: "fixed",
   bottom: "20px",
   left: isSidebarExpanded ? "258px" : "96px",
@@ -210,8 +212,7 @@ const getBatchBarContainerStyle = (isSidebarExpanded: boolean): React.CSSPropert
   padding: "12px 20px",
   borderRadius: "var(--so-radius-md)",
   border: "1px solid var(--so-border-medium)",
-  boxShadow:
-    "0 8px 32px rgba(0, 0, 0, 0.6), 0 0 16px rgba(37, 99, 235, 0.25)",
+  boxShadow: "0 8px 32px rgba(0, 0, 0, 0.6), 0 0 16px rgba(37, 99, 235, 0.25)",
   boxSizing: "border-box",
   transition: "left 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
 });

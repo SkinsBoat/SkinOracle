@@ -1,5 +1,5 @@
+import { AlertTriangle, CheckCircle2, Gauge } from "lucide-react";
 import React from "react";
-import { Gauge, AlertTriangle, CheckCircle2 } from "lucide-react";
 
 interface CSFloatBuyLimitIndicatorProps {
   balance?: number;
@@ -164,13 +164,21 @@ export const CSFloatBuyLimitIndicator: React.FC<
       <div style={styles.barTrack}>
         {/* Baseline Active Orders Fill */}
         <div
-          style={getActiveFillStyle(activePct, statusTheme.barGradient, selectedPct)}
+          style={getActiveFillStyle(
+            activePct,
+            statusTheme.barGradient,
+            selectedPct,
+          )}
         />
 
         {/* Selected Cards Fill (Preview Segment with animated striped pattern) */}
         {selectedPct > 0 && (
           <div
-            style={getSelectedFillStyle(selectedPct, statusTheme.previewGradient, activePct)}
+            style={getSelectedFillStyle(
+              selectedPct,
+              statusTheme.previewGradient,
+              activePct,
+            )}
           />
         )}
 
@@ -183,10 +191,7 @@ export const CSFloatBuyLimitIndicator: React.FC<
         <div style={styles.metricsLeft}>
           <span>
             Active:{" "}
-            <strong
-              className="tabular-nums"
-              style={styles.activeOrdersText}
-            >
+            <strong className="tabular-nums" style={styles.activeOrdersText}>
               ${activeOrdersTotal.toFixed(2)}
             </strong>
           </span>

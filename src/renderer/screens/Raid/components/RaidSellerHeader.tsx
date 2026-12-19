@@ -1,9 +1,9 @@
-import React from 'react';
-import { ExternalLink, RefreshCw, Star, Store } from 'lucide-react';
-import { RaidSeller } from '../../../../shared/types/raid.types';
-import { MarketLogo } from '../../../components/MarketLogo';
-import { formatTimeAgo } from '../../../utils/timeAgo';
-import { getRaidMarketplaceName } from '../utils/raidUtils';
+import { ExternalLink, RefreshCw, Star, Store } from "lucide-react";
+import React from "react";
+import { RaidSeller } from "../../../../shared/types/raid.types";
+import { MarketLogo } from "../../../components/MarketLogo";
+import { formatTimeAgo } from "../../../utils/timeAgo";
+import { getRaidMarketplaceName } from "../utils/raidUtils";
 
 export interface RaidSellerHeaderProps {
   seller: RaidSeller;
@@ -41,10 +41,10 @@ export const RaidSellerHeader: React.FC<RaidSellerHeaderProps> = ({
           </div>
           <div style={styles.metaRow}>
             <span style={styles.metaText}>
-              {loadedCount} listing{loadedCount === 1 ? '' : 's'} loaded
-              {typeof listedTotal === 'number' && listedTotal !== loadedCount
+              {loadedCount} listing{loadedCount === 1 ? "" : "s"} loaded
+              {typeof listedTotal === "number" && listedTotal !== loadedCount
                 ? ` of ${listedTotal}`
-                : ''}
+                : ""}
             </span>
             {scannedAt && (
               <span style={styles.metaText}>
@@ -89,12 +89,12 @@ export const RaidSellerHeader: React.FC<RaidSellerHeaderProps> = ({
           style={getBookmarkStyle(isBookmarked)}
           title={
             isBookmarked
-              ? 'Remove this seller from saved sellers'
-              : 'Save this seller for quick rescanning'
+              ? "Remove this seller from saved sellers"
+              : "Save this seller for quick rescanning"
           }
         >
-          <Star size={13} fill={isBookmarked ? '#fbbf24' : 'none'} />
-          <span>{isBookmarked ? 'Saved' : 'Save'}</span>
+          <Star size={13} fill={isBookmarked ? "#fbbf24" : "none"} />
+          <span>{isBookmarked ? "Saved" : "Save"}</span>
         </button>
       </div>
     </div>
@@ -103,116 +103,116 @@ export const RaidSellerHeader: React.FC<RaidSellerHeaderProps> = ({
 
 const styles: Record<string, React.CSSProperties> = {
   card: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: '14px',
-    flexWrap: 'wrap',
-    padding: '12px 14px',
-    borderRadius: '12px',
-    backgroundColor: 'var(--so-surface-card, #131720)',
-    border: '1px solid var(--so-border-subtle, #1e2430)',
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "14px",
+    flexWrap: "wrap",
+    padding: "12px 14px",
+    borderRadius: "12px",
+    backgroundColor: "var(--so-surface-card, #131720)",
+    border: "1px solid var(--so-border-subtle, #1e2430)",
   },
   left: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '12px',
+    display: "flex",
+    alignItems: "center",
+    gap: "12px",
     minWidth: 0,
   },
   identity: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '3px',
+    display: "flex",
+    flexDirection: "column",
+    gap: "3px",
     minWidth: 0,
   },
   nameRow: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
   },
   name: {
-    fontSize: '15px',
+    fontSize: "15px",
     fontWeight: 800,
-    color: 'var(--so-text-primary, #f8fafc)',
-    letterSpacing: '-0.2px',
-    whiteSpace: 'nowrap',
-    overflow: 'hidden',
-    textOverflow: 'ellipsis',
-    maxWidth: '320px',
+    color: "var(--so-text-primary, #f8fafc)",
+    letterSpacing: "-0.2px",
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    maxWidth: "320px",
   },
   marketBadge: {
-    fontSize: '10px',
+    fontSize: "10px",
     fontWeight: 800,
-    letterSpacing: '0.4px',
-    padding: '2px 7px',
-    borderRadius: '20px',
-    backgroundColor: 'rgba(56, 189, 248, 0.1)',
-    border: '1px solid rgba(56, 189, 248, 0.28)',
-    color: '#38bdf8',
+    letterSpacing: "0.4px",
+    padding: "2px 7px",
+    borderRadius: "20px",
+    backgroundColor: "rgba(56, 189, 248, 0.1)",
+    border: "1px solid rgba(56, 189, 248, 0.28)",
+    color: "#38bdf8",
   },
   metaRow: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '6px',
-    flexWrap: 'wrap',
+    display: "flex",
+    alignItems: "center",
+    gap: "6px",
+    flexWrap: "wrap",
   },
   metaText: {
-    fontSize: '11.5px',
-    color: 'var(--so-text-muted, #94a3b8)',
-    fontFamily: 'monospace',
+    fontSize: "11.5px",
+    color: "var(--so-text-muted, #94a3b8)",
+    fontFamily: "monospace",
   },
   actions: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
-    flexWrap: 'wrap',
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    flexWrap: "wrap",
   },
   ghostBtn: {
-    height: '34px',
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '6px',
-    padding: '0 12px',
-    borderRadius: '8px',
-    backgroundColor: 'var(--so-surface-panel, #181d27)',
-    border: '1px solid var(--so-border-subtle, #1e2430)',
-    color: 'var(--so-text-secondary, #94a3b8)',
-    fontSize: '12px',
+    height: "34px",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    padding: "0 12px",
+    borderRadius: "8px",
+    backgroundColor: "var(--so-surface-panel, #181d27)",
+    border: "1px solid var(--so-border-subtle, #1e2430)",
+    color: "var(--so-text-secondary, #94a3b8)",
+    fontSize: "12px",
     fontWeight: 700,
-    cursor: 'pointer',
-    boxSizing: 'border-box',
+    cursor: "pointer",
+    boxSizing: "border-box",
   },
 };
 
 /** Masks a SteamID, leaving only the last 5 characters visible. */
 function maskSteamId(value: string): string {
   const visible = value.slice(-5);
-  return `${'*'.repeat(Math.max(0, value.length - visible.length))}${visible}`;
+  return `${"*".repeat(Math.max(0, value.length - visible.length))}${visible}`;
 }
 
 function getSpinStyle(isScanning: boolean): React.CSSProperties {
   return {
-    animation: isScanning ? 'spin 1s linear infinite' : 'none',
-    color: 'inherit',
+    animation: isScanning ? "spin 1s linear infinite" : "none",
+    color: "inherit",
   };
 }
 
 function getBookmarkStyle(isBookmarked: boolean): React.CSSProperties {
   return {
-    height: '34px',
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '6px',
-    padding: '0 12px',
-    borderRadius: '8px',
-    backgroundColor: isBookmarked ? 'rgba(251, 191, 36, 0.1)' : 'transparent',
+    height: "34px",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    padding: "0 12px",
+    borderRadius: "8px",
+    backgroundColor: isBookmarked ? "rgba(251, 191, 36, 0.1)" : "transparent",
     border: isBookmarked
-      ? '1px solid rgba(251, 191, 36, 0.4)'
-      : '1px solid var(--so-border-subtle, #1e2430)',
-    color: isBookmarked ? '#fbbf24' : 'var(--so-text-secondary, #94a3b8)',
-    fontSize: '12px',
+      ? "1px solid rgba(251, 191, 36, 0.4)"
+      : "1px solid var(--so-border-subtle, #1e2430)",
+    color: isBookmarked ? "#fbbf24" : "var(--so-text-secondary, #94a3b8)",
+    fontSize: "12px",
     fontWeight: 700,
-    cursor: 'pointer',
-    boxSizing: 'border-box',
+    cursor: "pointer",
+    boxSizing: "border-box",
   };
 }

@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react";
 import {
-  Download,
-  RefreshCw,
-  X,
-  Sparkles,
   AlertCircle,
   CheckCircle2,
+  Download,
+  RefreshCw,
+  Sparkles,
+  X,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { UpdateStatusState } from "../../shared/types";
 
 interface UpdateNotificationProps {

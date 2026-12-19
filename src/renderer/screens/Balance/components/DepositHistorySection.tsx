@@ -1,15 +1,15 @@
-import React, { useEffect, useState, useCallback } from "react";
 import {
-  Receipt,
-  ExternalLink,
-  RefreshCw,
-  Clock,
-  CheckCircle2,
   AlertCircle,
-  Lock,
+  CheckCircle2,
+  Clock,
   Coins,
+  ExternalLink,
+  Lock,
   PlusCircle,
+  Receipt,
+  RefreshCw,
 } from "lucide-react";
+import React, { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
 interface DepositItem {
@@ -165,9 +165,10 @@ export default function DepositHistorySection({
                 const amountVal =
                   typeof dep.amountUsd === "number" && !isNaN(dep.amountUsd)
                     ? dep.amountUsd
-                    : typeof dep.amountCents === "number" && !isNaN(dep.amountCents)
-                    ? dep.amountCents / 100
-                    : Number(dep.amountUsd ?? dep.amountCents ?? 0) || 0;
+                    : typeof dep.amountCents === "number" &&
+                        !isNaN(dep.amountCents)
+                      ? dep.amountCents / 100
+                      : Number(dep.amountUsd ?? dep.amountCents ?? 0) || 0;
 
                 return (
                   <tr key={dep.id} style={styles.tableRow}>
@@ -240,9 +241,7 @@ export default function DepositHistorySection({
                         {!isCompleted && (
                           <button
                             onClick={() => handleSync(dep.id)}
-                            disabled={
-                              isLockedAntiSpam || syncingId === dep.id
-                            }
+                            disabled={isLockedAntiSpam || syncingId === dep.id}
                             style={getSyncBtnStyle(isLockedAntiSpam)}
                             title={
                               isLockedAntiSpam
@@ -259,9 +258,7 @@ export default function DepositHistorySection({
                               <>
                                 <RefreshCw
                                   size={11}
-                                  className={
-                                    syncingId === dep.id ? "spin" : ""
-                                  }
+                                  className={syncingId === dep.id ? "spin" : ""}
                                 />
                                 <span>Sync</span>
                               </>
@@ -384,7 +381,9 @@ function getSyncBtnStyle(isLocked: boolean): React.CSSProperties {
     backgroundColor: isLocked
       ? "rgba(255, 255, 255, 0.03)"
       : "var(--so-surface-card, #1e293b)",
-    color: isLocked ? "var(--so-text-muted, #94a3b8)" : "var(--so-text-primary, #ffffff)",
+    color: isLocked
+      ? "var(--so-text-muted, #94a3b8)"
+      : "var(--so-text-primary, #ffffff)",
     cursor: isLocked ? "not-allowed" : "pointer",
     opacity: isLocked ? 0.6 : 1,
     transition: "all 0.15s ease",

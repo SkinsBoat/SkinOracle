@@ -1,17 +1,17 @@
-import React, { useState } from "react";
 import {
-  Zap,
-  Wallet,
-  Loader2,
-  CheckSquare,
-  Square,
-  X,
-  PlusCircle,
   AlertTriangle,
+  CheckSquare,
   Eye,
   EyeOff,
   Info,
+  Loader2,
+  PlusCircle,
+  Square,
+  Wallet,
+  X,
+  Zap,
 } from "lucide-react";
+import React, { useState } from "react";
 import {
   CSFloatSoCloseCard,
   SoCloseResultItem,
@@ -134,9 +134,7 @@ export const SoCloseTab: React.FC<SoCloseTabProps> = ({
         <div style={styles.leftInputsWrapper}>
           {/* Price Range Filter Inputs */}
           <div style={styles.filterPill}>
-            <span style={styles.filterLabel}>
-              Price Range ($):
-            </span>
+            <span style={styles.filterLabel}>Price Range ($):</span>
             <input
               type="number"
               min="0"
@@ -198,9 +196,7 @@ export const SoCloseTab: React.FC<SoCloseTabProps> = ({
 
           {/* Max Closeness Distance Input */}
           <div style={styles.filterPill}>
-            <span style={styles.filterLabel}>
-              Max Distance:
-            </span>
+            <span style={styles.filterLabel}>Max Distance:</span>
             <input
               type="number"
               step="0.01"
@@ -222,10 +218,7 @@ export const SoCloseTab: React.FC<SoCloseTabProps> = ({
               style={styles.sssLabel}
             >
               SSS:
-              <Info
-                size={12}
-                style={styles.sssInfoIcon}
-              />
+              <Info size={12} style={styles.sssInfoIcon} />
             </span>
             <input
               type="number"
@@ -252,9 +245,7 @@ export const SoCloseTab: React.FC<SoCloseTabProps> = ({
 
           {/* Wear Condition Selector Badges */}
           <div style={styles.wearsWrapper}>
-            <span style={styles.wearsLabel}>
-              Wears:
-            </span>
+            <span style={styles.wearsLabel}>Wears:</span>
             {[
               { key: "fn", label: "FN" },
               { key: "mw", label: "MW" },
@@ -357,9 +348,14 @@ export const SoCloseTab: React.FC<SoCloseTabProps> = ({
               {maxLimitValue > 0 && (
                 <>
                   <span style={styles.bulletSeparator}>•</span>
-                  <span style={getProjectedValueContainerStyle(isLimitExceeded)}>
+                  <span
+                    style={getProjectedValueContainerStyle(isLimitExceeded)}
+                  >
                     {isLimitExceeded && (
-                      <AlertTriangle size={12} style={styles.limitWarningIcon} />
+                      <AlertTriangle
+                        size={12}
+                        style={styles.limitWarningIcon}
+                      />
                     )}
                     <span>
                       Projected:{" "}
@@ -412,23 +408,15 @@ export const SoCloseTab: React.FC<SoCloseTabProps> = ({
       {/* So Close Grid View */}
       <div style={styles.gridScrollView}>
         {visibleSoCloseResults.length === 0 ? (
-          <div
-            className="card"
-            style={styles.emptyCard}
-          >
+          <div className="card" style={styles.emptyCard}>
             {isSoCloseRunning ? (
               <div>
                 Scanning CSFloat market prices against Step 2 Accepted Prices...
               </div>
             ) : (
               <div>
-                <Zap
-                  size={32}
-                  style={styles.emptyIcon}
-                />
-                <div
-                  style={styles.emptyTitle}
-                >
+                <Zap size={32} style={styles.emptyIcon} />
+                <div style={styles.emptyTitle}>
                   {soCloseResults.length > 0
                     ? "All Results Already Ordered"
                     : "No Opportunities Found"}
@@ -442,9 +430,7 @@ export const SoCloseTab: React.FC<SoCloseTabProps> = ({
             )}
           </div>
         ) : (
-          <div
-            style={getCardsGridStyle(selectedSoCloseCount > 0)}
-          >
+          <div style={getCardsGridStyle(selectedSoCloseCount > 0)}>
             {visibleSoCloseResults.map((item) => {
               const isSelected = !!selectedSoCloseItems[item.name];
               const isProcessing = soCloseProcessingName === item.name;
@@ -497,14 +483,14 @@ const getWearBadgeStyle = (active: boolean): React.CSSProperties => ({
   fontWeight: 800,
   borderRadius: "3px",
   cursor: "pointer",
-  backgroundColor: active
-    ? "var(--so-primary)"
-    : "var(--so-surface-panel)",
+  backgroundColor: active ? "var(--so-primary)" : "var(--so-surface-panel)",
   color: active ? "#ffffff" : "var(--so-text-muted)",
   border: active ? "none" : "1px solid var(--so-border-subtle)",
 });
 
-const getFloatingToolbarStyle = (isSidebarExpanded: boolean): React.CSSProperties => ({
+const getFloatingToolbarStyle = (
+  isSidebarExpanded: boolean,
+): React.CSSProperties => ({
   position: "fixed",
   bottom: "24px",
   left: isSidebarExpanded ? "246px" : "84px",
@@ -514,8 +500,7 @@ const getFloatingToolbarStyle = (isSidebarExpanded: boolean): React.CSSPropertie
   backdropFilter: "blur(12px)",
   border: "1px solid var(--so-primary)",
   borderRadius: "var(--so-radius-md)",
-  boxShadow:
-    "0 8px 32px rgba(0, 0, 0, 0.6), 0 0 16px rgba(99, 102, 241, 0.25)",
+  boxShadow: "0 8px 32px rgba(0, 0, 0, 0.6), 0 0 16px rgba(99, 102, 241, 0.25)",
   padding: "12px 20px",
   display: "flex",
   justifyContent: "space-between",
@@ -526,7 +511,9 @@ const getFloatingToolbarStyle = (isSidebarExpanded: boolean): React.CSSPropertie
   transition: "left 0.2s ease",
 });
 
-const getProjectedValueContainerStyle = (isLimitExceeded: boolean): React.CSSProperties => ({
+const getProjectedValueContainerStyle = (
+  isLimitExceeded: boolean,
+): React.CSSProperties => ({
   display: "inline-flex",
   alignItems: "center",
   gap: "4px",
@@ -534,7 +521,9 @@ const getProjectedValueContainerStyle = (isLimitExceeded: boolean): React.CSSPro
   fontWeight: 700,
 });
 
-const getProjectedTotalTextStyle = (isLimitExceeded: boolean): React.CSSProperties => ({
+const getProjectedTotalTextStyle = (
+  isLimitExceeded: boolean,
+): React.CSSProperties => ({
   color: isLimitExceeded ? "#ef4444" : "var(--so-accent-cyan)",
 });
 

@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   DEALMAKER_MARKET_IDS,
   DEALMAKER_STORE_LINK_MARKETS,
@@ -49,8 +49,11 @@ describe("DealMaker market registry", () => {
   describe("validateDealMakerLink", () => {
     it("accepts CSFloat listing and store links", () => {
       expect(
-        validateDealMakerLink("csfloat", "listing", "https://csfloat.com/item/1")
-          .valid,
+        validateDealMakerLink(
+          "csfloat",
+          "listing",
+          "https://csfloat.com/item/1",
+        ).valid,
       ).toBe(true);
       expect(
         validateDealMakerLink(
@@ -81,8 +84,11 @@ describe("DealMaker market registry", () => {
         ).valid,
       ).toBe(true);
       expect(
-        validateDealMakerLink("skinport", "store", "https://skinport.com/shop/32aG0oR")
-          .valid,
+        validateDealMakerLink(
+          "skinport",
+          "store",
+          "https://skinport.com/shop/32aG0oR",
+        ).valid,
       ).toBe(true);
       expect(
         validateDealMakerLink("skinport", "store", "https://skinport.com/shop")
@@ -92,15 +98,21 @@ describe("DealMaker market registry", () => {
 
     it("validates Skins.com listing links", () => {
       expect(
-        validateDealMakerLink("skinscom", "listing", "https://skins.com/item/abc")
-          .valid,
+        validateDealMakerLink(
+          "skinscom",
+          "listing",
+          "https://skins.com/item/abc",
+        ).valid,
       ).toBe(true);
     });
 
     it("validates Skinport item links (https://skinport.com/i/<code>)", () => {
       expect(
-        validateDealMakerLink("skinport", "listing", "https://skinport.com/i/YBAOM21G1QC")
-          .valid,
+        validateDealMakerLink(
+          "skinport",
+          "listing",
+          "https://skinport.com/i/YBAOM21G1QC",
+        ).valid,
       ).toBe(true);
       expect(
         validateDealMakerLink(

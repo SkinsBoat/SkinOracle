@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // Mock tweetnacl and secure store
 vi.mock("tweetnacl", () => ({
@@ -17,8 +17,10 @@ vi.mock("tweetnacl", () => ({
 
 vi.mock("../../../storage/secure-store", () => ({
   secureGet: (key: string) => {
-    if (key && key.includes("public")) return "0123456789abcdef0123456789abcdef";
-    if (key && key.includes("secret")) return "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+    if (key && key.includes("public"))
+      return "0123456789abcdef0123456789abcdef";
+    if (key && key.includes("secret"))
+      return "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
     return null;
   },
   STORAGE_KEYS: {
@@ -32,7 +34,12 @@ vi.mock("axios", () => ({
   default: vi.fn().mockImplementation((config: any) => {
     return Promise.resolve({
       status: 200,
-      data: { success: true, configUrl: config.url, configMethod: config.method, configData: config.data },
+      data: {
+        success: true,
+        configUrl: config.url,
+        configMethod: config.method,
+        configData: config.data,
+      },
     });
   }),
 }));
@@ -94,7 +101,10 @@ describe("DMarket OpenAPI Alignment Unit Tests", () => {
     ];
 
     for (const ch of expectedChannels) {
-      expect(handlers[ch], `Expected handler for ${ch} to be registered`).toBeDefined();
+      expect(
+        handlers[ch],
+        `Expected handler for ${ch} to be registered`,
+      ).toBeDefined();
     }
   });
 
@@ -162,8 +172,12 @@ describe("DMarket OpenAPI Alignment Unit Tests", () => {
 
     it("should throw error if empty array or invalid items passed", async () => {
       const handler = handlers["dmarket:deposit-assets"];
-      await expect(handler(null, [])).rejects.toThrow("No assets provided for deposit");
-      await expect(handler(null, ["", null])).rejects.toThrow("No valid asset IDs resolved for deposit");
+      await expect(handler(null, [])).rejects.toThrow(
+        "No assets provided for deposit",
+      );
+      await expect(handler(null, ["", null])).rejects.toThrow(
+        "No valid asset IDs resolved for deposit",
+      );
     });
   });
 
@@ -200,7 +214,9 @@ describe("DMarket OpenAPI Alignment Unit Tests", () => {
 
     it("should reject if title is missing", async () => {
       const handler = handlers["dmarket:get-last-sales"];
-      await expect(handler(null, {} as any)).rejects.toThrow("Item title is required");
+      await expect(handler(null, {} as any)).rejects.toThrow(
+        "Item title is required",
+      );
     });
   });
 
@@ -305,8 +321,16 @@ describe("DMarket OpenAPI Alignment Unit Tests", () => {
 
       const handler = handlers["dmarket:batch-create-targets"];
       const res = await handler(null, [
-        { Title: "Skin 1", Amount: 1, Price: { Currency: "USD", Amount: 10.5 } },
-        { Title: "Skin 2", Amount: 2, Price: { Currency: "USD", Amount: 20.0 } },
+        {
+          Title: "Skin 1",
+          Amount: 1,
+          Price: { Currency: "USD", Amount: 10.5 },
+        },
+        {
+          Title: "Skin 2",
+          Amount: 2,
+          Price: { Currency: "USD", Amount: 20.0 },
+        },
       ]);
 
       expect(res.Result).toHaveLength(2);

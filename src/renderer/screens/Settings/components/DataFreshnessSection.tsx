@@ -1,10 +1,5 @@
+import { AlertTriangle, Clock, RotateCcw, ShieldCheck } from "lucide-react";
 import React, { useState } from "react";
-import {
-  Clock,
-  RotateCcw,
-  ShieldCheck,
-  AlertTriangle,
-} from "lucide-react";
 import { useDataFreshnessStore } from "../../../store/useDataFreshnessStore";
 import { formatTtlLabel } from "../../../utils/dataFreshness";
 
@@ -101,10 +96,7 @@ const ExpiryField: React.FC<ExpiryFieldProps> = ({
             <select
               value={customUnit}
               onChange={(e) =>
-                applyCustom(
-                  customValue,
-                  e.target.value as "minutes" | "hours",
-                )
+                applyCustom(customValue, e.target.value as "minutes" | "hours")
               }
               style={styles.customSelect}
               aria-label={`${label} custom unit`}
@@ -142,7 +134,9 @@ export const DataFreshnessSection: React.FC = () => {
             <Clock size={18} style={{ color: "var(--so-primary)" }} />
           </div>
           <div>
-            <h2 style={styles.cardTitle}>Data Freshness &amp; Expiry Windows</h2>
+            <h2 style={styles.cardTitle}>
+              Data Freshness &amp; Expiry Windows
+            </h2>
             <p style={styles.cardSubtitle}>
               Set how long locally held prices stay trustworthy. Workstations
               flag data past its window so you never act on stale ceilings or
@@ -162,9 +156,7 @@ export const DataFreshnessSection: React.FC = () => {
 
         <div style={styles.controlRow}>
           <div style={styles.labelCol}>
-            <span style={styles.controlLabel}>
-              Surface Stale-Data Warnings
-            </span>
+            <span style={styles.controlLabel}>Surface Stale-Data Warnings</span>
             <span style={styles.controlDesc}>
               Show a warning in workstations when cached prices or calculated
               ceilings are older than their configured expiry window. This is
@@ -186,13 +178,7 @@ export const DataFreshnessSection: React.FC = () => {
       </div>
 
       {/* Expiry Windows Card */}
-      <div
-        style={
-          freshnessWarningsEnabled
-            ? styles.card
-            : styles.cardDisabled
-        }
-      >
+      <div style={freshnessWarningsEnabled ? styles.card : styles.cardDisabled}>
         <div style={styles.sectionHeaderRow}>
           <div style={styles.sectionIconRow}>
             <AlertTriangle size={16} style={{ color: "#f59e0b" }} />

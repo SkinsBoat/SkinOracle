@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   buildDmarketSpendableBalance,
   getTradeProtectedSpendableCents,
@@ -23,15 +23,17 @@ describe("dmarketUtils - balance helpers", () => {
 
   describe("getTradeProtectedSpendableCents", () => {
     it("reads usdTradeProtected from the balance response", () => {
-      expect(getTradeProtectedSpendableCents({ usdTradeProtected: "4240" })).toBe(
-        4240,
-      );
+      expect(
+        getTradeProtectedSpendableCents({ usdTradeProtected: "4240" }),
+      ).toBe(4240);
     });
 
     it("returns 0 when absent or invalid", () => {
       expect(getTradeProtectedSpendableCents({})).toBe(0);
       expect(getTradeProtectedSpendableCents(null)).toBe(0);
-      expect(getTradeProtectedSpendableCents({ usdTradeProtected: "0" })).toBe(0);
+      expect(getTradeProtectedSpendableCents({ usdTradeProtected: "0" })).toBe(
+        0,
+      );
     });
   });
 

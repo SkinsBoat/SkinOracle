@@ -1,8 +1,5 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import {
-  formatTimeAgo,
-
-} from "../timeAgo";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { formatTimeAgo } from "../timeAgo";
 
 describe("timeAgo utils", () => {
   const baseTime = new Date("2026-09-23T12:00:00.000Z").getTime();
@@ -44,9 +41,7 @@ describe("timeAgo utils", () => {
     });
 
     it("returns hours ago for timestamps under 24 hours", () => {
-      const twoHoursAgo = new Date(
-        baseTime - 2 * 60 * 60 * 1000,
-      ).toISOString();
+      const twoHoursAgo = new Date(baseTime - 2 * 60 * 60 * 1000).toISOString();
       expect(formatTimeAgo(twoHoursAgo)).toBe("2h ago");
 
       const twentyThreeHoursAgo = new Date(
@@ -62,5 +57,4 @@ describe("timeAgo utils", () => {
       expect(formatTimeAgo(threeDaysAgo)).toBe("3d ago");
     });
   });
-
 });

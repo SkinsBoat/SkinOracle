@@ -6,6 +6,12 @@
  * No DOM / IPC access here so the whole module is unit-testable.
  */
 
+import { SKINPORT_SITE } from "../../../../shared/raidStorefront";
+import { CsFloatStallApiResponse } from "../../../../shared/types/csfloat.types";
+import {
+  DmarketStoreApiResponse,
+  DmarketStoreOffer,
+} from "../../../../shared/types/dmarket.types";
 import {
   DEFAULT_RAID_FILTERS,
   RaidAuditResult,
@@ -17,28 +23,25 @@ import {
   RaidOfferRow,
   RaidSeller,
   RaidStockItem,
-} from '../../../../shared/types/raid.types';
+} from "../../../../shared/types/raid.types";
 import {
   SkinportShopApiItem,
   SkinportShopApiResponse,
-} from '../../../../shared/types/skinport.types';
-import { CsFloatStallApiResponse } from '../../../../shared/types/csfloat.types';
-import { DmarketStoreApiResponse, DmarketStoreOffer } from '../../../../shared/types/dmarket.types';
+} from "../../../../shared/types/skinport.types";
 import type {
   SteamInventoryDescription,
   SteamInventoryResponse,
-} from '../../../../shared/types/steam.types';
-import { SKINPORT_SITE } from '../../../../shared/raidStorefront';
-import { resolveItemImageUrl } from '../../../../shared/utils/itemImageUrl';
+} from "../../../../shared/types/steam.types";
+import { resolveItemImageUrl } from "../../../../shared/utils/itemImageUrl";
 
 // Storefront resolution is shared with the main process (clipboard paste).
 export {
-  RAID_PROVIDERS,
-  getRaidProvider,
   getRaidMarketplaceName,
+  getRaidProvider,
   parseStorefrontUrl,
+  RAID_PROVIDERS,
   SKINPORT_SITE,
-} from '../../../../shared/raidStorefront';
+} from "../../../../shared/raidStorefront";
 
 /** Converts a Skinport shop listing (USD cents) into the RAID shape (USD). */
 export function normalizeSkinportItem(
@@ -46,15 +49,15 @@ export function normalizeSkinportItem(
   index = 0,
 ): RaidStockItem {
   const toUsd = (cents: number | undefined): number | undefined =>
-    typeof cents === 'number' && Number.isFinite(cents) ? cents / 100 : undefined;
+    typeof cents === "number" && Number.isFinite(cents)
+      ? cents / 100
+      : undefined;
 
   return {
     id: String(
-      item.saleId ??
-        item.shortId ??
-        `${item.marketHashName}:${index}`,
+      item.saleId ?? item.shortId ?? `${item.marketHashName}:${index}`,
     ),
-    marketplace: 'skinport',
+    marketplace: "skinport",
     marketHashName: item.marketHashName,
     price: toUsd(item.salePrice) ?? 0,
     referencePrice: toUsd(item.referencePrice),
@@ -67,7 +70,7 @@ export function normalizeSkinportItem(
     rarity: item.rarity,
     rarityColor: item.rarityColor,
     collection: item.collection ?? undefined,
-    floatValue: typeof item.wear === 'number' ? item.wear : undefined,
+    floatValue: typeof item.wear === "number" ? item.wear : undefined,
     stattrak: item.stattrak,
     souvenir: item.souvenir,
   };
@@ -86,12 +89,12 @@ export function normalizeSkinportShop(
     .map((item, index) => normalizeSkinportItem(item, index))
     .filter((item) => item.marketHashName && item.price > 0);
 
-  const handle = res.shopLink || '';
+  const handle = res.shopLink || "";
   return {
     seller: {
-      marketplace: 'skinport',
+      marketplace: "skinport",
       id: handle,
-      name: res.shopName || handle || 'Unknown Seller',
+      name: res.shopName || handle || "Unknown Seller",
       url: handle ? `${SKINPORT_SITE}/shop/${handle}` : SKINPORT_SITE,
       steamId: res.shopSteamId,
       reportedTotal: res.filter?.total,
@@ -100,16 +103,19 @@ export function normalizeSkinportShop(
   };
 }
 
-function steamImageUrl(hash: string | undefined, marketHashName: string): string {
+function steamImageUrl(
+  hash: string | undefined,
+  marketHashName: string,
+): string {
   return resolveItemImageUrl(marketHashName, hash);
 }
 
 const toUsd = (cents: number | undefined): number | undefined =>
-  typeof cents === 'number' && Number.isFinite(cents) ? cents / 100 : undefined;
+  typeof cents === "number" && Number.isFinite(cents) ? cents / 100 : undefined;
 
 function toFloat(value: string | number | undefined): number | undefined {
-  if (typeof value === 'number' && Number.isFinite(value)) return value;
-  if (typeof value === 'string') {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string") {
     const parsed = parseFloat(value);
     return Number.isFinite(parsed) ? parsed : undefined;
   }
@@ -127,7 +133,10 @@ export function normalizeCsFloatStall(
     .map((entry) => {
       // Auctions are excluded: their `price` is the live top bid, not the
       // seller's asking price, so they are not comparable against a ceiling.
-      if (typeof entry.type === 'string' && entry.type.toLowerCase() === 'auction') {
+      if (
+        typeof entry.type === "string" &&
+        entry.type.toLowerCase() === "auction"
+      ) {
         return null;
       }
 
@@ -139,7 +148,7 @@ export function normalizeCsFloatStall(
       const reference = entry.reference || {};
       return {
         id: String(entry.id ?? `${name}:${entry.price}`),
-        marketplace: 'csfloat',
+        marketplace: "csfloat",
         marketHashName: name,
         price,
         referencePrice:
@@ -157,13 +166,15 @@ export function normalizeCsFloatStall(
     .filter((item): item is RaidStockItem => item !== null);
 
   const first = raw[0]?.seller;
-  const steamId = first?.steam_id || steamIdHint || '';
+  const steamId = first?.steam_id || steamIdHint || "";
   return {
     seller: {
-      marketplace: 'csfloat',
+      marketplace: "csfloat",
       id: steamId,
-      name: first?.username || 'CSFloat Seller',
-      url: steamId ? `https://csfloat.com/stall/${steamId}` : 'https://csfloat.com',
+      name: first?.username || "CSFloat Seller",
+      url: steamId
+        ? `https://csfloat.com/stall/${steamId}`
+        : "https://csfloat.com",
       steamId,
       reportedTotal: items.length,
     },
@@ -171,7 +182,9 @@ export function normalizeCsFloatStall(
   };
 }
 
-function extractDmarketOffers(res: DmarketStoreApiResponse): DmarketStoreOffer[] {
+function extractDmarketOffers(
+  res: DmarketStoreApiResponse,
+): DmarketStoreOffer[] {
   if (Array.isArray(res?.offers)) return res.offers;
   if (Array.isArray(res?.objects)) return res.objects;
   if (Array.isArray(res?.items)) return res.items;
@@ -197,7 +210,7 @@ export function normalizeDmarketStore(
             offer.assetId ??
             `${name}:${offer.priceCents}:${index}`,
         ),
-        marketplace: 'dmarket',
+        marketplace: "dmarket",
         marketHashName: name,
         price,
         referencePrice: toUsd(offer.recommendedPrice),
@@ -206,7 +219,7 @@ export function normalizeDmarketStore(
         quality: offer.cs2?.quality,
         rarity: offer.cs2?.quality,
         rarityColor: offer.backgroundColor
-          ? `#${String(offer.backgroundColor).replace(/^#/, '')}`
+          ? `#${String(offer.backgroundColor).replace(/^#/, "")}`
           : undefined,
         floatValue: toFloat(offer.cs2?.floatValue),
         stattrak: /StatTrak/i.test(name),
@@ -216,17 +229,17 @@ export function normalizeDmarketStore(
     .filter((item): item is RaidStockItem => item !== null);
 
   const total =
-    typeof res?.total === 'number'
+    typeof res?.total === "number"
       ? res.total
-      : typeof res?.total?.items === 'number'
+      : typeof res?.total?.items === "number"
         ? res.total.items
         : items.length;
 
   return {
     seller: {
-      marketplace: 'dmarket',
+      marketplace: "dmarket",
       id: address,
-      name: 'DMarket Seller',
+      name: "DMarket Seller",
       url: `https://dmarket.com/ingame-items/item-list/csgo-skins?user=${address}`,
       reportedTotal: total,
     },
@@ -257,7 +270,7 @@ export function normalizeSteamInventory(
 
   const properties = new Map<
     string,
-    NonNullable<SteamInventoryResponse['asset_properties']>[number]
+    NonNullable<SteamInventoryResponse["asset_properties"]>[number]
   >();
   for (const entry of res?.asset_properties ?? []) {
     properties.set(entry.assetid, entry);
@@ -283,23 +296,25 @@ export function normalizeSteamInventory(
     const tag = (category: string) =>
       tags.find((entry) => entry.category === category);
 
-    const exteriorTag = tag('Exterior')?.localized_tag_name;
-    const rarityTag = tag('Rarity');
+    const exteriorTag = tag("Exterior")?.localized_tag_name;
+    const rarityTag = tag("Rarity");
     const collection =
-      tag('ItemSet')?.localized_tag_name ??
-      tag('Collection')?.localized_tag_name;
+      tag("ItemSet")?.localized_tag_name ??
+      tag("Collection")?.localized_tag_name;
     const quality = description.type;
 
-    const wearProperty = (properties.get(asset.assetid)?.asset_properties ?? []).find(
+    const wearProperty = (
+      properties.get(asset.assetid)?.asset_properties ?? []
+    ).find(
       (property) =>
-        property.propertyid === 2 || property.name === 'Wear Rating',
+        property.propertyid === 2 || property.name === "Wear Rating",
     );
     const floatValue = toFloat(wearProperty?.float_value);
 
     const inspectUrl = [
       ...(description.actions ?? []),
       ...(description.market_actions ?? []),
-    ].find((action) => action.link?.startsWith('steam://'))?.link;
+    ].find((action) => action.link?.startsWith("steam://"))?.link;
 
     const exterior =
       exteriorTag ||
@@ -309,7 +324,7 @@ export function normalizeSteamInventory(
 
     items.push({
       id: asset.assetid,
-      marketplace: 'steam',
+      marketplace: "steam",
       marketHashName: name,
       price: 0,
       priceUnavailable: true,
@@ -319,9 +334,9 @@ export function normalizeSteamInventory(
       quality,
       rarity: rarityTag?.localized_tag_name,
       rarityColor: rarityTag?.color
-        ? `#${String(rarityTag.color).replace(/^#/, '')}`
+        ? `#${String(rarityTag.color).replace(/^#/, "")}`
         : description.name_color
-          ? `#${String(description.name_color).replace(/^#/, '')}`
+          ? `#${String(description.name_color).replace(/^#/, "")}`
           : undefined,
       collection,
       floatValue,
@@ -332,9 +347,9 @@ export function normalizeSteamInventory(
 
   return {
     seller: {
-      marketplace: 'steam',
+      marketplace: "steam",
       id: steamId,
-      name: 'Steam Inventory',
+      name: "Steam Inventory",
       url: `https://steamcommunity.com/profiles/${steamId}/inventory`,
       steamId,
       reportedTotal: res?.total_inventory_count ?? items.length,
@@ -354,17 +369,17 @@ export function auditStock(
   const rows: RaidAuditRow[] = items.map((item) => {
     const ceiling = ceilings[item.marketHashName];
     const hasCeiling =
-      typeof ceiling === 'number' && Number.isFinite(ceiling) && ceiling > 0;
+      typeof ceiling === "number" && Number.isFinite(ceiling) && ceiling > 0;
 
     // The seller accepts an offer at or below our ceiling.
     const offerEligible =
       hasCeiling &&
-      typeof item.minOfferPrice === 'number' &&
+      typeof item.minOfferPrice === "number" &&
       item.minOfferPrice > 0 &&
       item.minOfferPrice <= ceiling;
 
     if (!hasCeiling) {
-      return { item, offerEligible, status: 'no-ceiling' };
+      return { item, offerEligible, status: "no-ceiling" };
     }
 
     // Steam exposes inventory but no asking price. Treat it as an offer at the
@@ -376,7 +391,7 @@ export function auditStock(
         spread: 0,
         profitPercent: 0,
         offerEligible: false,
-        status: 'inventory',
+        status: "inventory",
       };
     }
 
@@ -388,15 +403,15 @@ export function auditStock(
       spread,
       profitPercent,
       offerEligible,
-      status: item.price <= ceiling ? 'raid' : 'over-ceiling',
+      status: item.price <= ceiling ? "raid" : "over-ceiling",
     };
   });
 
-  const valuedItems = rows.filter((r) => r.status !== 'no-ceiling').length;
-  const raidRows = rows.filter((r) => r.status === 'raid');
+  const valuedItems = rows.filter((r) => r.status !== "no-ceiling").length;
+  const raidRows = rows.filter((r) => r.status === "raid");
   // Informational only: how many listings accept an offer at or below ceiling.
   const offerCount = rows.filter((r) => r.offerEligible === true).length;
-  const inventoryCount = rows.filter((r) => r.status === 'inventory').length;
+  const inventoryCount = rows.filter((r) => r.status === "inventory").length;
   const totalStockValue = items.reduce((acc, item) => acc + item.price, 0);
   const raidValue = raidRows.reduce((acc, row) => acc + row.item.price, 0);
   const potentialProfit = raidRows.reduce(
@@ -431,7 +446,7 @@ export function buildRaidOfferPayload(
 ): RaidOfferPayload {
   const offerRows: RaidOfferRow[] = rows
     .filter(
-      (row) => typeof row.ceiling === 'number' && Number.isFinite(row.ceiling),
+      (row) => typeof row.ceiling === "number" && Number.isFinite(row.ceiling),
     )
     .map((row) => {
       const buyCeiling = row.ceiling as number;
@@ -483,7 +498,7 @@ export function isAnyRaidFilterActive(filters: RaidFilters): boolean {
   return (
     filters.onlyRaids !== DEFAULT_RAID_FILTERS.onlyRaids ||
     filters.onlyCeiling !== DEFAULT_RAID_FILTERS.onlyCeiling ||
-    filters.searchQuery.trim() !== ''
+    filters.searchQuery.trim() !== ""
   );
 }
 
@@ -497,13 +512,13 @@ export function filterRaidRows(
   return rows.filter((row) => {
     if (
       filters.onlyRaids &&
-      row.status !== 'raid' &&
-      row.status !== 'inventory'
+      row.status !== "raid" &&
+      row.status !== "inventory"
     ) {
       return false;
     }
     // Skip stock that never matched a local Buy Ceiling.
-    if (filters.onlyCeiling && row.status === 'no-ceiling') return false;
+    if (filters.onlyCeiling && row.status === "no-ceiling") return false;
     if (query && !row.item.marketHashName.toLowerCase().includes(query)) {
       return false;
     }
@@ -511,12 +526,12 @@ export function filterRaidRows(
   });
 }
 
-export type RaidSortKey = 'spread' | 'profitPercent' | 'price' | 'ceiling';
+export type RaidSortKey = "spread" | "profitPercent" | "price" | "ceiling";
 
 /** Sorts audit rows; unknown-valued rows always sink to the bottom. */
 export function sortRaidRows(
   rows: RaidAuditRow[],
-  key: RaidSortKey = 'spread',
+  key: RaidSortKey = "spread",
 ): RaidAuditRow[] {
   const sorted = [...rows];
   sorted.sort((a, b) => {
@@ -530,7 +545,7 @@ export function sortRaidRows(
     if (bv === null) return -1;
     if (av === bv) return byName;
     // Price sorts ascending (cheapest first); margins sort descending (best first).
-    return key === 'price' ? av - bv : bv - av;
+    return key === "price" ? av - bv : bv - av;
   });
   return sorted;
 }
@@ -538,49 +553,49 @@ export function sortRaidRows(
 function sortValue(row: RaidAuditRow, key: RaidSortKey): number | null {
   // Unpriced Steam inventory is offerable but has no seller ask, so margin
   // sorts should leave it below genuinely priced rows.
-  if (row.status === 'inventory' && key !== 'ceiling') return null;
+  if (row.status === "inventory" && key !== "ceiling") return null;
   switch (key) {
-    case 'price':
+    case "price":
       return row.item.price;
-    case 'ceiling':
-      return typeof row.ceiling === 'number' ? row.ceiling : null;
-    case 'profitPercent':
-      return typeof row.profitPercent === 'number' ? row.profitPercent : null;
-    case 'spread':
+    case "ceiling":
+      return typeof row.ceiling === "number" ? row.ceiling : null;
+    case "profitPercent":
+      return typeof row.profitPercent === "number" ? row.profitPercent : null;
+    case "spread":
     default:
-      return typeof row.spread === 'number' ? row.spread : null;
+      return typeof row.spread === "number" ? row.spread : null;
   }
 }
 
 // ── Formatting helpers ───────────────────────────────────────────
 
 export function formatUsd(value: number | undefined): string {
-  if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
+  if (typeof value !== "number" || !Number.isFinite(value)) return "—";
   return `$${value.toFixed(2)}`;
 }
 
 export function formatSignedUsd(value: number | undefined): string {
-  if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
-  const sign = value >= 0 ? '+' : '-';
+  if (typeof value !== "number" || !Number.isFinite(value)) return "—";
+  const sign = value >= 0 ? "+" : "-";
   return `${sign}$${Math.abs(value).toFixed(2)}`;
 }
 
 export function formatPercent(value: number | undefined): string {
-  if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
-  return `${value >= 0 ? '+' : ''}${value.toFixed(1)}%`;
+  if (typeof value !== "number" || !Number.isFinite(value)) return "—";
+  return `${value >= 0 ? "+" : ""}${value.toFixed(1)}%`;
 }
 
-export function getRaidStatusLabel(status: RaidAuditRow['status']): string {
+export function getRaidStatusLabel(status: RaidAuditRow["status"]): string {
   switch (status) {
-    case 'raid':
-      return 'RAID';
-    case 'over-ceiling':
-      return 'OVER CEILING';
-    case 'inventory':
-      return 'INVENTORY';
-    case 'no-ceiling':
+    case "raid":
+      return "RAID";
+    case "over-ceiling":
+      return "OVER CEILING";
+    case "inventory":
+      return "INVENTORY";
+    case "no-ceiling":
     default:
-      return 'NO CEILING';
+      return "NO CEILING";
   }
 }
 

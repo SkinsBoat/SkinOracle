@@ -1,15 +1,15 @@
-import React from 'react';
-import { Handshake, Layers } from 'lucide-react';
+import { Handshake, Layers } from "lucide-react";
+import React from "react";
 import type {
   NegotiationItem,
   NegotiationState,
-} from '../../types/negotiation.types';
+} from "../../types/negotiation.types";
 import type {
   NegotiationItemGroup,
   NegotiationTotals,
-} from '../../utils/negotiationMath';
-import { NegotiationItemRow } from './NegotiationItemRow';
-import { StackedItemCard } from './StackedItemCard';
+} from "../../utils/negotiationMath";
+import { NegotiationItemRow } from "./NegotiationItemRow";
+import { StackedItemCard } from "./StackedItemCard";
 
 interface NegotiationBundleSectionProps {
   state: NegotiationState | null;
@@ -58,11 +58,12 @@ export const NegotiationBundleSection: React.FC<
       <div>
         <h3 style={styles.sectionTitle}>Deal Bundle</h3>
         <p style={styles.sectionSubtitle}>
-          {state?.items.length ?? 0} audited listings ·{' '}
-          {totals?.itemCount ?? 0} included
+          {state?.items.length ?? 0} audited listings · {totals?.itemCount ?? 0}{" "}
+          included
           {actionableCount > 0 && (
             <span style={styles.actionCount}>
-              {' '}· {actionableCount} awaiting action
+              {" "}
+              · {actionableCount} awaiting action
             </span>
           )}
         </p>
@@ -76,7 +77,7 @@ export const NegotiationBundleSection: React.FC<
             title="Link identical listings so one action applies to the whole stack"
           >
             <Layers size={12} />
-            <span>{stackDuplicates ? 'Stacked' : 'Stack'}</span>
+            <span>{stackDuplicates ? "Stacked" : "Stack"}</span>
           </button>
         )}
       </div>
@@ -130,93 +131,89 @@ export const NegotiationBundleSection: React.FC<
 
 const styles: Record<string, React.CSSProperties> = {
   leftColumn: {
-    flex: '1 1 540px',
+    flex: "1 1 540px",
     minWidth: 0,
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '10px',
+    display: "flex",
+    flexDirection: "column",
+    gap: "10px",
   },
   sectionHeader: {
-    display: 'flex',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    gap: '10px',
+    display: "flex",
+    alignItems: "flex-start",
+    justifyContent: "space-between",
+    gap: "10px",
   },
   sectionTitle: {
     margin: 0,
-    fontSize: '14px',
+    fontSize: "14px",
     fontWeight: 800,
-    color: '#f8fafc',
+    color: "#f8fafc",
   },
   sectionSubtitle: {
-    margin: '2px 0 0 0',
-    fontSize: '11.5px',
-    color: '#64748b',
+    margin: "2px 0 0 0",
+    fontSize: "11.5px",
+    color: "#64748b",
     fontWeight: 600,
   },
   actionCount: {
-    color: '#fbbf24',
+    color: "#fbbf24",
     fontWeight: 800,
   },
   sectionHeaderActions: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '7px',
-    flexWrap: 'wrap',
+    display: "flex",
+    alignItems: "center",
+    gap: "7px",
+    flexWrap: "wrap",
   },
   itemList: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '7px',
-    maxHeight: '430px',
-    overflowY: 'auto',
-    paddingRight: '2px',
+    display: "flex",
+    flexDirection: "column",
+    gap: "7px",
+    maxHeight: "430px",
+    overflowY: "auto",
+    paddingRight: "2px",
   },
   emptyState: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: '7px',
-    padding: '36px 20px',
-    borderRadius: '10px',
-    border: '1px dashed #1e2430',
-    backgroundColor: '#131720',
-    textAlign: 'center',
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "7px",
+    padding: "36px 20px",
+    borderRadius: "10px",
+    border: "1px dashed #1e2430",
+    backgroundColor: "#131720",
+    textAlign: "center",
   },
-  emptyIcon: { color: '#475569' },
+  emptyIcon: { color: "#475569" },
   emptyTitle: {
     margin: 0,
-    fontSize: '13px',
+    fontSize: "13px",
     fontWeight: 800,
-    color: '#e2e8f0',
+    color: "#e2e8f0",
   },
   emptyText: {
     margin: 0,
-    maxWidth: '360px',
-    fontSize: '11.5px',
+    maxWidth: "360px",
+    fontSize: "11.5px",
     lineHeight: 1.45,
-    color: '#64748b',
+    color: "#64748b",
   },
 };
 
 function getStackToggleStyle(active: boolean): React.CSSProperties {
   return {
-    height: '24px',
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '5px',
-    padding: '0 8px',
-    borderRadius: '6px',
-    backgroundColor: active
-      ? 'rgba(56, 189, 248, 0.14)'
-      : 'transparent',
-    border: active
-      ? '1px solid rgba(56, 189, 248, 0.4)'
-      : '1px solid #2a3342',
-    color: active ? '#38bdf8' : '#94a3b8',
-    fontSize: '9.5px',
+    height: "24px",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "5px",
+    padding: "0 8px",
+    borderRadius: "6px",
+    backgroundColor: active ? "rgba(56, 189, 248, 0.14)" : "transparent",
+    border: active ? "1px solid rgba(56, 189, 248, 0.4)" : "1px solid #2a3342",
+    color: active ? "#38bdf8" : "#94a3b8",
+    fontSize: "9.5px",
     fontWeight: 800,
-    cursor: 'pointer',
+    cursor: "pointer",
   };
 }

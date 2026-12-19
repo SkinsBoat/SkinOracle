@@ -1,50 +1,48 @@
-import React, { useEffect, useState } from "react";
-import { HashRouter, Routes, Route, Navigate, NavLink } from "react-router-dom";
-import toast, { Toaster } from "react-hot-toast";
-import { exportNodeAsPng } from "./screens/Oracle/utils/lookupImageExport";
 import {
-  Cpu,
-  Settings,
-  LogOut,
+  BookOpen,
   ChevronLeft,
   ChevronRight,
-  Wallet,
-  Radar,
+  Cpu,
   HelpCircle,
+  LogOut,
+  Radar,
+  Settings,
   Store,
-  BookOpen,
+  Wallet,
 } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
+import { HashRouter, Navigate, NavLink, Route, Routes } from "react-router-dom";
 import {
-  oracleLogo,
   csfloatLogo,
   dmarketLogo,
+  oracleLogo,
   skinportLogo,
 } from "../../assets/images";
-import RegisterScreen from "./screens/Onboarding/RegisterScreen";
-import OtpScreen from "./screens/Onboarding/OtpScreen";
-import SettingsScreen from "./screens/Settings";
-import OracleDashboard from "./screens/Oracle/OracleDashboard";
-import CSFloatWorkstation from "./screens/CSFloat/CSFloatWorkstation";
-import DmarketWorkstation from "./screens/Dmarket/DmarketWorkstation";
-import SoCloseWorkstationScreen from "./screens/SoClose/SoCloseWorkstationScreen";
-// import { DealMakerFloorScreen } from "./screens/DealMaker/DealMakerFloorScreen";
-import { RaidScreen } from "./screens/Raid/RaidScreen";
-import SkinportWorkstation from "./screens/Skinport/SkinportWorkstation";
-import BalanceDashboard from "./screens/Balance/BalanceDashboard";
-import { TrendMarketScreen } from "./screens/TrendMarket/TrendMarketScreen";
-import KnowledgeBaseScreen from "./screens/Knowledge/KnowledgeBaseScreen";
-import AboutScreen from "./screens/About/AboutScreen";
-import UpdateNotification from "./components/UpdateNotification";
+import { FEATURE_FLAGS } from "../shared/featureFlags";
+import { VersionGateState } from "../shared/types";
+import "./App.css";
 import ConfirmModal from "./components/ConfirmModal";
 import InlineErrorBanner from "./components/InlineErrorBanner";
+import UpdateNotification from "./components/UpdateNotification";
+import AboutScreen from "./screens/About/AboutScreen";
+import BalanceDashboard from "./screens/Balance/BalanceDashboard";
+import CSFloatWorkstation from "./screens/CSFloat/CSFloatWorkstation";
 import { CreateDealModal } from "./screens/DealMaker/modals/CreateDealModal";
+import DmarketWorkstation from "./screens/Dmarket/DmarketWorkstation";
+import KnowledgeBaseScreen from "./screens/Knowledge/KnowledgeBaseScreen";
 import MaintenanceScreen from "./screens/MaintenanceScreen";
+import OtpScreen from "./screens/Onboarding/OtpScreen";
+import RegisterScreen from "./screens/Onboarding/RegisterScreen";
+import OracleDashboard from "./screens/Oracle/OracleDashboard";
+import { exportNodeAsPng } from "./screens/Oracle/utils/lookupImageExport";
+import { RaidScreen } from "./screens/Raid/RaidScreen";
+import SettingsScreen from "./screens/Settings";
+import SkinportWorkstation from "./screens/Skinport/SkinportWorkstation";
+import SoCloseWorkstationScreen from "./screens/SoClose/SoCloseWorkstationScreen";
 import VersionBlockedScreen from "./screens/VersionBlockedScreen";
-import { VersionGateState } from "../shared/types";
-import { FEATURE_FLAGS } from "../shared/featureFlags";
-import { safeGetItem, safeSetItem } from "./utils/storage";
 import { useLayoutStore } from "./store/useLayoutStore";
-import "./App.css";
+import { safeGetItem, safeSetItem } from "./utils/storage";
 
 function AppContent() {
   const [isLoggedIn, setIsLoggedIn] = useState<boolean | null>(null);
@@ -66,7 +64,10 @@ function AppContent() {
         e.stopPropagation();
         try {
           const targetEl = document.documentElement;
-          await exportNodeAsPng(targetEl, `skin-oracle-fullscreen-${Date.now()}`);
+          await exportNodeAsPng(
+            targetEl,
+            `skin-oracle-fullscreen-${Date.now()}`,
+          );
           toast.success("Exported screen as PNG");
         } catch (err: any) {
           toast.error(
@@ -77,13 +78,15 @@ function AppContent() {
     };
 
     window.addEventListener("keydown", handler, { capture: true });
-    return () => window.removeEventListener("keydown", handler, { capture: true });
+    return () =>
+      window.removeEventListener("keydown", handler, { capture: true });
   }, []);
 
   useEffect(() => {
     const handleToggleSidebar = () => toggleSidebar();
     window.addEventListener("toggleSidebar", handleToggleSidebar);
-    return () => window.removeEventListener("toggleSidebar", handleToggleSidebar);
+    return () =>
+      window.removeEventListener("toggleSidebar", handleToggleSidebar);
   }, [toggleSidebar]);
 
   useEffect(() => {
@@ -345,7 +348,10 @@ function AppContent() {
               <nav style={styles.navContainer}>
                 {/* ORACLE ENGINE */}
                 {isSidebarExpanded && (
-                  <span className="nav-group-label" style={styles.navGroupLabel}>
+                  <span
+                    className="nav-group-label"
+                    style={styles.navGroupLabel}
+                  >
                     ORACLE ENGINE
                   </span>
                 )}
@@ -414,7 +420,10 @@ function AppContent() {
 
                 {/* MARKETPLACES */}
                 {isSidebarExpanded && (
-                  <span className="nav-group-label" style={styles.navGroupLabel}>
+                  <span
+                    className="nav-group-label"
+                    style={styles.navGroupLabel}
+                  >
                     MARKETPLACES
                   </span>
                 )}
@@ -436,8 +445,7 @@ function AppContent() {
                   {isSidebarExpanded && <span>DMarket</span>}
                 </NavLink>
 
-                {(import.meta.env.DEV ||
-                  FEATURE_FLAGS.SKINPORT_WORKSTATION) ? (
+                {import.meta.env.DEV || FEATURE_FLAGS.SKINPORT_WORKSTATION ? (
                   <NavLink
                     to="/skinport"
                     title="Skinport Workstation"
@@ -495,7 +503,10 @@ function AppContent() {
 
                 {/* INTELLIGENCE */}
                 {isSidebarExpanded && (
-                  <span className="nav-group-label" style={styles.navGroupLabel}>
+                  <span
+                    className="nav-group-label"
+                    style={styles.navGroupLabel}
+                  >
                     INTELLIGENCE
                   </span>
                 )}
@@ -522,7 +533,10 @@ function AppContent() {
 
                 {/* ACCOUNT */}
                 {isSidebarExpanded && (
-                  <span className="nav-group-label" style={styles.navGroupLabel}>
+                  <span
+                    className="nav-group-label"
+                    style={styles.navGroupLabel}
+                  >
                     ACCOUNT
                   </span>
                 )}
@@ -636,16 +650,8 @@ function AppContent() {
               <Route path="/csfloat" element={<CSFloatWorkstation />} />
               <Route path="/dmarket" element={<DmarketWorkstation />} />
               <Route path="/soclose" element={<SoCloseWorkstationScreen />} />
-              {/* Deal Maker routes disabled */}
-              {/*
-              <Route path="/dealmaker" element={<DealMakerFloorScreen />} />
-              <Route path="/auctions" element={<DealMakerFloorScreen />} />
-              */}
               <Route path="/raid" element={<RaidScreen />} />
               <Route path="/skinport" element={<SkinportWorkstation />} />
-              {FEATURE_FLAGS.TREND_MARKET && (
-                <Route path="/trend-market" element={<TrendMarketScreen />} />
-              )}
               <Route path="/playbook" element={<KnowledgeBaseScreen />} />
               <Route path="/balance" element={<BalanceDashboard />} />
               <Route path="/settings" element={<SettingsScreen />} />

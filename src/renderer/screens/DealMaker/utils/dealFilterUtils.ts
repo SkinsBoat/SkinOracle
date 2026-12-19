@@ -1,5 +1,5 @@
-import { DealMakerItem } from '../../../../shared/types/dealmaker.types';
-import { isMarketMatch } from '../../../../shared/canonicalMarkets';
+import { isMarketMatch } from "../../../../shared/canonicalMarkets";
+import { DealMakerItem } from "../../../../shared/types/dealmaker.types";
 
 export interface DealFloorFilters {
   onlyBelowCeiling: boolean;
@@ -13,10 +13,10 @@ export type AuctionFloorFilters = DealFloorFilters;
 
 export const DEFAULT_DEAL_FILTERS: DealFloorFilters = {
   onlyBelowCeiling: false,
-  marketFilter: 'all',
-  minPrice: '',
-  maxPrice: '',
-  searchQuery: '',
+  marketFilter: "all",
+  minPrice: "",
+  maxPrice: "",
+  searchQuery: "",
 };
 
 export const DEFAULT_AUCTION_FILTERS = DEFAULT_DEAL_FILTERS;
@@ -38,7 +38,7 @@ export function isDealWithinCeiling(
   ceilingsMap: Record<string, number>,
 ): boolean {
   const ceiling = ceilingsMap[deal.marketHashName];
-  if (typeof ceiling !== 'number' || ceiling <= 0) {
+  if (typeof ceiling !== "number" || ceiling <= 0) {
     return false;
   }
   const currentPrice = getDealEffectivePrice(deal);
@@ -67,10 +67,10 @@ export const countAuctionsWithinCeiling = countDealsWithinCeiling;
 export function isAnyFilterActive(filters: DealFloorFilters): boolean {
   return (
     filters.onlyBelowCeiling ||
-    filters.marketFilter !== 'all' ||
-    filters.minPrice.trim() !== '' ||
-    filters.maxPrice.trim() !== '' ||
-    filters.searchQuery.trim() !== ''
+    filters.marketFilter !== "all" ||
+    filters.minPrice.trim() !== "" ||
+    filters.maxPrice.trim() !== "" ||
+    filters.searchQuery.trim() !== ""
   );
 }
 
@@ -104,7 +104,7 @@ export function filterDeals(
     }
 
     // 2. Marketplace filter (canonical match across all aliases)
-    if (filters.marketFilter !== 'all') {
+    if (filters.marketFilter !== "all") {
       if (!isMarketMatch(deal.marketplace, filters.marketFilter)) {
         return false;
       }
@@ -113,7 +113,7 @@ export function filterDeals(
     // 3. Price Range filter — applied to the trader's Buy Ceiling. Deals without
     // a calculated ceiling are excluded while a range is active.
     if (hasMin || hasMax) {
-      if (typeof ceiling !== 'number' || ceiling <= 0) {
+      if (typeof ceiling !== "number" || ceiling <= 0) {
         return false;
       }
       if (hasMin && ceiling < minP) {

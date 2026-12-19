@@ -1,8 +1,8 @@
-import { ListingPriceInfo } from "../../../shared/types";
 import {
-  getMarketDisplayName,
   CANONICAL_MARKETS,
+  getMarketDisplayName,
 } from "../../../shared/canonicalMarkets";
+import { ListingPriceInfo } from "../../../shared/types";
 
 export const MARKET_NAME_MAP: Record<string, string> = Object.fromEntries(
   CANONICAL_MARKETS.map((m) => [m.id, m.name]),
@@ -30,11 +30,7 @@ export const getWearShortcut = (wear?: string): string => {
 export const getTradeTitle = (trade: any): string => {
   if (!trade) return "CS2 Item";
   let title =
-    trade.title ||
-    trade.Title ||
-    trade.extra?.name ||
-    trade.name ||
-    "CS2 Item";
+    trade.title || trade.Title || trade.extra?.name || trade.name || "CS2 Item";
 
   title = String(title).trim();
   if (!title || title.toLowerCase() === "cs2 item") {
@@ -208,7 +204,8 @@ export const getTradePrice = (trade: any): string => {
     trade._raw?.price?.USD;
 
   if (rawUsd !== undefined && rawUsd !== null && rawUsd !== "") {
-    const num = typeof rawUsd === "number" ? rawUsd : parseFloat(String(rawUsd));
+    const num =
+      typeof rawUsd === "number" ? rawUsd : parseFloat(String(rawUsd));
     if (!isNaN(num)) {
       const str = String(rawUsd);
       return str.includes(".") ? num.toFixed(2) : (num / 100).toFixed(2);
@@ -237,7 +234,20 @@ export const getTradeDate = (trade: any): string => {
   return new Date(sec * 1000).toLocaleString();
 };
 
-export type { TargetAnalysis, SoCloseResultItem } from "../../../shared/types";
+export type { SoCloseResultItem, TargetAnalysis } from "../../../shared/types";
+export {
+  formatCooldown,
+  loadStoredCooldowns,
+  parseCooldownSeconds,
+  saveStoredCooldowns,
+  type CooldownEntry,
+} from "./utils/cooldownUtils";
+export {
+  getTargetHoldInfo,
+  parseTargetTimestamp,
+  TARGET_HOLD_DURATION_SECONDS,
+  type TargetHoldInfo,
+} from "./utils/targetHoldUtils";
 
 export const formatItemFloat = (item: any): string | null => {
   if (!item) return null;
@@ -253,15 +263,9 @@ export const formatItemFloat = (item: any): string | null => {
     item.attributes?.float ??
     item.float;
 
-  if (
-    rawFloat !== undefined &&
-    rawFloat !== null &&
-    rawFloat !== ""
-  ) {
+  if (rawFloat !== undefined && rawFloat !== null && rawFloat !== "") {
     const num =
-      typeof rawFloat === "number"
-        ? rawFloat
-        : parseFloat(String(rawFloat));
+      typeof rawFloat === "number" ? rawFloat : parseFloat(String(rawFloat));
     if (!isNaN(num) && num >= 0 && num <= 1) {
       return num.toFixed(4);
     }
@@ -304,9 +308,7 @@ export const isDmarketP2POffer = (offer: any): boolean => {
 
   // DMarket returns provider directly on item (provider: "ICS" for P2P, "CPU" for Bot)
   const provider =
-    offer.provider ??
-    offer._raw?.provider ??
-    offer.attributes?.provider;
+    offer.provider ?? offer._raw?.provider ?? offer.attributes?.provider;
 
   if (provider === "ICS") return true;
   if (provider === "CPU") return false;
@@ -374,18 +376,3 @@ export const resolveInstantPrice = (item: any): number | null => {
   // If decimal point exists (e.g. "62.89"), it's in dollars; otherwise DMarket returns cents ("6289" -> 62.89)
   return str.includes(".") ? num : num / 100;
 };
-
-export {
-  parseCooldownSeconds,
-  formatCooldown,
-  loadStoredCooldowns,
-  saveStoredCooldowns,
-  type CooldownEntry,
-} from "./utils/cooldownUtils";
-
-export {
-  TARGET_HOLD_DURATION_SECONDS,
-  getTargetHoldInfo,
-  parseTargetTimestamp,
-  type TargetHoldInfo,
-} from "./utils/targetHoldUtils";

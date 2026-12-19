@@ -13,8 +13,7 @@ const WEAR_PHRASES = [
   "Battle Scarred",
 ];
 
-const KNIFE_KEYWORD_RE =
-  /\b(Knife|Bayonet|Karambit|Daggers)\b/i;
+const KNIFE_KEYWORD_RE = /\b(Knife|Bayonet|Karambit|Daggers)\b/i;
 
 /**
  * Formats a CS2 market hash name into the canonical format expected by CSFloat and Steam:

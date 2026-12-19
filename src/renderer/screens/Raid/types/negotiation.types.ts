@@ -12,14 +12,11 @@
 
 /** Marketplace the seller storefront was scanned from. */
 export type NegotiationMarketplace =
-  | 'skinport'
-  | 'csfloat'
-  | 'dmarket'
-  | 'steam';
+  "skinport" | "csfloat" | "dmarket" | "steam";
 
-export type NegotiationRole = 'trader' | 'seller';
+export type NegotiationRole = "trader" | "seller";
 
-export type NegotiationItemStatus = 'pending' | 'accepted' | 'rejected';
+export type NegotiationItemStatus = "pending" | "accepted" | "rejected";
 
 export interface NegotiationItem {
   /** Stable, marketplace-prefixed item key (`skinport:12345`). */
@@ -63,28 +60,27 @@ export interface NegotiationState {
  * Messages are validated with `parsePeerMessage` before they can mutate state.
  */
 export type PeerMessage =
-  | { type: 'INIT_DEAL_STATE'; state: NegotiationState }
-  | { type: 'SYNC_STATE'; state: NegotiationState }
-  | { type: 'TOGGLE_ITEM'; itemId: string; selected: boolean }
-  | { type: 'TOGGLE_ITEMS'; itemIds: string[]; selected: boolean }
-  | { type: 'SET_GLOBAL_DISCOUNT'; discountPct: number }
-  | { type: 'SET_ITEM_COUNTER'; itemId: string; counterPrice: number }
-  | { type: 'SET_ITEM_COUNTERS'; itemIds: string[]; counterPrice: number }
-  | { type: 'ACCEPT_COUNTERS'; itemIds: string[] }
-  | { type: 'DECLINE_COUNTERS'; itemIds: string[] }
-  | { type: 'ACCEPT_COUNTER'; itemId: string }
-  | { type: 'DECLINE_COUNTER'; itemId: string }
-  | { type: 'SET_READY'; role: NegotiationRole; ready: boolean }
-  | { type: 'LOCK_DEAL' }
-  | { type: 'CHAT_MESSAGE'; sender: string; text: string; timestamp: number };
+  | { type: "INIT_DEAL_STATE"; state: NegotiationState }
+  | { type: "SYNC_STATE"; state: NegotiationState }
+  | { type: "TOGGLE_ITEM"; itemId: string; selected: boolean }
+  | { type: "TOGGLE_ITEMS"; itemIds: string[]; selected: boolean }
+  | { type: "SET_GLOBAL_DISCOUNT"; discountPct: number }
+  | { type: "SET_ITEM_COUNTER"; itemId: string; counterPrice: number }
+  | { type: "SET_ITEM_COUNTERS"; itemIds: string[]; counterPrice: number }
+  | { type: "ACCEPT_COUNTERS"; itemIds: string[] }
+  | { type: "DECLINE_COUNTERS"; itemIds: string[] }
+  | { type: "ACCEPT_COUNTER"; itemId: string }
+  | { type: "DECLINE_COUNTER"; itemId: string }
+  | { type: "SET_READY"; role: NegotiationRole; ready: boolean }
+  | { type: "LOCK_DEAL" }
+  | { type: "CHAT_MESSAGE"; sender: string; text: string; timestamp: number };
 
 /**
  * Transport-internal keepalive used to display live round-trip latency.
  * These never touch `NegotiationState`.
  */
 export type PeerTransportMessage =
-  | { type: 'PEER_PING'; sentAt: number }
-  | { type: 'PEER_PONG'; sentAt: number };
+  { type: "PEER_PING"; sentAt: number } | { type: "PEER_PONG"; sentAt: number };
 
 export type PeerWireMessage = PeerMessage | PeerTransportMessage;
 
@@ -98,11 +94,7 @@ export interface NegotiationChatMessage {
 }
 
 export type RaidPeerStatus =
-  | 'idle'
-  | 'initializing'
-  | 'waiting'
-  | 'connected'
-  | 'error';
+  "idle" | "initializing" | "waiting" | "connected" | "error";
 
 /**
  * Transport telemetry for the UI.
@@ -111,7 +103,7 @@ export type RaidPeerStatus =
  * - `offline`: no direct channel; controls stay fully interactive and the
  *   share link's hash payload remains the source of truth.
  */
-export type NegotiationTransportMode = 'connecting' | 'p2p' | 'offline';
+export type NegotiationTransportMode = "connecting" | "p2p" | "offline";
 
 export const NEGOTIATION_DISCOUNT_MIN = -25;
 export const NEGOTIATION_DISCOUNT_MAX = 25;

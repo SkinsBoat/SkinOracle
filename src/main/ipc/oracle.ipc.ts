@@ -2,15 +2,15 @@ import { app, ipcMain, shell } from "electron";
 import * as fs from "fs";
 import * as path from "path";
 import * as zlib from "zlib";
-import { saasAxios, oracleAxios } from "../services/saasAxios";
+import { oracleAxios, saasAxios } from "../services/saasAxios";
 
+import {
+  AcceptedPriceInfo,
+  NexusStrategyProfile,
+  OracleStrategyProfile,
+} from "../../shared/types/oracle.types";
 import { trendStore, TREND_RETENTION_DAYS } from "../services/trendStore";
 import { broadcastTrendStoreUpdated } from "./trendEvents";
-import {
-  OracleStrategyProfile,
-  NexusStrategyProfile,
-  AcceptedPriceInfo,
-} from "../../shared/types/oracle.types";
 
 function compressPayload(payload: any): {
   body: Buffer;

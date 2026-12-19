@@ -13,16 +13,16 @@
 import {
   compressToEncodedURIComponent,
   decompressFromEncodedURIComponent,
-} from 'lz-string';
+} from "lz-string";
 import type {
   NegotiationItem,
   NegotiationItemStatus,
   NegotiationMarketplace,
   NegotiationState,
-} from '../types/negotiation.types';
-import { NEGOTIATION_LIMITS } from '../types/negotiation.types';
-import { NEGOTIATION_MARKETPLACES } from './negotiationMath';
-import { parseNegotiationState } from './negotiationValidation';
+} from "../types/negotiation.types";
+import { NEGOTIATION_LIMITS } from "../types/negotiation.types";
+import { NEGOTIATION_MARKETPLACES } from "./negotiationMath";
+import { parseNegotiationState } from "./negotiationValidation";
 
 export const SHARE_PAYLOAD_VERSION = 2;
 export const LEGACY_SHARE_PAYLOAD_VERSION = 1;
@@ -37,9 +37,9 @@ const STATUS_TO_CODE: Record<NegotiationItemStatus, number> = {
 };
 
 const CODE_TO_STATUS: NegotiationItemStatus[] = [
-  'pending',
-  'accepted',
-  'rejected',
+  "pending",
+  "accepted",
+  "rejected",
 ];
 
 type CompactItemV2 = [
@@ -79,7 +79,7 @@ export interface EncodedNegotiationShare {
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function stripMarketplacePrefix(
@@ -100,22 +100,17 @@ function toCompactItem(
     item.marketHashName,
     item.listingPrice,
     item.proposedPrice,
-    item.exterior ?? '',
-    typeof item.floatValue === 'number' ? item.floatValue : -1,
+    item.exterior ?? "",
+    typeof item.floatValue === "number" ? item.floatValue : -1,
     item.selected ? 1 : 0,
     STATUS_TO_CODE[item.status] ?? 0,
-    typeof item.counterPrice === 'number' ? item.counterPrice : -1,
-    includeImages ? item.imageUrl : '',
+    typeof item.counterPrice === "number" ? item.counterPrice : -1,
+    includeImages ? item.imageUrl : "",
   ];
 }
 
-function encodeV2(
-  state: NegotiationState,
-  includeImages: boolean,
-): string {
-  const marketplaceIndex = NEGOTIATION_MARKETPLACES.indexOf(
-    state.marketplace,
-  );
+function encodeV2(state: NegotiationState, includeImages: boolean): string {
+  const marketplaceIndex = NEGOTIATION_MARKETPLACES.indexOf(state.marketplace);
   const payload: CompactPayloadV2 = {
     v: SHARE_PAYLOAD_VERSION,
     r: state.roomId,
@@ -125,7 +120,7 @@ function encodeV2(
     tr: state.traderReady ? 1 : 0,
     sr: state.sellerReady ? 1 : 0,
     lk: state.dealLocked ? 1 : 0,
-    w: state.lastUpdatedBy === 'seller' ? 1 : 0,
+    w: state.lastUpdatedBy === "seller" ? 1 : 0,
     it: state.items.map((item) =>
       toCompactItem(item, state.marketplace, includeImages),
     ),
@@ -154,9 +149,9 @@ export function encodeNegotiationState(state: NegotiationState): string {
 
 function decodeV2(raw: Record<string, unknown>): NegotiationState | null {
   if (
-    typeof raw.r !== 'string' ||
-    typeof raw.h !== 'string' ||
-    typeof raw.m !== 'number' ||
+    typeof raw.r !== "string" ||
+    typeof raw.h !== "string" ||
+    typeof raw.m !== "number" ||
     !Array.isArray(raw.it)
   ) {
     return null;
@@ -184,27 +179,27 @@ function decodeV2(raw: Record<string, unknown>): NegotiationState | null {
       rawImage,
     ] = entry;
 
-    if (typeof rawId !== 'string' || typeof rawName !== 'string') continue;
-    if (typeof rawListing !== 'number' || !Number.isFinite(rawListing)) {
+    if (typeof rawId !== "string" || typeof rawName !== "string") continue;
+    if (typeof rawListing !== "number" || !Number.isFinite(rawListing)) {
       continue;
     }
-    if (typeof rawProposed !== 'number' || !Number.isFinite(rawProposed)) {
+    if (typeof rawProposed !== "number" || !Number.isFinite(rawProposed)) {
       continue;
     }
-    if (typeof rawSelected !== 'number') continue;
-    if (typeof rawStatus !== 'number') continue;
+    if (typeof rawSelected !== "number") continue;
+    if (typeof rawStatus !== "number") continue;
 
     const id = `${marketplace}:${rawId}`;
     if (!rawId.trim() || seen.has(id)) continue;
     seen.add(id);
 
-    const status = CODE_TO_STATUS[rawStatus] ?? 'pending';
+    const status = CODE_TO_STATUS[rawStatus] ?? "pending";
     const floatValue =
-      typeof rawFloat === 'number' && Number.isFinite(rawFloat) && rawFloat >= 0
+      typeof rawFloat === "number" && Number.isFinite(rawFloat) && rawFloat >= 0
         ? rawFloat
         : null;
     const counterPrice =
-      typeof rawCounter === 'number' &&
+      typeof rawCounter === "number" &&
       Number.isFinite(rawCounter) &&
       rawCounter > 0
         ? rawCounter
@@ -213,8 +208,8 @@ function decodeV2(raw: Record<string, unknown>): NegotiationState | null {
     items.push({
       id,
       marketHashName: rawName,
-      imageUrl: typeof rawImage === 'string' ? rawImage : '',
-      ...(typeof rawExterior === 'string' && rawExterior
+      imageUrl: typeof rawImage === "string" ? rawImage : "",
+      ...(typeof rawExterior === "string" && rawExterior
         ? { exterior: rawExterior }
         : {}),
       ...(floatValue !== null ? { floatValue } : {}),
@@ -231,11 +226,11 @@ function decodeV2(raw: Record<string, unknown>): NegotiationState | null {
     marketplace,
     sellerHandle: raw.h,
     items,
-    globalDiscountPct: typeof raw.d === 'number' ? raw.d : 0,
+    globalDiscountPct: typeof raw.d === "number" ? raw.d : 0,
     traderReady: raw.tr === 1,
     sellerReady: raw.sr === 1,
     dealLocked: raw.lk === 1,
-    lastUpdatedBy: raw.w === 1 ? 'seller' : 'trader',
+    lastUpdatedBy: raw.w === 1 ? "seller" : "trader",
     updatedAt: Date.now(),
   });
 }

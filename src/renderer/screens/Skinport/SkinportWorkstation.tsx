@@ -1,11 +1,11 @@
- import React, { useEffect, useState } from "react";
 import { Activity, ScanLine } from "lucide-react";
+import React, { useEffect, useState } from "react";
 import { skinportLogo } from "../../../../assets/images";
-import { useAcceptedPrices } from "../../hooks/useAcceptedPrices";
-import { WorkstationOracleAction } from "../../components/WorkstationOracleAction";
 import { WorkstationHeader } from "../../components/WorkstationHeader";
-import { MarketItemsTab } from "./tabs/MarketItemsTab";
+import { WorkstationOracleAction } from "../../components/WorkstationOracleAction";
+import { useAcceptedPrices } from "../../hooks/useAcceptedPrices";
 import { EventFeedTab } from "./tabs/EventFeedTab";
+import { MarketItemsTab } from "./tabs/MarketItemsTab";
 
 // ─────────────────────────────────────────────────────────────────
 // Skinport Workstation

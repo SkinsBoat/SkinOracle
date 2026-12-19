@@ -1,11 +1,11 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
-  toCanonicalMarketId,
+  CANONICAL_MARKETS,
   getMarketDisplayName,
+  isBlockedMarket,
   isMarketMatch,
   isTradeMarket,
-  isBlockedMarket,
-  CANONICAL_MARKETS,
+  toCanonicalMarketId,
 } from "../canonicalMarkets";
 import { CS2CAP_PROVIDERS } from "../cs2capProviders";
 

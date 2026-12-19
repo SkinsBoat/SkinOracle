@@ -1,30 +1,27 @@
-import React, { useEffect, useMemo, useState } from "react";
 import { Zap } from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
 import type { AcceptedPriceEntry } from "../../../hooks/useAcceptedPrices";
 import { handleSkinportReferenceLink } from "../../../utils/marketUrls";
+import { SkinportFilterBar } from "../components/SkinportFilterBar";
 import {
-  type SkinportFilterState,
-  type WearKey,
-} from "../constants";
-import {
-  loadPersistedFilters,
-  persistFilters,
-} from "../utils/skinportFilterStorage";
+  SkinportLookupModal,
+  type SkinportLookupItem,
+} from "../components/SkinportLookupModal";
+import { SkinportMarketCard } from "../components/SkinportMarketCard";
+import { SkinportMarketTable } from "../components/SkinportMarketTable";
+import { SkinportStatsStrip } from "../components/SkinportStatsStrip";
+import { type SkinportFilterState, type WearKey } from "../constants";
+import { useSkinportItems } from "../hooks/useSkinportItems";
 import {
   buildCeilingMap,
   countInCategory,
   countMatchedCeilings,
   selectVisibleItems,
 } from "../utils/skinportFilters";
-import { useSkinportItems } from "../hooks/useSkinportItems";
-import { SkinportMarketCard } from "../components/SkinportMarketCard";
-import { SkinportMarketTable } from "../components/SkinportMarketTable";
 import {
-  SkinportLookupModal,
-  type SkinportLookupItem,
-} from "../components/SkinportLookupModal";
-import { SkinportFilterBar } from "../components/SkinportFilterBar";
-import { SkinportStatsStrip } from "../components/SkinportStatsStrip";
+  loadPersistedFilters,
+  persistFilters,
+} from "../utils/skinportFilterStorage";
 
 interface MarketItemsTabProps {
   onScanned?: (count: number) => void;
@@ -146,9 +143,7 @@ export const MarketItemsTab: React.FC<MarketItemsTabProps> = ({
               <SkinportMarketCard
                 key={item.market_hash_name}
                 item={item}
-                buyCeilingCents={
-                  ceilings[item.market_hash_name]?.cents ?? null
-                }
+                buyCeilingCents={ceilings[item.market_hash_name]?.cents ?? null}
                 supplyStabilityScore={
                   ceilings[item.market_hash_name]?.sss ?? null
                 }
@@ -180,7 +175,7 @@ export const MarketItemsTab: React.FC<MarketItemsTabProps> = ({
       )}
     </div>
   );
-}
+};
 
 const styles: Record<string, React.CSSProperties> = {
   container: {

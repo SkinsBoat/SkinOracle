@@ -1,15 +1,15 @@
+import { CheckCircle2, Eye, Lock } from "lucide-react";
 import React from "react";
-import { CheckCircle2, Eye, Lock, Star } from "lucide-react";
-import { SoCloseResultItem } from "../../../../shared/types";
 import { getMarketDisplayName } from "../../../../shared/canonicalMarkets";
-import { useOracleStore } from "../../../store/useOracleStore";
-import { MarketLogo } from "../../../components/MarketLogo";
+import { SoCloseResultItem } from "../../../../shared/types";
+import { resolveItemImageUrl } from "../../../../shared/utils/itemImageUrl";
 import { CopyMarketHashButton } from "../../../components/CopyMarketHashButton";
 import { ExternalLinkButton } from "../../../components/ExternalLinkButton";
-import { TrendSparkline } from "../../../components/TrendSparkline";
+import { MarketLogo } from "../../../components/MarketLogo";
 import { SkinImage } from "../../../components/SkinImage";
+import { TrendSparkline } from "../../../components/TrendSparkline";
+import { useOracleStore } from "../../../store/useOracleStore";
 import { getMarketItemUrl } from "../../../utils/marketUrls";
-import { resolveItemImageUrl } from "../../../../shared/utils/itemImageUrl";
 
 export interface SoCloseResultRowProps {
   item: SoCloseResultItem;
@@ -44,7 +44,9 @@ export const SoCloseResultRow: React.FC<SoCloseResultRowProps> = ({
   const favoriteSkins = useOracleStore((state) => state.favoriteSkins);
   const favoriteColor = useOracleStore((state) => state.favoriteColor);
   const isFavorited = favoriteSkins.includes(item.name);
-  const isLocked = lockedSkins.includes(`${item.name}__${item.market || "csfloat"}`);
+  const isLocked = lockedSkins.includes(
+    `${item.name}__${item.market || "csfloat"}`,
+  );
 
   const match = item.name.match(
     /^(.*?)(?:\s*\((Factory New|Minimal Wear|Field-Tested|Well-Worn|Battle-Scarred)\))?$/i,
@@ -237,7 +239,10 @@ export const SoCloseResultRow: React.FC<SoCloseResultRowProps> = ({
 
 // ── Helpers & Styles ────────────────────────────────────────────────
 
-function getOpportunityCardStyle(isInstantProfit: boolean, hasUrl: boolean): React.CSSProperties {
+function getOpportunityCardStyle(
+  isInstantProfit: boolean,
+  hasUrl: boolean,
+): React.CSSProperties {
   return {
     backgroundColor: "var(--so-surface-card)",
     border: `1px solid ${
@@ -294,7 +299,9 @@ function getPriceMetricsBlockStyle(): React.CSSProperties {
   };
 }
 
-function getMarketPriceValueStyle(isInstantProfit: boolean): React.CSSProperties {
+function getMarketPriceValueStyle(
+  isInstantProfit: boolean,
+): React.CSSProperties {
   return {
     fontWeight: 800,
     color: isInstantProfit ? "var(--so-profit-text)" : "var(--so-warning)",

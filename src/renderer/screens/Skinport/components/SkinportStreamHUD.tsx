@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
 import { BellOff, BellRing, Loader2, Pause, Play } from "lucide-react";
+import React, { useEffect, useState } from "react";
 
 interface SkinportStreamHUDProps {
   connected: boolean;
@@ -67,12 +67,18 @@ export const SkinportStreamHUD: React.FC<SkinportStreamHUDProps> = ({
         {connecting ? "Connecting…" : connected ? "LIVE" : "Offline"}
       </span>
 
-      <span style={styles.metric} title="Events per minute (recent socket pushes)">
+      <span
+        style={styles.metric}
+        title="Events per minute (recent socket pushes)"
+      >
         <strong style={styles.metricValue}>{velocity.toFixed(1)}</strong> ev/min
       </span>
 
       <span style={styles.metric}>
-        Last: <strong style={styles.metricValue}>{formatAge(lastEventAt, now)}</strong>
+        Last:{" "}
+        <strong style={styles.metricValue}>
+          {formatAge(lastEventAt, now)}
+        </strong>
       </span>
 
       {error && <span style={styles.errorText}>{error}</span>}
@@ -83,7 +89,9 @@ export const SkinportStreamHUD: React.FC<SkinportStreamHUDProps> = ({
 
       <span style={styles.metric}>
         Showing{" "}
-        <strong style={styles.metricValue}>{visibleCount.toLocaleString()}</strong>{" "}
+        <strong style={styles.metricValue}>
+          {visibleCount.toLocaleString()}
+        </strong>{" "}
         of {totalCount.toLocaleString()}
       </span>
 
@@ -120,7 +128,9 @@ export const SkinportStreamHUD: React.FC<SkinportStreamHUDProps> = ({
             }
           >
             {isFrozen ? <Play size={12} /> : <Pause size={12} />}
-            {isFrozen ? `Resume${frozenCount > 0 ? ` (+${frozenCount})` : ""}` : "Freeze Feed"}
+            {isFrozen
+              ? `Resume${frozenCount > 0 ? ` (+${frozenCount})` : ""}`
+              : "Freeze Feed"}
           </button>
         )}
       </div>

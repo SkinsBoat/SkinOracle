@@ -1,13 +1,13 @@
-import { useState, useMemo, useEffect, useCallback } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
-import { useOracleStore } from "../../../store/useOracleStore";
-import { SoCloseResultItem } from "../../../../shared/types";
 import {
-  toCanonicalMarketId,
   getMarketDisplayName,
   isMarketMatch,
   isTradeMarket,
+  toCanonicalMarketId,
 } from "../../../../shared/canonicalMarkets";
+import { SoCloseResultItem } from "../../../../shared/types";
+import { useOracleStore } from "../../../store/useOracleStore";
 import { makeSnoozeKey, useSnoozeStore } from "./useSnoozeStore";
 
 export type AllowedWears = {
@@ -343,9 +343,7 @@ export function useSoCloseScanner() {
           if (item && Array.isArray(item.l)) {
             for (const listing of item.l) {
               if (listing && listing.m) {
-                foundMarkets.add(
-                  toCanonicalMarketId(listing.m) || listing.m,
-                );
+                foundMarkets.add(toCanonicalMarketId(listing.m) || listing.m);
               }
             }
           }

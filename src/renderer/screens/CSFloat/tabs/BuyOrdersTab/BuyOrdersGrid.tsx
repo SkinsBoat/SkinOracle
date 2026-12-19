@@ -1,5 +1,5 @@
-import React from "react";
 import { ShoppingCart } from "lucide-react";
+import React from "react";
 import EmptyState from "../../../../components/EmptyState";
 import { Skeleton } from "../../../../components/Skeleton";
 import {

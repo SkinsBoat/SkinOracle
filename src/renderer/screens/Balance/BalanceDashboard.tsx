@@ -1,19 +1,19 @@
-import React, { useEffect, useMemo, useState, useCallback } from "react";
 import {
-  Wallet,
-  RefreshCw,
-  ArrowUpRight,
   ArrowDownLeft,
-  Clock,
-  History,
-  FileText,
+  ArrowUpRight,
   CheckCircle2,
-  Receipt,
+  Clock,
+  FileText,
+  History,
   PlusCircle,
+  Receipt,
+  RefreshCw,
+  Wallet,
 } from "lucide-react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
-import DepositModal from "./components/DepositModal";
 import DepositHistorySection from "./components/DepositHistorySection";
+import DepositModal from "./components/DepositModal";
 
 export type BalanceTabId = "ledger" | "deposits";
 
@@ -202,7 +202,8 @@ export default function BalanceDashboard() {
             disabled={isRefreshing}
             style={styles.refreshBtn}
           >
-            <RefreshCw size={14} className={isRefreshing ? "spin" : ""} /> Refresh
+            <RefreshCw size={14} className={isRefreshing ? "spin" : ""} />{" "}
+            Refresh
           </button>
         </div>
       </div>
@@ -318,19 +319,12 @@ export default function BalanceDashboard() {
 
           {isLoading ? (
             <div style={styles.centerState}>
-              <RefreshCw
-                size={24}
-                className="spin"
-                style={styles.spinIcon}
-              />
+              <RefreshCw size={24} className="spin" style={styles.spinIcon} />
               <div>Loading balance ledger...</div>
             </div>
           ) : transactions.length === 0 ? (
             <div style={styles.centerState}>
-              <FileText
-                size={32}
-                style={styles.emptyIcon}
-              />
+              <FileText size={32} style={styles.emptyIcon} />
               <div>No transaction logs found yet.</div>
             </div>
           ) : (
@@ -350,7 +344,8 @@ export default function BalanceDashboard() {
                       style={styles.th}
                       onClick={() => handleSort("category")}
                     >
-                      Category{getSortIndicator(txSortKey, txSortDir, "category")}
+                      Category
+                      {getSortIndicator(txSortKey, txSortDir, "category")}
                     </th>
                     <th
                       className="sortable-th"
@@ -382,46 +377,46 @@ export default function BalanceDashboard() {
                         const isCredit = tx.type === "credit";
                         return (
                           <tr key={tx.id} style={styles.tableRow}>
-                        {/* Type Badge */}
-                        <td style={styles.td}>
-                          <span style={getTypeBadgeStyle(isCredit)}>
-                            {isCredit ? (
-                              <ArrowUpRight size={13} />
-                            ) : (
-                              <ArrowDownLeft size={13} />
-                            )}
-                            {tx.type.toUpperCase()}
-                          </span>
-                        </td>
+                            {/* Type Badge */}
+                            <td style={styles.td}>
+                              <span style={getTypeBadgeStyle(isCredit)}>
+                                {isCredit ? (
+                                  <ArrowUpRight size={13} />
+                                ) : (
+                                  <ArrowDownLeft size={13} />
+                                )}
+                                {tx.type.toUpperCase()}
+                              </span>
+                            </td>
 
-                        {/* Category */}
-                        <td style={styles.categoryTd}>{tx.category}</td>
+                            {/* Category */}
+                            <td style={styles.categoryTd}>{tx.category}</td>
 
-                        {/* Amount */}
-                        <td style={getAmountStyle(isCredit)}>
-                          {isCredit ? "+" : "-"}$
-                          {(tx.amountCents / 100).toFixed(2)}
-                        </td>
+                            {/* Amount */}
+                            <td style={getAmountStyle(isCredit)}>
+                              {isCredit ? "+" : "-"}$
+                              {(tx.amountCents / 100).toFixed(2)}
+                            </td>
 
-                        {/* Balance After */}
-                        <td style={styles.balanceAfterTd}>
-                          ${(tx.balanceAfterCents / 100).toFixed(2)}
-                        </td>
+                            {/* Balance After */}
+                            <td style={styles.balanceAfterTd}>
+                              ${(tx.balanceAfterCents / 100).toFixed(2)}
+                            </td>
 
-                        {/* Description */}
-                        <td style={styles.descriptionTd}>
-                          {tx.description?.replace(
-                            /@\s*\$0\.0000\/unit/g,
-                            "@ $0.00002/unit ($0.20/10k)",
-                          )}
-                        </td>
+                            {/* Description */}
+                            <td style={styles.descriptionTd}>
+                              {tx.description?.replace(
+                                /@\s*\$0\.0000\/unit/g,
+                                "@ $0.00002/unit ($0.20/10k)",
+                              )}
+                            </td>
 
-                        {/* Date */}
-                        <td style={styles.dateTd}>
-                          <Clock size={12} style={styles.dateIcon} />
-                          {new Date(tx.createdAt).toLocaleString()}
-                        </td>
-                      </tr>
+                            {/* Date */}
+                            <td style={styles.dateTd}>
+                              <Clock size={12} style={styles.dateIcon} />
+                              {new Date(tx.createdAt).toLocaleString()}
+                            </td>
+                          </tr>
                         );
                       })}
                     </React.Fragment>
@@ -903,4 +898,3 @@ const styles: Record<string, React.CSSProperties> = {
     gap: "8px",
   },
 };
-

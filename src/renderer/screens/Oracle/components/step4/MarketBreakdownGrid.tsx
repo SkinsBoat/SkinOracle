@@ -1,10 +1,10 @@
+import { AlertCircle, AlertTriangle, ExternalLink, Layers } from "lucide-react";
 import React from "react";
-import { Layers, ExternalLink, AlertTriangle, AlertCircle } from "lucide-react";
-import { MarketLogo } from "../../../../components/MarketLogo";
 import {
   getMarketDisplayName,
   isTradeMarket,
 } from "../../../../../shared/canonicalMarkets";
+import { MarketLogo } from "../../../../components/MarketLogo";
 import { getMarketItemUrl } from "../../../../utils/marketUrls";
 
 export interface MarketBreakdownListing {

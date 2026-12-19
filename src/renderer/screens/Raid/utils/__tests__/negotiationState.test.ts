@@ -1,8 +1,15 @@
-import { describe, it, expect } from 'vitest';
+import { compressToEncodedURIComponent } from "lz-string";
+import { describe, expect, it } from "vitest";
 import type {
   RaidAuditRow,
   RaidStockItem,
-} from '../../../../../shared/types/raid.types';
+} from "../../../../../shared/types/raid.types";
+import { buildDealShareUrl } from "../negotiationRoom";
+import {
+  decodeNegotiationState,
+  encodeNegotiationShare,
+  encodeNegotiationState,
+} from "../negotiationShare";
 import {
   applyPeerMessage,
   buildNegotiationItems,
@@ -11,28 +18,19 @@ import {
   getEffectiveOfferPrice,
   getNegotiationTotals,
   groupNegotiationItems,
+  parseNegotiationState,
   parsePeerMessage,
   sortNegotiationItemsByAction,
-  parseNegotiationState,
-} from '../negotiationState';
-import { buildDealShareUrl } from '../negotiationRoom';
-import {
-  decodeNegotiationState,
-  encodeNegotiationShare,
-  encodeNegotiationState,
-} from '../negotiationShare';
-import { compressToEncodedURIComponent } from 'lz-string';
+} from "../negotiationState";
 
-function stockItem(
-  overrides: Partial<RaidStockItem> = {},
-): RaidStockItem {
+function stockItem(overrides: Partial<RaidStockItem> = {}): RaidStockItem {
   return {
-    id: 'listing-1',
-    marketplace: 'skinport',
-    marketHashName: 'AK-47 | Redline (Field-Tested)',
+    id: "listing-1",
+    marketplace: "skinport",
+    marketHashName: "AK-47 | Redline (Field-Tested)",
     price: 100,
-    imageUrl: 'https://example.test/ak.png',
-    exterior: 'Field-Tested',
+    imageUrl: "https://example.test/ak.png",
+    exterior: "Field-Tested",
     floatValue: 0.22,
     ...overrides,
   };
@@ -44,20 +42,24 @@ function auditRow(overrides: Partial<RaidAuditRow> = {}): RaidAuditRow {
     ceiling: 120,
     spread: 20,
     profitPercent: 16.67,
-    status: 'raid',
+    status: "raid",
     ...overrides,
   };
 }
 
-describe('buildNegotiationItems', () => {
-  it('exports only public offer fields and proposes min(listing, ceiling)', () => {
+describe("buildNegotiationItems", () => {
+  it("exports only public offer fields and proposes min(listing, ceiling)", () => {
     const items = buildNegotiationItems([
       auditRow({
-        item: stockItem({ id: 'a', price: 100 }),
+        item: stockItem({ id: "a", price: 100 }),
         ceiling: 120,
       }),
       auditRow({
-        item: stockItem({ id: 'b', price: 100, marketHashName: 'AWP | Asiimov (FT)' }),
+        item: stockItem({
+          id: "b",
+          price: 100,
+          marketHashName: "AWP | Asiimov (FT)",
+        }),
         ceiling: 80,
       }),
     ]);
@@ -66,10 +68,10 @@ describe('buildNegotiationItems', () => {
     expect(items[0].proposedPrice).toBe(100);
     expect(items[1].proposedPrice).toBe(80);
     expect(items.every((item) => item.selected)).toBe(true);
-    expect(items.every((item) => item.status === 'pending')).toBe(true);
+    expect(items.every((item) => item.status === "pending")).toBe(true);
   });
 
-  it('never serializes ceilings, spreads, or profit percentages', () => {
+  it("never serializes ceilings, spreads, or profit percentages", () => {
     const items = buildNegotiationItems([auditRow()]);
     const wire = JSON.stringify(items);
 
@@ -78,13 +80,13 @@ describe('buildNegotiationItems', () => {
     expect(wire).not.toMatch(/profit/i);
   });
 
-  it('skips rows without a usable ceiling or with unsupported markets', () => {
+  it("skips rows without a usable ceiling or with unsupported markets", () => {
     const items = buildNegotiationItems([
-      auditRow({ ceiling: undefined, status: 'no-ceiling' }),
+      auditRow({ ceiling: undefined, status: "no-ceiling" }),
       auditRow({ ceiling: Number.NaN }),
       auditRow({ ceiling: 0 }),
       auditRow({
-        item: stockItem({ marketplace: 'csmoney' }),
+        item: stockItem({ marketplace: "csmoney" }),
         ceiling: 100,
       }),
     ]);
@@ -92,11 +94,11 @@ describe('buildNegotiationItems', () => {
     expect(items).toHaveLength(0);
   });
 
-  it('offers Steam inventory at the ceiling when no asking price exists', () => {
+  it("offers Steam inventory at the ceiling when no asking price exists", () => {
     const items = buildNegotiationItems([
       auditRow({
         item: stockItem({
-          marketplace: 'steam',
+          marketplace: "steam",
           price: 0,
           priceUnavailable: true,
         }),
@@ -109,281 +111,281 @@ describe('buildNegotiationItems', () => {
     expect(items[0].proposedPrice).toBe(100);
   });
 
-  it('keeps duplicate listings even when the marketplace reuses an id', () => {
+  it("keeps duplicate listings even when the marketplace reuses an id", () => {
     const items = buildNegotiationItems([
-      auditRow({ item: stockItem({ id: 'same' }) }),
-      auditRow({ item: stockItem({ id: 'same' }) }),
+      auditRow({ item: stockItem({ id: "same" }) }),
+      auditRow({ item: stockItem({ id: "same" }) }),
     ]);
 
     expect(items).toHaveLength(2);
     expect(items.map((item) => item.id)).toEqual([
-      'skinport:same',
-      'skinport:same#2',
+      "skinport:same",
+      "skinport:same#2",
     ]);
   });
 
-  it('drops non-HTTPS image URLs', () => {
+  it("drops non-HTTPS image URLs", () => {
     const items = buildNegotiationItems([
       auditRow({
         item: stockItem({
-          id: 'img',
-          imageUrl: 'javascript:alert(1)',
+          id: "img",
+          imageUrl: "javascript:alert(1)",
         }),
       }),
     ]);
 
-    expect(items[0].imageUrl).toBe('');
+    expect(items[0].imageUrl).toBe("");
   });
 });
 
-describe('createNegotiationState', () => {
-  it('starts unlocked with no readiness and the trader as last writer', () => {
+describe("createNegotiationState", () => {
+  it("starts unlocked with no readiness and the trader as last writer", () => {
     const state = createNegotiationState({
-      roomId: 'raid-1234abcd',
-      marketplace: 'csfloat',
-      sellerHandle: 'Seller One',
+      roomId: "raid-1234abcd",
+      marketplace: "csfloat",
+      sellerHandle: "Seller One",
       rows: [auditRow()],
       now: 1000,
     });
 
-    expect(state.roomId).toBe('raid-1234abcd');
-    expect(state.marketplace).toBe('csfloat');
+    expect(state.roomId).toBe("raid-1234abcd");
+    expect(state.marketplace).toBe("csfloat");
     expect(state.items).toHaveLength(1);
     expect(state.dealLocked).toBe(false);
     expect(state.traderReady).toBe(false);
     expect(state.sellerReady).toBe(false);
-    expect(state.lastUpdatedBy).toBe('trader');
+    expect(state.lastUpdatedBy).toBe("trader");
     expect(state.updatedAt).toBe(1000);
   });
 });
 
-describe('applyPeerMessage', () => {
+describe("applyPeerMessage", () => {
   const base = () =>
     createNegotiationState({
-      roomId: 'raid-1234abcd',
-      marketplace: 'dmarket',
-      sellerHandle: 'Seller',
-      rows: [auditRow(), auditRow({ item: stockItem({ id: 'second' }) })],
+      roomId: "raid-1234abcd",
+      marketplace: "dmarket",
+      sellerHandle: "Seller",
+      rows: [auditRow(), auditRow({ item: stockItem({ id: "second" }) })],
       now: 1000,
     });
 
-  it('lets the seller toggle an item and records the writer', () => {
+  it("lets the seller toggle an item and records the writer", () => {
     const state = base();
     const next = applyPeerMessage(
       state,
-      { type: 'TOGGLE_ITEM', itemId: state.items[0].id, selected: false },
-      'seller',
+      { type: "TOGGLE_ITEM", itemId: state.items[0].id, selected: false },
+      "seller",
       2000,
     );
 
     expect(next).not.toBe(state);
     expect(next.items[0].selected).toBe(false);
-    expect(next.lastUpdatedBy).toBe('seller');
+    expect(next.lastUpdatedBy).toBe("seller");
     expect(next.updatedAt).toBe(2000);
   });
 
-  it('rejects readiness changes for the other party', () => {
+  it("rejects readiness changes for the other party", () => {
     const state = base();
     const next = applyPeerMessage(
       state,
-      { type: 'SET_READY', role: 'trader', ready: true },
-      'seller',
+      { type: "SET_READY", role: "trader", ready: true },
+      "seller",
     );
 
     expect(next).toBe(state);
   });
 
-  it('allows both seller discounts and buyer premiums', () => {
+  it("allows both seller discounts and buyer premiums", () => {
     const state = base();
     const deep = applyPeerMessage(
       state,
-      { type: 'SET_GLOBAL_DISCOUNT', discountPct: -99 },
-      'seller',
+      { type: "SET_GLOBAL_DISCOUNT", discountPct: -99 },
+      "seller",
     );
     expect(deep.globalDiscountPct).toBe(-25);
 
     const premium = applyPeerMessage(
       state,
-      { type: 'SET_GLOBAL_DISCOUNT', discountPct: 99 },
-      'trader',
+      { type: "SET_GLOBAL_DISCOUNT", discountPct: 99 },
+      "trader",
     );
     expect(premium.globalDiscountPct).toBe(25);
   });
 
-  it('accepts a counter at cents precision and re-includes the item', () => {
+  it("accepts a counter at cents precision and re-includes the item", () => {
     const state = base();
     const itemId = state.items[0].id;
     const toggledOff = applyPeerMessage(
       state,
-      { type: 'TOGGLE_ITEM', itemId, selected: false },
-      'seller',
+      { type: "TOGGLE_ITEM", itemId, selected: false },
+      "seller",
     );
     const next = applyPeerMessage(
       toggledOff,
-      { type: 'SET_ITEM_COUNTER', itemId, counterPrice: 12.345 },
-      'seller',
+      { type: "SET_ITEM_COUNTER", itemId, counterPrice: 12.345 },
+      "seller",
     );
 
     expect(next.items[0].counterPrice).toBe(12.35);
     expect(next.items[0].selected).toBe(true);
-    expect(next.items[0].status).toBe('pending');
+    expect(next.items[0].status).toBe("pending");
   });
 
-  it('accepts or declines a seller counter without leaving stale counter state', () => {
+  it("accepts or declines a seller counter without leaving stale counter state", () => {
     const state = base();
     const itemId = state.items[0].id;
     const countered = applyPeerMessage(
       state,
-      { type: 'SET_ITEM_COUNTER', itemId, counterPrice: 95 },
-      'seller',
+      { type: "SET_ITEM_COUNTER", itemId, counterPrice: 95 },
+      "seller",
     );
 
     const accepted = applyPeerMessage(
       countered,
-      { type: 'ACCEPT_COUNTER', itemId },
-      'trader',
+      { type: "ACCEPT_COUNTER", itemId },
+      "trader",
     );
     expect(accepted.items[0].proposedPrice).toBe(95);
     expect(accepted.items[0].counterPrice).toBeUndefined();
-    expect(accepted.items[0].status).toBe('accepted');
+    expect(accepted.items[0].status).toBe("accepted");
     expect(accepted.items[0].selected).toBe(true);
 
     const declined = applyPeerMessage(
       countered,
-      { type: 'DECLINE_COUNTER', itemId },
-      'trader',
+      { type: "DECLINE_COUNTER", itemId },
+      "trader",
     );
     expect(declined.items[0].proposedPrice).toBe(
       countered.items[0].proposedPrice,
     );
     expect(declined.items[0].counterPrice).toBeUndefined();
-    expect(declined.items[0].status).toBe('pending');
+    expect(declined.items[0].status).toBe("pending");
   });
 
-  it('locks only when both parties are ready, then freezes state', () => {
+  it("locks only when both parties are ready, then freezes state", () => {
     const state = base();
-    const blocked = applyPeerMessage(state, { type: 'LOCK_DEAL' }, 'seller');
+    const blocked = applyPeerMessage(state, { type: "LOCK_DEAL" }, "seller");
     expect(blocked).toBe(state);
 
     const sellerReady = applyPeerMessage(
       state,
-      { type: 'SET_READY', role: 'seller', ready: true },
-      'seller',
+      { type: "SET_READY", role: "seller", ready: true },
+      "seller",
     );
     const bothReady = applyPeerMessage(
       sellerReady,
-      { type: 'SET_READY', role: 'trader', ready: true },
-      'trader',
+      { type: "SET_READY", role: "trader", ready: true },
+      "trader",
     );
-    const locked = applyPeerMessage(bothReady, { type: 'LOCK_DEAL' }, 'seller');
+    const locked = applyPeerMessage(bothReady, { type: "LOCK_DEAL" }, "seller");
 
     expect(locked.dealLocked).toBe(true);
-    expect(locked.items[0].status).toBe('accepted');
-    expect(locked.lastUpdatedBy).toBe('seller');
+    expect(locked.items[0].status).toBe("accepted");
+    expect(locked.lastUpdatedBy).toBe("seller");
 
     const afterLock = applyPeerMessage(
       locked,
-      { type: 'TOGGLE_ITEM', itemId: locked.items[0].id, selected: false },
-      'seller',
+      { type: "TOGGLE_ITEM", itemId: locked.items[0].id, selected: false },
+      "seller",
     );
     expect(afterLock).toBe(locked);
   });
 
-  it('resets both confirmations after any material deal change', () => {
+  it("resets both confirmations after any material deal change", () => {
     const state = base();
     const bothReady = applyPeerMessage(
       applyPeerMessage(
         state,
-        { type: 'SET_READY', role: 'seller', ready: true },
-        'seller',
+        { type: "SET_READY", role: "seller", ready: true },
+        "seller",
       ),
-      { type: 'SET_READY', role: 'trader', ready: true },
-      'trader',
+      { type: "SET_READY", role: "trader", ready: true },
+      "trader",
     );
 
     const changed = applyPeerMessage(
       bothReady,
-      { type: 'SET_GLOBAL_DISCOUNT', discountPct: -5 },
-      'trader',
+      { type: "SET_GLOBAL_DISCOUNT", discountPct: -5 },
+      "trader",
     );
 
     expect(changed.sellerReady).toBe(false);
     expect(changed.traderReady).toBe(false);
-    expect(applyPeerMessage(changed, { type: 'LOCK_DEAL' }, 'trader')).toBe(
+    expect(applyPeerMessage(changed, { type: "LOCK_DEAL" }, "trader")).toBe(
       changed,
     );
   });
 
-  it('marks de-selected items rejected when the deal locks', () => {
+  it("marks de-selected items rejected when the deal locks", () => {
     const state = base();
     const toggled = applyPeerMessage(
       state,
-      { type: 'TOGGLE_ITEM', itemId: state.items[0].id, selected: false },
-      'seller',
+      { type: "TOGGLE_ITEM", itemId: state.items[0].id, selected: false },
+      "seller",
     );
     const bothReady = applyPeerMessage(
       applyPeerMessage(
         toggled,
-        { type: 'SET_READY', role: 'seller', ready: true },
-        'seller',
+        { type: "SET_READY", role: "seller", ready: true },
+        "seller",
       ),
-      { type: 'SET_READY', role: 'trader', ready: true },
-      'trader',
+      { type: "SET_READY", role: "trader", ready: true },
+      "trader",
     );
-    const locked = applyPeerMessage(bothReady, { type: 'LOCK_DEAL' }, 'trader');
+    const locked = applyPeerMessage(bothReady, { type: "LOCK_DEAL" }, "trader");
 
-    expect(locked.items[0].status).toBe('rejected');
+    expect(locked.items[0].status).toBe("rejected");
     expect(locked.items[0].selected).toBe(false);
-    expect(locked.items[1].status).toBe('accepted');
+    expect(locked.items[1].status).toBe("accepted");
   });
 
-  it('ignores guest SYNC_STATE snapshots', () => {
+  it("ignores guest SYNC_STATE snapshots", () => {
     const state = base();
     const next = applyPeerMessage(
       state,
       {
-        type: 'SYNC_STATE',
+        type: "SYNC_STATE",
         state: { ...state, globalDiscountPct: -25 },
       },
-      'seller',
+      "seller",
     );
 
     expect(next).toBe(state);
   });
 });
 
-describe('stacked item groups', () => {
+describe("stacked item groups", () => {
   const state = () =>
     createNegotiationState({
-      roomId: '8f3a9b1c-1111-4222-8333-444455556666',
-      marketplace: 'skinport',
-      sellerHandle: 'Seller',
+      roomId: "8f3a9b1c-1111-4222-8333-444455556666",
+      marketplace: "skinport",
+      sellerHandle: "Seller",
       rows: [
         auditRow({
-          item: stockItem({ id: 'a', marketHashName: 'AK-47 | Redline (FT)' }),
+          item: stockItem({ id: "a", marketHashName: "AK-47 | Redline (FT)" }),
           ceiling: 80,
         }),
         auditRow({
-          item: stockItem({ id: 'b', marketHashName: 'AK-47 | Redline (FT)' }),
+          item: stockItem({ id: "b", marketHashName: "AK-47 | Redline (FT)" }),
           ceiling: 70,
         }),
         auditRow({
-          item: stockItem({ id: 'c', marketHashName: 'AWP | Asiimov (FT)' }),
+          item: stockItem({ id: "c", marketHashName: "AWP | Asiimov (FT)" }),
           ceiling: 60,
         }),
       ],
       now: 1000,
     });
 
-  it('groups identical market hash names and preserves order', () => {
+  it("groups identical market hash names and preserves order", () => {
     const groups = groupNegotiationItems(state().items);
 
     expect(groups).toHaveLength(2);
-    expect(groups[0].name).toContain('AK-47');
+    expect(groups[0].name).toContain("AK-47");
     expect(groups[0].count).toBe(2);
     expect(groups[0].items.map((item) => item.id)).toEqual([
-      'skinport:a',
-      'skinport:b',
+      "skinport:a",
+      "skinport:b",
     ]);
     expect(groups[0].totalListing).toBe(200);
     expect(groups[0].totalProposed).toBe(150);
@@ -392,22 +394,22 @@ describe('stacked item groups', () => {
     expect(groups[1].count).toBe(1);
   });
 
-  it('normalizes trademark symbols and whitespace before grouping', () => {
+  it("normalizes trademark symbols and whitespace before grouping", () => {
     const state = createNegotiationState({
-      roomId: '8f3a9b1c-1111-4222-8333-444455556666',
-      marketplace: 'skinport',
-      sellerHandle: 'Seller',
+      roomId: "8f3a9b1c-1111-4222-8333-444455556666",
+      marketplace: "skinport",
+      sellerHandle: "Seller",
       rows: [
         auditRow({
           item: stockItem({
-            id: 'st-1',
-            marketHashName: 'StatTrak\u2122 AK-47 | Redline (FT)',
+            id: "st-1",
+            marketHashName: "StatTrak\u2122 AK-47 | Redline (FT)",
           }),
         }),
         auditRow({
           item: stockItem({
-            id: 'st-2',
-            marketHashName: '  stattrak ak-47 | redline (ft) ',
+            id: "st-2",
+            marketHashName: "  stattrak ak-47 | redline (ft) ",
           }),
         }),
       ],
@@ -419,21 +421,21 @@ describe('stacked item groups', () => {
     expect(groups[0].count).toBe(2);
   });
 
-  it('marks partial selection and counter counts', () => {
+  it("marks partial selection and counter counts", () => {
     const base = state();
     const countered = applyPeerMessage(
       base,
       {
-        type: 'SET_ITEM_COUNTERS',
-        itemIds: ['skinport:a', 'skinport:b'],
+        type: "SET_ITEM_COUNTERS",
+        itemIds: ["skinport:a", "skinport:b"],
         counterPrice: 75,
       },
-      'seller',
+      "seller",
     );
     const partial = applyPeerMessage(
       countered,
-      { type: 'TOGGLE_ITEMS', itemIds: ['skinport:a'], selected: false },
-      'seller',
+      { type: "TOGGLE_ITEMS", itemIds: ["skinport:a"], selected: false },
+      "seller",
     );
 
     const group = groupNegotiationItems(partial.items)[0];
@@ -443,56 +445,56 @@ describe('stacked item groups', () => {
     expect(group.counterCount).toBe(2);
   });
 
-  it('applies bulk accept and decline to every linked item', () => {
+  it("applies bulk accept and decline to every linked item", () => {
     const base = state();
     const countered = applyPeerMessage(
       base,
       {
-        type: 'SET_ITEM_COUNTERS',
-        itemIds: ['skinport:a', 'skinport:b'],
+        type: "SET_ITEM_COUNTERS",
+        itemIds: ["skinport:a", "skinport:b"],
         counterPrice: 75,
       },
-      'seller',
+      "seller",
     );
 
     const sellerAccepted = applyPeerMessage(
       countered,
-      { type: 'ACCEPT_COUNTER', itemId: 'skinport:a' },
-      'seller',
+      { type: "ACCEPT_COUNTER", itemId: "skinport:a" },
+      "seller",
     );
     expect(sellerAccepted).toBe(countered);
 
     const accepted = applyPeerMessage(
       countered,
-      { type: 'ACCEPT_COUNTERS', itemIds: ['skinport:a', 'skinport:b'] },
-      'trader',
+      { type: "ACCEPT_COUNTERS", itemIds: ["skinport:a", "skinport:b"] },
+      "trader",
     );
     expect(accepted.items[0].proposedPrice).toBe(75);
     expect(accepted.items[1].proposedPrice).toBe(75);
     expect(accepted.items[0].counterPrice).toBeUndefined();
-    expect(accepted.items[1].status).toBe('accepted');
+    expect(accepted.items[1].status).toBe("accepted");
 
     const declined = applyPeerMessage(
       countered,
-      { type: 'DECLINE_COUNTERS', itemIds: ['skinport:a', 'skinport:b'] },
-      'trader',
+      { type: "DECLINE_COUNTERS", itemIds: ["skinport:a", "skinport:b"] },
+      "trader",
     );
     expect(declined.items[0].counterPrice).toBeUndefined();
     expect(declined.items[1].counterPrice).toBeUndefined();
-    expect(declined.items[0].status).toBe('pending');
+    expect(declined.items[0].status).toBe("pending");
   });
 });
 
-describe('action triage order', () => {
-  it('moves counters to the top, oldest first, preserving the rest', () => {
+describe("action triage order", () => {
+  it("moves counters to the top, oldest first, preserving the rest", () => {
     const base = createNegotiationState({
-      roomId: '8f3a9b1c-1111-4222-8333-444455556666',
-      marketplace: 'skinport',
-      sellerHandle: 'Seller',
+      roomId: "8f3a9b1c-1111-4222-8333-444455556666",
+      marketplace: "skinport",
+      sellerHandle: "Seller",
       rows: [
-        auditRow({ item: stockItem({ id: 'a', marketHashName: 'A' }) }),
-        auditRow({ item: stockItem({ id: 'b', marketHashName: 'B' }) }),
-        auditRow({ item: stockItem({ id: 'c', marketHashName: 'C' }) }),
+        auditRow({ item: stockItem({ id: "a", marketHashName: "A" }) }),
+        auditRow({ item: stockItem({ id: "b", marketHashName: "B" }) }),
+        auditRow({ item: stockItem({ id: "c", marketHashName: "C" }) }),
       ],
       now: 1000,
     });
@@ -501,145 +503,147 @@ describe('action triage order', () => {
       applyPeerMessage(
         base,
         {
-          type: 'SET_ITEM_COUNTER',
-          itemId: 'skinport:b',
+          type: "SET_ITEM_COUNTER",
+          itemId: "skinport:b",
           counterPrice: 70,
         },
-        'seller',
+        "seller",
         2000,
       ),
       {
-        type: 'SET_ITEM_COUNTER',
-        itemId: 'skinport:c',
+        type: "SET_ITEM_COUNTER",
+        itemId: "skinport:c",
         counterPrice: 60,
       },
-      'seller',
+      "seller",
       1500,
     );
 
     expect(
       sortNegotiationItemsByAction(withCounters.items).map((item) => item.id),
-    ).toEqual(['skinport:c', 'skinport:b', 'skinport:a']);
+    ).toEqual(["skinport:c", "skinport:b", "skinport:a"]);
   });
 
-  it('removes the action timestamp when a counter is accepted or declined', () => {
+  it("removes the action timestamp when a counter is accepted or declined", () => {
     const base = createNegotiationState({
-      roomId: '8f3a9b1c-1111-4222-8333-444455556666',
-      marketplace: 'skinport',
-      sellerHandle: 'Seller',
+      roomId: "8f3a9b1c-1111-4222-8333-444455556666",
+      marketplace: "skinport",
+      sellerHandle: "Seller",
       rows: [auditRow()],
       now: 1000,
     });
     const countered = applyPeerMessage(
       base,
       {
-        type: 'SET_ITEM_COUNTER',
+        type: "SET_ITEM_COUNTER",
         itemId: base.items[0].id,
         counterPrice: 70,
       },
-      'seller',
+      "seller",
       2000,
     );
     expect(countered.items[0].counterUpdatedAt).toBe(2000);
 
     const accepted = applyPeerMessage(
       countered,
-      { type: 'ACCEPT_COUNTER', itemId: base.items[0].id },
-      'trader',
+      { type: "ACCEPT_COUNTER", itemId: base.items[0].id },
+      "trader",
       3000,
     );
     expect(accepted.items[0].counterUpdatedAt).toBeUndefined();
 
     const declined = applyPeerMessage(
       countered,
-      { type: 'DECLINE_COUNTER', itemId: base.items[0].id },
-      'trader',
+      { type: "DECLINE_COUNTER", itemId: base.items[0].id },
+      "trader",
       3000,
     );
     expect(declined.items[0].counterUpdatedAt).toBeUndefined();
   });
 });
 
-describe('parsePeerMessage', () => {
-  it('rejects malformed and unknown payloads', () => {
+describe("parsePeerMessage", () => {
+  it("rejects malformed and unknown payloads", () => {
     expect(parsePeerMessage(null)).toBeNull();
     expect(parsePeerMessage([])).toBeNull();
     expect(parsePeerMessage({})).toBeNull();
-    expect(parsePeerMessage({ type: 'DROP_TABLES' })).toBeNull();
+    expect(parsePeerMessage({ type: "DROP_TABLES" })).toBeNull();
     expect(
-      parsePeerMessage({ type: 'TOGGLE_ITEM', itemId: 'a', selected: 'yes' }),
+      parsePeerMessage({ type: "TOGGLE_ITEM", itemId: "a", selected: "yes" }),
     ).toBeNull();
     expect(
       parsePeerMessage({
-        type: 'SET_ITEM_COUNTER',
-        itemId: 'a',
+        type: "SET_ITEM_COUNTER",
+        itemId: "a",
         counterPrice: Number.NaN,
       }),
     ).toBeNull();
     expect(
       parsePeerMessage({
-        type: 'SET_ITEM_COUNTER',
-        itemId: 'a',
+        type: "SET_ITEM_COUNTER",
+        itemId: "a",
         counterPrice: -5,
       }),
     ).toBeNull();
     expect(
-      parsePeerMessage({ type: 'SET_GLOBAL_DISCOUNT', discountPct: 'x' }),
+      parsePeerMessage({ type: "SET_GLOBAL_DISCOUNT", discountPct: "x" }),
     ).toBeNull();
-    expect(parsePeerMessage({ type: 'SET_READY', role: 'guest', ready: true }))
-      .toBeNull();
+    expect(
+      parsePeerMessage({ type: "SET_READY", role: "guest", ready: true }),
+    ).toBeNull();
   });
 
-  it('accepts and sanitizes bulk item actions', () => {
+  it("accepts and sanitizes bulk item actions", () => {
     expect(
       parsePeerMessage({
-        type: 'TOGGLE_ITEMS',
-        itemIds: ['a', 'a', 'b'],
+        type: "TOGGLE_ITEMS",
+        itemIds: ["a", "a", "b"],
         selected: false,
       }),
     ).toEqual({
-      type: 'TOGGLE_ITEMS',
-      itemIds: ['a', 'b'],
+      type: "TOGGLE_ITEMS",
+      itemIds: ["a", "b"],
       selected: false,
     });
 
     expect(
       parsePeerMessage({
-        type: 'SET_ITEM_COUNTERS',
-        itemIds: ['a', 'b'],
+        type: "SET_ITEM_COUNTERS",
+        itemIds: ["a", "b"],
         counterPrice: 12.345,
       }),
     ).toEqual({
-      type: 'SET_ITEM_COUNTERS',
-      itemIds: ['a', 'b'],
+      type: "SET_ITEM_COUNTERS",
+      itemIds: ["a", "b"],
       counterPrice: 12.35,
     });
 
-    expect(parsePeerMessage({ type: 'TOGGLE_ITEMS', itemIds: [], selected: true }))
-      .toBeNull();
+    expect(
+      parsePeerMessage({ type: "TOGGLE_ITEMS", itemIds: [], selected: true }),
+    ).toBeNull();
     expect(
       parsePeerMessage({
-        type: 'ACCEPT_COUNTERS',
-        itemIds: ['a'],
+        type: "ACCEPT_COUNTERS",
+        itemIds: ["a"],
       }),
-    ).toEqual({ type: 'ACCEPT_COUNTERS', itemIds: ['a'] });
+    ).toEqual({ type: "ACCEPT_COUNTERS", itemIds: ["a"] });
   });
 
-  it('accepts INIT_DEAL_STATE as a full initial snapshot', () => {
+  it("accepts INIT_DEAL_STATE as a full initial snapshot", () => {
     const state = createNegotiationState({
-      roomId: '8f3a9b1c-1111-4222-8333-444455556666',
-      marketplace: 'skinport',
-      sellerHandle: 'Seller',
+      roomId: "8f3a9b1c-1111-4222-8333-444455556666",
+      marketplace: "skinport",
+      sellerHandle: "Seller",
       rows: [auditRow()],
     });
 
     const parsed = parsePeerMessage({
-      type: 'INIT_DEAL_STATE',
+      type: "INIT_DEAL_STATE",
       state,
     });
 
     expect(parsed).toMatchObject({
-      type: 'INIT_DEAL_STATE',
+      type: "INIT_DEAL_STATE",
       state: {
         roomId: state.roomId,
         items: [{ id: state.items[0].id }],
@@ -647,67 +651,67 @@ describe('parsePeerMessage', () => {
     });
   });
 
-  it('accepts counter response messages', () => {
+  it("accepts counter response messages", () => {
     expect(
-      parsePeerMessage({ type: 'ACCEPT_COUNTER', itemId: 'skinport:1' }),
-    ).toEqual({ type: 'ACCEPT_COUNTER', itemId: 'skinport:1' });
+      parsePeerMessage({ type: "ACCEPT_COUNTER", itemId: "skinport:1" }),
+    ).toEqual({ type: "ACCEPT_COUNTER", itemId: "skinport:1" });
     expect(
-      parsePeerMessage({ type: 'DECLINE_COUNTER', itemId: 'skinport:1' }),
-    ).toEqual({ type: 'DECLINE_COUNTER', itemId: 'skinport:1' });
-    expect(parsePeerMessage({ type: 'ACCEPT_COUNTER' })).toBeNull();
+      parsePeerMessage({ type: "DECLINE_COUNTER", itemId: "skinport:1" }),
+    ).toEqual({ type: "DECLINE_COUNTER", itemId: "skinport:1" });
+    expect(parsePeerMessage({ type: "ACCEPT_COUNTER" })).toBeNull();
   });
 
-  it('clamps discounts and rounds counters from the wire', () => {
+  it("clamps discounts and rounds counters from the wire", () => {
     expect(
-      parsePeerMessage({ type: 'SET_GLOBAL_DISCOUNT', discountPct: -90 }),
-    ).toEqual({ type: 'SET_GLOBAL_DISCOUNT', discountPct: -25 });
+      parsePeerMessage({ type: "SET_GLOBAL_DISCOUNT", discountPct: -90 }),
+    ).toEqual({ type: "SET_GLOBAL_DISCOUNT", discountPct: -25 });
 
     expect(
       parsePeerMessage({
-        type: 'SET_ITEM_COUNTER',
-        itemId: 'skinport:1',
+        type: "SET_ITEM_COUNTER",
+        itemId: "skinport:1",
         counterPrice: 9.999,
       }),
     ).toEqual({
-      type: 'SET_ITEM_COUNTER',
-      itemId: 'skinport:1',
+      type: "SET_ITEM_COUNTER",
+      itemId: "skinport:1",
       counterPrice: 10,
     });
   });
 
-  it('caps chat text and sender length', () => {
+  it("caps chat text and sender length", () => {
     const parsed = parsePeerMessage({
-      type: 'CHAT_MESSAGE',
-      sender: 'S'.repeat(200),
-      text: ` ${'hello '.repeat(200)}`,
-      timestamp: 'not-a-number',
+      type: "CHAT_MESSAGE",
+      sender: "S".repeat(200),
+      text: ` ${"hello ".repeat(200)}`,
+      timestamp: "not-a-number",
     });
 
-    expect(parsed?.type).toBe('CHAT_MESSAGE');
-    if (parsed?.type !== 'CHAT_MESSAGE') return;
+    expect(parsed?.type).toBe("CHAT_MESSAGE");
+    if (parsed?.type !== "CHAT_MESSAGE") return;
     expect(parsed.sender).toHaveLength(64);
     expect(parsed.text).toHaveLength(500);
     expect(Number.isFinite(parsed.timestamp)).toBe(true);
   });
 
-  it('accepts transport keepalives', () => {
-    expect(parsePeerMessage({ type: 'PEER_PING', sentAt: 100 })).toEqual({
-      type: 'PEER_PING',
+  it("accepts transport keepalives", () => {
+    expect(parsePeerMessage({ type: "PEER_PING", sentAt: 100 })).toEqual({
+      type: "PEER_PING",
       sentAt: 100,
     });
-    expect(parsePeerMessage({ type: 'PEER_PONG', sentAt: 100 })).toEqual({
-      type: 'PEER_PONG',
+    expect(parsePeerMessage({ type: "PEER_PONG", sentAt: 100 })).toEqual({
+      type: "PEER_PONG",
       sentAt: 100,
     });
   });
 });
 
-describe('parseNegotiationState', () => {
-  it('sanitizes a guest snapshot', () => {
+describe("parseNegotiationState", () => {
+  it("sanitizes a guest snapshot", () => {
     const state = createNegotiationState({
-      roomId: 'raid-1234abcd',
-      marketplace: 'skinport',
-      sellerHandle: 'Seller',
+      roomId: "raid-1234abcd",
+      marketplace: "skinport",
+      sellerHandle: "Seller",
       rows: [auditRow()],
       now: 1000,
     });
@@ -715,10 +719,10 @@ describe('parseNegotiationState', () => {
     const parsed = parseNegotiationState({
       ...state,
       globalDiscountPct: -80,
-      traderReady: 'yes',
+      traderReady: "yes",
       items: [
         ...state.items,
-        { ...state.items[0], id: '' },
+        { ...state.items[0], id: "" },
         { ...state.items[0], proposedPrice: Number.POSITIVE_INFINITY },
       ],
     });
@@ -730,19 +734,19 @@ describe('parseNegotiationState', () => {
   });
 });
 
-describe('bundle totals', () => {
-  it('applies the global discount to selected items only', () => {
+describe("bundle totals", () => {
+  it("applies the global discount to selected items only", () => {
     const state = createNegotiationState({
-      roomId: 'raid-1234abcd',
-      marketplace: 'skinport',
-      sellerHandle: 'Seller',
+      roomId: "raid-1234abcd",
+      marketplace: "skinport",
+      sellerHandle: "Seller",
       rows: [
         auditRow({
-          item: stockItem({ id: 'a', price: 100 }),
+          item: stockItem({ id: "a", price: 100 }),
           ceiling: 80,
         }),
         auditRow({
-          item: stockItem({ id: 'b', price: 100, marketHashName: 'Second' }),
+          item: stockItem({ id: "b", price: 100, marketHashName: "Second" }),
           ceiling: 50,
         }),
       ],
@@ -761,15 +765,11 @@ describe('bundle totals', () => {
     expect(totals.listedTotal).toBe(100);
     expect(totals.proposedTotal).toBe(72);
     expect(totals.savings).toBe(28);
-    expect(
-      getEffectiveOfferPrice(withSecondExcluded.items[0], -10),
-    ).toBe(72);
-    expect(
-      getEffectiveOfferPrice(withSecondExcluded.items[0], 10),
-    ).toBe(88);
+    expect(getEffectiveOfferPrice(withSecondExcluded.items[0], -10)).toBe(72);
+    expect(getEffectiveOfferPrice(withSecondExcluded.items[0], 10)).toBe(88);
   });
 
-  it('clamps out-of-range discounts', () => {
+  it("clamps out-of-range discounts", () => {
     expect(clampGlobalDiscountPct(-40)).toBe(-25);
     expect(clampGlobalDiscountPct(40)).toBe(25);
     expect(clampGlobalDiscountPct(5)).toBe(5);
@@ -777,49 +777,46 @@ describe('bundle totals', () => {
   });
 });
 
-describe('room helpers', () => {
-  it('builds a short room + guest-token share URL with no deal payload', () => {
+describe("room helpers", () => {
+  it("builds a short room + guest-token share URL with no deal payload", () => {
     const url = buildDealShareUrl(
-      'https://skinsboat.com/deal',
-      '8f3a9b1c-1111-4222-8333-444455556666',
-      'guest-token',
+      "https://skinsboat.com/deal",
+      "8f3a9b1c-1111-4222-8333-444455556666",
+      "guest-token",
     );
     expect(url).toBe(
-      'https://skinsboat.com/deal#room=8f3a9b1c-1111-4222-8333-444455556666&token=guest-token',
+      "https://skinsboat.com/deal#room=8f3a9b1c-1111-4222-8333-444455556666&token=guest-token",
     );
-    expect(url).not.toContain('data=');
+    expect(url).not.toContain("data=");
     expect(
-      buildDealShareUrl('https://skinsboat.com/deal#room=old/', 'room-x'),
-    ).toBe('https://skinsboat.com/deal#room=room-x');
+      buildDealShareUrl("https://skinsboat.com/deal#room=old/", "room-x"),
+    ).toBe("https://skinsboat.com/deal#room=room-x");
   });
 });
 
-describe('share-link codec', () => {
+describe("share-link codec", () => {
   const state = () =>
     createNegotiationState({
-      roomId: '8f3a9b1c-1111-4222-8333-444455556666',
-      marketplace: 'skinport',
-      sellerHandle: 'Seller',
+      roomId: "8f3a9b1c-1111-4222-8333-444455556666",
+      marketplace: "skinport",
+      sellerHandle: "Seller",
       rows: [
         auditRow({
-          item: stockItem({ id: 'a', price: 100 }),
+          item: stockItem({ id: "a", price: 100 }),
           ceiling: 80,
         }),
         auditRow({
-          item: stockItem({ id: 'b', price: 50, marketHashName: 'Second' }),
+          item: stockItem({ id: "b", price: 50, marketHashName: "Second" }),
           ceiling: 60,
         }),
       ],
       now: 1000,
     });
 
-  it('round-trips a sanitized snapshot through lz-string', () => {
+  it("round-trips a sanitized snapshot through lz-string", () => {
     const original = state();
     const encoded = encodeNegotiationState(original);
-    const decoded = decodeNegotiationState(
-      encoded,
-      original.roomId,
-    );
+    const decoded = decodeNegotiationState(encoded, original.roomId);
 
     expect(decoded).not.toBeNull();
     expect(decoded?.roomId).toBe(original.roomId);
@@ -828,14 +825,12 @@ describe('share-link codec', () => {
     expect(decoded?.items[1].proposedPrice).toBe(50);
   });
 
-  it('rejects tampered, mismatched, or unsupported payloads', () => {
+  it("rejects tampered, mismatched, or unsupported payloads", () => {
     const original = state();
     const encoded = encodeNegotiationState(original);
 
-    expect(decodeNegotiationState('not-a-payload')).toBeNull();
-    expect(
-      decodeNegotiationState(encoded, 'different-room'),
-    ).toBeNull();
+    expect(decodeNegotiationState("not-a-payload")).toBeNull();
+    expect(decodeNegotiationState(encoded, "different-room")).toBeNull();
     expect(
       decodeNegotiationState(
         compressToEncodedURIComponent(
@@ -845,11 +840,11 @@ describe('share-link codec', () => {
     ).toBeNull();
   });
 
-  it('drops thumbnail URLs when the compressed link would be too long', () => {
+  it("drops thumbnail URLs when the compressed link would be too long", () => {
     const noise = (seed: number, length: number): string => {
       let state = seed;
-      const alphabet = 'abcdefghijklmnopqrstuvwxyz0123456789';
-      let out = '';
+      const alphabet = "abcdefghijklmnopqrstuvwxyz0123456789";
+      let out = "";
       for (let index = 0; index < length; index += 1) {
         state = (state * 1103515245 + 12345) & 0x7fffffff;
         out += alphabet[state % alphabet.length];
@@ -862,18 +857,15 @@ describe('share-link codec', () => {
           id: `long-${index}`,
           marketHashName: `Skin ${index} | Very Long Listing Name (Factory New)`,
           price: 100 + index,
-          imageUrl: `https://cdn.example.test/${noise(
-            index + 7,
-            200,
-          )}.png`,
+          imageUrl: `https://cdn.example.test/${noise(index + 7, 200)}.png`,
         }),
         ceiling: 90 + index,
       }),
     );
     const original = createNegotiationState({
-      roomId: '8f3a9b1c-1111-4222-8333-444455556666',
-      marketplace: 'skinport',
-      sellerHandle: 'Seller',
+      roomId: "8f3a9b1c-1111-4222-8333-444455556666",
+      marketplace: "skinport",
+      sellerHandle: "Seller",
       rows,
     });
 
@@ -883,11 +875,11 @@ describe('share-link codec', () => {
 
     const decoded = decodeNegotiationState(share.encoded, original.roomId);
     expect(decoded?.items).toHaveLength(30);
-    expect(decoded?.items[0].imageUrl).toBe('');
-    expect(decoded?.items[0].marketHashName).toContain('Skin 0');
+    expect(decoded?.items[0].imageUrl).toBe("");
+    expect(decoded?.items[0].marketHashName).toContain("Skin 0");
   });
 
-  it('never serializes internal ceiling fields', () => {
+  it("never serializes internal ceiling fields", () => {
     const encoded = encodeNegotiationState(state());
     const decoded = decodeNegotiationState(encoded);
 

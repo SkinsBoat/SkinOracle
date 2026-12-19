@@ -1,4 +1,3 @@
-import React from "react";
 import {
   AlertTriangle,
   CheckSquare,
@@ -10,6 +9,7 @@ import {
   Wallet,
   X,
 } from "lucide-react";
+import React from "react";
 
 export interface BuyOrdersSelectionBarProps {
   selectedCount: number;
@@ -236,8 +236,7 @@ const getFloatingToolbarStyle = (
   backdropFilter: "blur(12px)",
   border: "1px solid var(--so-primary)",
   borderRadius: "var(--so-radius-md)",
-  boxShadow:
-    "0 8px 32px rgba(0, 0, 0, 0.6), 0 0 16px rgba(99, 102, 241, 0.25)",
+  boxShadow: "0 8px 32px rgba(0, 0, 0, 0.6), 0 0 16px rgba(99, 102, 241, 0.25)",
   padding: "12px 20px",
   display: "flex",
   justifyContent: "space-between",

@@ -2,82 +2,82 @@
 // Import this in any renderer component to get full TypeScript intellisense.
 
 import {
-  SkinsnipeMarketId,
-  SkinsnipeFetchProgress,
-  SkinsnipeFetchResult,
-  SkinsnipePriceCache,
-  Cs2CapFetchResult,
-  Cs2CapStreamProgress,
-} from "./providers.types";
-import {
-  AcceptedPriceInfo,
-  OracleBatchStartResult,
-  OracleBatchFinishResult,
-  OracleStrategyProfile,
-  NexusStrategyProfile,
-  OracleEvaluationResponse,
-} from "./oracle.types";
+  AutoRefreshConfig,
+  AutoRefreshStatus,
+  MarketScanScope,
+} from "./autoRefresh.types";
 import {
   CsFloatInventoryItem,
   CsFloatStallApiResponse,
   ListingPriceInfo,
 } from "./csfloat.types";
-import {
-  SkinportItemsParams,
-  SkinportMarketItem,
-  SkinportStreamEvent,
-  SkinportStreamStatus,
-  SkinportShopApiResponse,
-} from "./skinport.types";
-import { RaidOfferPayload, RaidParseResult } from "./raid.types";
-import { SteamInventoryResponse } from "./steam.types";
 import { DealExportPayload } from "./dealExport.types";
-import { WebRtcSessionInitResult } from "./webrtc.types";
 import {
+  AuctionBid,
+  AuctionItem,
+  CreateAuctionPayload,
+  CreateDealPayload,
   DealMakerItem,
   DealMakerOffer,
-  CreateDealPayload,
+  PlaceBidPayload,
   PlaceOfferPayload,
   SubmitDealLinkPayload,
-  AuctionItem,
-  AuctionBid,
-  CreateAuctionPayload,
-  PlaceBidPayload,
 } from "./dealmaker.types";
 import {
-  DmarketUserProfile,
+  DmarketAggregatedPricesRequest,
+  DmarketAggregatedPricesResponse,
   DmarketBalance,
-  DmarketTargetItem,
-  DmarketTargetAttrs,
-  DmarketCreateTargetItemRequest,
   DmarketBatchCreateTargetsResponse,
   DmarketBatchDeleteTargetsResponse,
-  DmarketOfferItem,
+  DmarketBuyOffersRequest,
+  DmarketBuyOffersResponse,
+  DmarketCreateTargetItemRequest,
+  DmarketCustomizedFeesResponse,
+  DmarketDepositBlockedTitlesResponse,
   DmarketInventoryItem,
   DmarketLastSalesParams,
   DmarketLastSalesResponse,
-  DmarketAggregatedPricesRequest,
-  DmarketAggregatedPricesResponse,
   DmarketMarketplaceOffersParams,
   DmarketMarketplaceOffersResponse,
-  DmarketBuyOffersRequest,
-  DmarketBuyOffersResponse,
+  DmarketOfferItem,
+  DmarketStoreApiResponse,
+  DmarketTargetAttrs,
+  DmarketTargetItem,
+  DmarketUserProfile,
   DmarketWithdrawAssetsRequest,
   DmarketWithdrawAssetsResponse,
-  DmarketCustomizedFeesResponse,
-  DmarketDepositBlockedTitlesResponse,
-  DmarketStoreApiResponse,
 } from "./dmarket.types";
 import {
+  AcceptedPriceInfo,
+  NexusStrategyProfile,
+  OracleBatchFinishResult,
+  OracleBatchStartResult,
+  OracleEvaluationResponse,
+  OracleStrategyProfile,
+} from "./oracle.types";
+import {
+  Cs2CapFetchResult,
+  Cs2CapStreamProgress,
+  SkinsnipeFetchProgress,
+  SkinsnipeFetchResult,
+  SkinsnipeMarketId,
+  SkinsnipePriceCache,
+} from "./providers.types";
+import { RaidOfferPayload, RaidParseResult } from "./raid.types";
+import {
+  SkinportItemsParams,
+  SkinportMarketItem,
+  SkinportShopApiResponse,
+  SkinportStreamEvent,
+  SkinportStreamStatus,
+} from "./skinport.types";
+import { SteamInventoryResponse } from "./steam.types";
+import {
+  BalanceTransactionItem,
   UpdateStatusState,
   VersionGateState,
-  BalanceTransactionItem,
 } from "./system.types";
-import {
-  AutoRefreshConfig,
-  AutoRefreshStatus,
-  MarketScanScope,
-} from "./autoRefresh.types";
+import { WebRtcSessionInitResult } from "./webrtc.types";
 
 export interface ElectronAPI {
   auth: {

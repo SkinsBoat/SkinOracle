@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
 import {
-  ShieldAlert,
-  Download,
-  RefreshCw,
-  ExternalLink,
-  CheckCircle2,
   AlertTriangle,
   ArrowRight,
+  CheckCircle2,
+  Download,
+  ExternalLink,
+  RefreshCw,
+  ShieldAlert,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { UpdateStatusState, VersionGateState } from "../../shared/types";
 import { MICROSOFT_STORE_PROTOCOL_URL } from "../constants/brandUrls";
 
@@ -545,7 +545,9 @@ export default function VersionBlockedScreen({
                       flex: 1.4,
                       minWidth: "160px",
                       padding: "10px 16px",
-                      backgroundColor: isWindows ? "rgba(255, 255, 255, 0.08)" : "#2563eb",
+                      backgroundColor: isWindows
+                        ? "rgba(255, 255, 255, 0.08)"
+                        : "#2563eb",
                       color: "#ffffff",
                       border: isWindows ? "1px solid #334155" : "none",
                       borderRadius: "8px",

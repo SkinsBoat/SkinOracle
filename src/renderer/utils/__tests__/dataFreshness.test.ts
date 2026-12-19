@@ -1,8 +1,8 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
-  getFreshness,
-  formatTtlLabel,
   formatRemainingLabel,
+  formatTtlLabel,
+  getFreshness,
 } from "../dataFreshness";
 
 const NOW = new Date("2026-10-02T12:00:00.000Z").getTime();

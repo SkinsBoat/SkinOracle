@@ -1,15 +1,15 @@
-import React from "react";
-import { formatTrendDateRange } from "../../Oracle/utils/oracleUtils";
 import {
-  TrendingUp,
+  Calendar,
   Download,
   Eye,
-  ShieldCheck,
-  Calendar,
   Layers,
   Loader2,
+  ShieldCheck,
+  TrendingUp,
 } from "lucide-react";
+import React from "react";
 import { TrendMarketListing } from "../../../../shared/types/electron-api.types";
+import { formatTrendDateRange } from "../../Oracle/utils/oracleUtils";
 
 interface TrendPackCardProps {
   pack: TrendMarketListing;
@@ -38,9 +38,7 @@ export const TrendPackCard = React.memo(function TrendPackCard({
             {pack.title}
           </div>
           <div style={styles.sellerRow}>
-            <span style={styles.versionBadge}>
-              Dataset v{pack.version}
-            </span>
+            <span style={styles.versionBadge}>Dataset v{pack.version}</span>
             {isOwn && <span style={styles.ownBadge}>Your listing</span>}
           </div>
         </div>

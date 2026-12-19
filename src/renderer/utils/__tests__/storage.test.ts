@@ -1,18 +1,18 @@
-import { describe, it, expect, beforeEach, afterAll } from "vitest";
+import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import {
+  addStoreLink,
+  extractWearFromName,
+  getDefaultStoreLink,
+  getPersistedThreshold,
+  getSavedStoreUrl,
+  getStoreLinks,
+  removeStoreLink,
   safeGetItem,
   safeSetItem,
-  getPersistedThreshold,
-  setPersistedThreshold,
-  getSavedStoreUrl,
-  setSavedStoreUrl,
-  getStoreLinks,
-  addStoreLink,
-  updateStoreLink,
-  removeStoreLink,
   setDefaultStoreLink,
-  getDefaultStoreLink,
-  extractWearFromName,
+  setPersistedThreshold,
+  setSavedStoreUrl,
+  updateStoreLink,
 } from "../storage";
 
 describe("storage utils", () => {
@@ -121,7 +121,8 @@ describe("storage utils", () => {
     });
 
     it("saves and retrieves DMarket personal store url", () => {
-      const url = "https://dmarket.com/ingame-items/item-list/csgo-skins?sagaAddress=0x1111111111111111111111111111111111111111";
+      const url =
+        "https://dmarket.com/ingame-items/item-list/csgo-skins?sagaAddress=0x1111111111111111111111111111111111111111";
       setSavedStoreUrl("dmarket", url);
       expect(getSavedStoreUrl("dmarket")).toBe(url);
       expect(getSavedStoreUrl("DMARKET")).toBe(url);
@@ -164,9 +165,7 @@ describe("storage utils", () => {
 
       setDefaultStoreLink(second.id);
       expect(getDefaultStoreLink("csfloat")?.id).toBe(second.id);
-      expect(
-        getStoreLinks().filter((l) => l.isDefault),
-      ).toHaveLength(1);
+      expect(getStoreLinks().filter((l) => l.isDefault)).toHaveLength(1);
     });
 
     it("updates an existing link", () => {
@@ -208,9 +207,7 @@ describe("storage utils", () => {
       const links = getStoreLinks();
       expect(links).toHaveLength(1);
       expect(links[0].isDefault).toBe(true);
-      expect(getSavedStoreUrl("csfloat")).toBe(
-        "https://csfloat.com/stall/999",
-      );
+      expect(getSavedStoreUrl("csfloat")).toBe("https://csfloat.com/stall/999");
 
       setSavedStoreUrl("csfloat", "https://csfloat.com/stall/1000");
       expect(getStoreLinks()).toHaveLength(1);
@@ -225,8 +222,12 @@ describe("storage utils", () => {
       expect(extractWearFromName("AK-47 | Redline (Field-Tested)")).toBe("FT");
       expect(extractWearFromName("AWP | Asiimov (Battle-Scarred)")).toBe("BS");
       expect(extractWearFromName("M4A4 | Howl (Factory New)")).toBe("FN");
-      expect(extractWearFromName("Desert Eagle | Blaze (Minimal Wear)")).toBe("MW");
-      expect(extractWearFromName("USP-S | Kill Confirmed (Well-Worn)")).toBe("WW");
+      expect(extractWearFromName("Desert Eagle | Blaze (Minimal Wear)")).toBe(
+        "MW",
+      );
+      expect(extractWearFromName("USP-S | Kill Confirmed (Well-Worn)")).toBe(
+        "WW",
+      );
     });
 
     it("falls back to FT when no wear pattern is found", () => {

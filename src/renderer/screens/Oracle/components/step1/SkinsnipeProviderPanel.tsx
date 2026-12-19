@@ -1,37 +1,37 @@
-import React from "react";
 import {
-  Radio,
-  Loader2,
-  FileUp,
-  Sparkles,
-  AlertTriangle,
-  RotateCw,
-  Check,
   AlertCircle,
-  Square,
+  AlertTriangle,
+  Check,
+  FileUp,
   Info,
   Layers,
+  Loader2,
+  Radio,
+  RotateCw,
+  Sparkles,
+  Square,
 } from "lucide-react";
+import React from "react";
 import { skinSnipeLogo } from "../../../../../../assets/images";
-import { MarketLogo } from "../../../../components/MarketLogo";
-import { SkinsnipeMarketId } from "../../../../../shared/types";
 import { isTradeMarket } from "../../../../../shared/canonicalMarkets";
-import { SKINSNIPE_AVAILABLE_MARKETS } from "./skinsnipeMarkets";
-import {
-  MarketSelectionChip,
-  MarketSelectionToolbar,
-  MarketScopeToggle,
-  CacheStatusInfo,
-} from "./Step1Common";
-import {
-  step1Styles,
-  getProgressPanelStyle,
-  getProgressBarFillStyle,
-} from "./step1Styles";
+import { SkinsnipeMarketId } from "../../../../../shared/types";
+import { MarketLogo } from "../../../../components/MarketLogo";
 import {
   MarketScope,
   MarketScopePresets,
 } from "../../../../store/useOracleStore";
+import { SKINSNIPE_AVAILABLE_MARKETS } from "./skinsnipeMarkets";
+import {
+  CacheStatusInfo,
+  MarketScopeToggle,
+  MarketSelectionChip,
+  MarketSelectionToolbar,
+} from "./Step1Common";
+import {
+  getProgressBarFillStyle,
+  getProgressPanelStyle,
+  step1Styles,
+} from "./step1Styles";
 import { Step1CacheStatus } from "./types";
 
 export interface SkinsnipeProviderPanelProps {
@@ -126,8 +126,8 @@ export const SkinsnipeProviderPanel: React.FC<SkinsnipeProviderPanelProps> = ({
           </div>
           {!hasApiKey && (
             <p style={step1Styles.skinsnipeHeaderDescription}>
-              Skinsnipe acts as a multi-market price aggregator for CS2 items. To
-              fetch live market data directly from your device,{" "}
+              Skinsnipe acts as a multi-market price aggregator for CS2 items.
+              To fetch live market data directly from your device,{" "}
               <span style={step1Styles.whiteSpaceNowrap}>
                 a <strong>Skinsnipe Standard Plan</strong>
               </span>{" "}
@@ -167,8 +167,9 @@ export const SkinsnipeProviderPanel: React.FC<SkinsnipeProviderPanelProps> = ({
         />
 
         <p style={step1Styles.configSectionDescription}>
-          Choose which of Skinsnipe's {SKINSNIPE_AVAILABLE_MARKETS.length} markets
-          to query during live fetches. Preferences are saved automatically.
+          Choose which of Skinsnipe's {SKINSNIPE_AVAILABLE_MARKETS.length}{" "}
+          markets to query during live fetches. Preferences are saved
+          automatically.
         </p>
 
         {/* Interactive Market Chips Grid */}
@@ -289,8 +290,8 @@ export const SkinsnipeProviderPanel: React.FC<SkinsnipeProviderPanelProps> = ({
             <div style={step1Styles.demoAlertBody}>
               ⚠️ Price Cache Loaded (Offline Mode) This cache contains sample
               historical price data intended for offline testing and workflow
-              simulation only. 🔴 WARNING: Do NOT use this data for live trading,
-              automated strategies, or real order execution.
+              simulation only. 🔴 WARNING: Do NOT use this data for live
+              trading, automated strategies, or real order execution.
             </div>
           </div>
         </div>
@@ -389,7 +390,7 @@ export const SkinsnipeProviderPanel: React.FC<SkinsnipeProviderPanelProps> = ({
               style={getProgressBarFillStyle(
                 Boolean(
                   fetchProgress.criticalError ||
-                    fetchProgress.status === "aborted",
+                  fetchProgress.status === "aborted",
                 ),
                 Math.min(
                   100,

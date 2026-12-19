@@ -1,6 +1,6 @@
 import { ipcMain } from "electron";
-import { extractApiErrorDetails, saasAxios } from "../services/saasAxios";
 import type { WebRtcSessionInitResult } from "../../shared/types/webrtc.types";
+import { extractApiErrorDetails, saasAxios } from "../services/saasAxios";
 
 /**
  * Creates a paid Live Negotiation Table session.
@@ -36,9 +36,7 @@ export function setupWebRtcIPC() {
             success: false,
             code: "INSUFFICIENT_BALANCE",
             message: details.displayMessage,
-            requiredCents: Number.isFinite(requiredCents)
-              ? requiredCents
-              : 20,
+            requiredCents: Number.isFinite(requiredCents) ? requiredCents : 20,
             balanceCents: Number.isFinite(balanceCents) ? balanceCents : 0,
           };
         }

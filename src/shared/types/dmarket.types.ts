@@ -273,15 +273,15 @@ export interface DmarketCS2Sticker {
 
 export interface DmarketOfferAttributes {
   provider?: DmarketListingProvider; // "ICS" for P2P (In-Client / Steam inventory), "CPU" for Bot / Platform custody
-  botId?: string;                    // Empty string "" in P2P mode, Steam ID in Bot mode
-  depositor?: string;                // Empty string "" in P2P mode, user ID in Bot mode
-  viewAtSteamUri?: string;           // Direct Steam inventory link
+  botId?: string; // Empty string "" in P2P mode, Steam ID in Bot mode
+  depositor?: string; // Empty string "" in P2P mode, user ID in Bot mode
+  viewAtSteamUri?: string; // Direct Steam inventory link
   categoryPath?: string;
   classId?: string;
   gameId?: string;
   gameType?: string;
   imageUri?: string;
-  inGameAssetId?: string;            // Composite format: instanceId:classId:assetId:appId (required by deposit-assets)
+  inGameAssetId?: string; // Composite format: instanceId:classId:assetId:appId (required by deposit-assets)
   itemSlug?: string;
   name?: string;
   productId?: string;
@@ -293,24 +293,24 @@ export interface DmarketOfferAttributes {
   type?: string;
   status?: string;
   // Steam Trade Protection & Availability flags from OpenAPI
-  unlockDate?: string | null;           // ISO date-time when Steam trade lock expires (authoritative)
-  tradeLockDays?: number;               // Deprecated in OpenAPI
-  tradeLockDuration?: string | null;    // Deprecated in OpenAPI (protobuf duration e.g. "86400s")
-  settlementTime?: string | null;       // ISO date-time when sale funds become withdrawable
-  withdrawOnlyEndTime?: string | null;  // ISO date-time end of withdraw-only window
-  tradeProtectionRemoved?: boolean;     // True when Steam Trade Protection is not in effect
-  revertPendingUntil?: string | null;   // ISO date-time trade can still be reverted by Trade Protection
-  withdrawalState8?: boolean;           // True when withdrawal temporarily blocked by Steam state 8
-  overstocked?: boolean;                // True when title is overstocked on DMarket
-  sellUnavailable?: boolean;            // True when title is not available for sale
+  unlockDate?: string | null; // ISO date-time when Steam trade lock expires (authoritative)
+  tradeLockDays?: number; // Deprecated in OpenAPI
+  tradeLockDuration?: string | null; // Deprecated in OpenAPI (protobuf duration e.g. "86400s")
+  settlementTime?: string | null; // ISO date-time when sale funds become withdrawable
+  withdrawOnlyEndTime?: string | null; // ISO date-time end of withdraw-only window
+  tradeProtectionRemoved?: boolean; // True when Steam Trade Protection is not in effect
+  revertPendingUntil?: string | null; // ISO date-time trade can still be reverted by Trade Protection
+  withdrawalState8?: boolean; // True when withdrawal temporarily blocked by Steam state 8
+  overstocked?: boolean; // True when title is overstocked on DMarket
+  sellUnavailable?: boolean; // True when title is not available for sale
   saleRestricted?: boolean;
   cs2?: {
     category?: string;
     collection?: string;
     family?: string;
     exterior?: string;
-    float?: string;                     // Wear value as decimal string e.g. "0.2356003224849701"
-    inspectInGameUri?: string;          // steam:// URI to inspect in game
+    float?: string; // Wear value as decimal string e.g. "0.2356003224849701"
+    inspectInGameUri?: string; // steam:// URI to inspect in game
     itemType?: string;
     phase?: string;
     phaseTitle?: string;
@@ -319,12 +319,12 @@ export interface DmarketOfferAttributes {
     paintIndex?: number;
     paintSeed?: number;
     stickers?: DmarketCS2Sticker[];
-    fadePercent?: string;               // Fade % as decimal string e.g. "82.23395515060388"
+    fadePercent?: string; // Fade % as decimal string e.g. "82.23395515060388"
     rarePattern?: string;
     colors?: string[];
     floatPart?: string;
-    charms?: DmarketCS2Charm[];         // Attached CS2 charms / keychains
-    charmPattern?: number;              // Charm pattern 1-100000
+    charms?: DmarketCS2Charm[]; // Attached CS2 charms / keychains
+    charmPattern?: number; // Charm pattern 1-100000
     defIndex?: number;
     customName?: string;
     killEaterScoreType?: number;
@@ -343,8 +343,8 @@ export interface DmarketOfferItem {
   priceCents: number;
   priceUsd: string;
   status: string;
-  isP2P?: boolean;                    // true if listed in P2P mode (from user's Steam inventory)
-  listingMode?: DmarketListingMode;    // 'p2p' | 'bot'
+  isP2P?: boolean; // true if listed in P2P mode (from user's Steam inventory)
+  listingMode?: DmarketListingMode; // 'p2p' | 'bot'
   attributes?: DmarketOfferAttributes;
   imageUrl?: string;
   createdDate?: string | number;

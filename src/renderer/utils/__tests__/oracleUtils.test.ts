@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   formatTrendDate,
   formatTrendDateRange,
@@ -353,9 +353,8 @@ describe("evaluateTrendHealth", () => {
 
 describe("NEXUS_PRESETS configuration & parameter integrity", () => {
   it("defines distinct parameter configurations for capital_shield, balanced, and aggressive presets", async () => {
-    const { NEXUS_PRESETS } = await import(
-      "../../screens/Oracle/utils/oracleUtils"
-    );
+    const { NEXUS_PRESETS } =
+      await import("../../screens/Oracle/utils/oracleUtils");
 
     expect(NEXUS_PRESETS.capital_shield).toEqual({
       preset: "capital_shield",
@@ -390,4 +389,3 @@ describe("NEXUS_PRESETS configuration & parameter integrity", () => {
     );
   });
 });
-

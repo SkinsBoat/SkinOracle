@@ -1,25 +1,32 @@
 import {
-  Trash2,
-  Loader2,
   AlertTriangle,
   CheckCircle2,
+  CheckSquare,
+  Clock,
   Edit3,
   ExternalLink,
   Eye,
-  Zap,
-  CheckSquare,
-  Square,
+  Loader2,
   Lock,
-  Clock,
+  Square,
+  Trash2,
   Wallet,
+  Zap,
 } from "lucide-react";
-import { DmarketTargetItem, TargetAnalysis } from "../../../../../../shared/types";
-import TrendSparkline from "../../../../../components/TrendSparkline";
+import {
+  DmarketTargetItem,
+  TargetAnalysis,
+} from "../../../../../../shared/types";
+import { resolveItemImageUrl } from "../../../../../../shared/utils/itemImageUrl";
 import { CopyMarketHashButton } from "../../../../../components/CopyMarketHashButton";
 import { SkinImage } from "../../../../../components/SkinImage";
-import { resolveItemImageUrl } from "../../../../../../shared/utils/itemImageUrl";
+import TrendSparkline from "../../../../../components/TrendSparkline";
 import { getWearShortcut } from "../../../dmarket-utils";
-import { TargetDriftDetails, isAdvancedTarget, getTargetHoldInfo } from "../types";
+import {
+  getTargetHoldInfo,
+  isAdvancedTarget,
+  TargetDriftDetails,
+} from "../types";
 
 export interface TargetCardProps {
   target: DmarketTargetItem;
@@ -93,10 +100,7 @@ export const TargetCard: React.FC<TargetCardProps> = ({
     target.attributes?.cs2?.category === "CATEGORY_STATTRACK";
   const phase = target.attributes?.cs2?.phase;
 
-  const imageUrl = resolveItemImageUrl(
-    target.title,
-    target.attributes?.image,
-  );
+  const imageUrl = resolveItemImageUrl(target.title, target.attributes?.image);
 
   return (
     <div
@@ -142,7 +146,11 @@ export const TargetCard: React.FC<TargetCardProps> = ({
 
         {/* Selection Checkbox Indicator / Lock for Advanced Targets */}
         <div
-          style={isAdvanced ? styles.lockIndicator : getCheckboxIndicatorStyle(isSelected)}
+          style={
+            isAdvanced
+              ? styles.lockIndicator
+              : getCheckboxIndicatorStyle(isSelected)
+          }
           title={
             isAdvanced
               ? "Advanced target: custom attributes cannot be batch updated"
@@ -264,18 +272,28 @@ export const TargetCard: React.FC<TargetCardProps> = ({
       </div>
 
       {/* Pricing Block */}
-      <div style={getPricingBlockStyle(driftDetails?.isOverbid, driftDetails?.isUnderbid)}>
+      <div
+        style={getPricingBlockStyle(
+          driftDetails?.isOverbid,
+          driftDetails?.isUnderbid,
+        )}
+      >
         {/* Quantity Stepper */}
         <div style={styles.quantityRow}>
           <span style={styles.textMuted}>Quantity</span>
-          <div style={styles.stepperContainer} onClick={(e) => e.stopPropagation()}>
+          <div
+            style={styles.stepperContainer}
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
               type="button"
               disabled={isAdvanced || isHoldActive}
               onClick={() => onQuantityAdjust(target, -1)}
               style={{
                 ...styles.stepperButton,
-                ...(isAdvanced || isHoldActive ? styles.disabledStepperButton : {}),
+                ...(isAdvanced || isHoldActive
+                  ? styles.disabledStepperButton
+                  : {}),
               }}
               title={
                 isAdvanced
@@ -287,16 +305,16 @@ export const TargetCard: React.FC<TargetCardProps> = ({
             >
               -
             </button>
-            <span style={styles.stepperAmountValue}>
-              {target.amount || 1}
-            </span>
+            <span style={styles.stepperAmountValue}>{target.amount || 1}</span>
             <button
               type="button"
               disabled={isAdvanced || isHoldActive}
               onClick={() => onQuantityAdjust(target, 1)}
               style={{
                 ...styles.stepperButton,
-                ...(isAdvanced || isHoldActive ? styles.disabledStepperButton : {}),
+                ...(isAdvanced || isHoldActive
+                  ? styles.disabledStepperButton
+                  : {}),
               }}
               title={
                 isAdvanced
@@ -347,46 +365,48 @@ export const TargetCard: React.FC<TargetCardProps> = ({
         {driftDetails?.acceptedPrice &&
           (!isExceedsBalance ||
             driftDetails.acceptedPrice <= (userBalance || 0)) && (
-          <button
-            onClick={() =>
-              !isAdvanced &&
-              !isHoldActive &&
-              onQuickUpdateToOracle(target, driftDetails.acceptedPrice)
-            }
-            disabled={isProcessing || isAdvanced || isHoldActive}
-            className="btn btn-primary btn-sm"
-            style={{
-              ...styles.quickUpdateButton,
-              ...(isAdvanced || isHoldActive ? styles.disabledQuickUpdateButton : {}),
-            }}
-            title={
-              isExceedsBalance
-                ? `Update target to $${driftDetails.acceptedPrice.toFixed(2)} (within balance)`
-                : isAdvanced
-                  ? "Update disabled: Advanced target with custom attributes"
+            <button
+              onClick={() =>
+                !isAdvanced &&
+                !isHoldActive &&
+                onQuickUpdateToOracle(target, driftDetails.acceptedPrice)
+              }
+              disabled={isProcessing || isAdvanced || isHoldActive}
+              className="btn btn-primary btn-sm"
+              style={{
+                ...styles.quickUpdateButton,
+                ...(isAdvanced || isHoldActive
+                  ? styles.disabledQuickUpdateButton
+                  : {}),
+              }}
+              title={
+                isExceedsBalance
+                  ? `Update target to $${driftDetails.acceptedPrice.toFixed(2)} (within balance)`
+                  : isAdvanced
+                    ? "Update disabled: Advanced target with custom attributes"
+                    : isHoldActive
+                      ? `Update locked: 11-min hold active (${holdInfo.formattedRemaining} remaining)`
+                      : "Update Target to Oracle Price"
+              }
+            >
+              {isProcessing ? (
+                <Loader2 size={11} className="spin" />
+              ) : isAdvanced ? (
+                <Lock size={11} />
+              ) : isHoldActive ? (
+                <Clock size={11} />
+              ) : (
+                <Zap size={11} />
+              )}
+              <span>
+                {isAdvanced
+                  ? "Locked"
                   : isHoldActive
-                    ? `Update locked: 11-min hold active (${holdInfo.formattedRemaining} remaining)`
-                    : "Update Target to Oracle Price"
-            }
-          >
-            {isProcessing ? (
-              <Loader2 size={11} className="spin" />
-            ) : isAdvanced ? (
-              <Lock size={11} />
-            ) : isHoldActive ? (
-              <Clock size={11} />
-            ) : (
-              <Zap size={11} />
-            )}
-            <span>
-              {isAdvanced
-                ? "Locked"
-                : isHoldActive
-                  ? `Hold (${holdInfo.formattedRemaining})`
-                  : "Update"}
-            </span>
-          </button>
-        )}
+                    ? `Hold (${holdInfo.formattedRemaining})`
+                    : "Update"}
+              </span>
+            </button>
+          )}
         <button
           onClick={() =>
             !isAdvanced && !isHoldActive && onOpenEditModal(target, analysis)
@@ -482,13 +502,16 @@ const getCardContainerStyle = (
   borderRadius: "var(--so-radius-md)",
   backgroundColor: "var(--so-surface-card)",
   border: `1px solid ${!isAdvanced && isSelected ? "var(--so-primary)" : borderColor}`,
-  boxShadow: !isAdvanced && isSelected ? "inset 0 0 0 1px var(--so-primary)" : "none",
+  boxShadow:
+    !isAdvanced && isSelected ? "inset 0 0 0 1px var(--so-primary)" : "none",
   cursor: isAdvanced ? "default" : "pointer",
   userSelect: "none",
   transition: "border-color 0.15s ease",
 });
 
-const getCheckboxIndicatorStyle = (isSelected: boolean): React.CSSProperties => ({
+const getCheckboxIndicatorStyle = (
+  isSelected: boolean,
+): React.CSSProperties => ({
   display: "flex",
   alignItems: "center",
   color: isSelected ? "var(--so-primary)" : "var(--so-text-muted)",

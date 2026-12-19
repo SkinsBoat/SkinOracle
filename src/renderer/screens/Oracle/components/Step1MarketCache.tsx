@@ -1,40 +1,40 @@
-import React, { useState, useEffect, useRef } from "react";
 import {
-  Radio,
-  ChevronDown,
-  Loader2,
-  RotateCw,
-  Clock,
   Bell,
   BellOff,
-  Zap,
+  ChevronDown,
+  Clock,
+  Loader2,
+  Radio,
+  RotateCw,
   Timer,
+  Zap,
 } from "lucide-react";
-import { skinSnipeLogo, cs2capLogo } from "../../../../../assets/images";
+import React, { useEffect, useRef, useState } from "react";
+import { cs2capLogo, skinSnipeLogo } from "../../../../../assets/images";
 import { SkinsnipeMarketId } from "../../../../shared/types";
-import { QuantityIntegrityReport, formatTimeAgo } from "../utils/oracleUtils";
-import { resolveMarketCount, resolveMissingQty } from "./step1/Step1Common";
+import { notificationManager } from "../../../services/notificationManager";
+import { useAutoRefreshStore } from "../../../store/useAutoRefreshStore";
+import { useDataFreshnessStore } from "../../../store/useDataFreshnessStore";
+import { useNotificationStore } from "../../../store/useNotificationStore";
+import { MarketScope, useOracleStore } from "../../../store/useOracleStore";
+import { isExpiredNow } from "../../../utils/dataFreshness";
+import { formatTimeAgo, QuantityIntegrityReport } from "../utils/oracleUtils";
 import { AutoRefreshControl, formatInterval } from "./step1/AutoRefreshControl";
 import { Cs2capProviderPanel } from "./step1/Cs2capProviderPanel";
 import { SkinsnipeProviderPanel } from "./step1/SkinsnipeProviderPanel";
-import { MarketScope, useOracleStore } from "../../../store/useOracleStore";
-import { useAutoRefreshStore } from "../../../store/useAutoRefreshStore";
-import { useNotificationStore } from "../../../store/useNotificationStore";
-import { useDataFreshnessStore } from "../../../store/useDataFreshnessStore";
-import { isExpiredNow } from "../../../utils/dataFreshness";
-import { notificationManager } from "../../../services/notificationManager";
-import { Step1CacheStatus } from "./step1/types";
+import { resolveMarketCount, resolveMissingQty } from "./step1/Step1Common";
 import {
-  step1Styles as styles,
   getAccordionCardStyle,
-  getAccordionHeaderStyle,
   getAccordionCollapseStyle,
+  getAccordionHeaderStyle,
   getAccordionInnerStyle,
+  getAlertSwitchBtnStyle,
   getChevronStyle,
   getHeaderActionContainerStyle,
-  getAlertSwitchBtnStyle,
   getProviderTabStyle,
+  step1Styles as styles,
 } from "./step1/step1Styles";
+import { Step1CacheStatus } from "./step1/types";
 
 export { SKINSNIPE_AVAILABLE_MARKETS } from "./step1/skinsnipeMarkets";
 
@@ -281,8 +281,8 @@ export const Step1MarketCache: React.FC<Step1MarketCacheProps> = ({
         <div style={styles.headerLeft}>
           <div>
             <div style={styles.headerTitle}>
-              <Radio size={18} style={styles.radioIcon} /> Market Data &
-              Price Sources
+              <Radio size={18} style={styles.radioIcon} /> Market Data & Price
+              Sources
             </div>
             <div style={styles.headerSubtitle}>
               {cacheStatus.lastFetchedAt

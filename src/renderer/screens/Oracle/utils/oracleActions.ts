@@ -1,23 +1,23 @@
 import toast from "react-hot-toast";
-import {
-  OracleStrategyProfile,
-  NexusStrategyProfile,
-  ProfitOverridePolicy,
-  AcceptedPriceInfo,
-} from "../../../../shared/types/oracle.types";
-import { SkinsnipeMarketId } from "../../../../shared/types";
 import { isMarketMatch } from "../../../../shared/canonicalMarkets";
-import { SKINSNIPE_AVAILABLE_MARKETS } from "../components/step1/skinsnipeMarkets";
-import { loadSavedIntervalMinutes } from "../../../utils/autoRefreshUtils";
+import { SkinsnipeMarketId } from "../../../../shared/types";
 import {
-  passesSmartPreFilters,
-  isBlockedBySkinList,
-  roundToCsFloatStep,
+  AcceptedPriceInfo,
+  NexusStrategyProfile,
+  OracleStrategyProfile,
+  ProfitOverridePolicy,
+} from "../../../../shared/types/oracle.types";
+import { useOracleStore } from "../../../store/useOracleStore";
+import { loadSavedIntervalMinutes } from "../../../utils/autoRefreshUtils";
+import { SKINSNIPE_AVAILABLE_MARKETS } from "../components/step1/skinsnipeMarkets";
+import {
   calculateSuggestedListingPrice,
   evaluateTrendHealth,
+  isBlockedBySkinList,
+  passesSmartPreFilters,
+  roundToCsFloatStep,
 } from "./oracleUtils";
 import { applyProfitOverride } from "./profitOverride";
-import { useOracleStore } from "../../../store/useOracleStore";
 
 const CHUNK_SIZE = 1500;
 
@@ -77,10 +77,9 @@ export async function runBuildAcceptedPrices(
   const acceptedPriceMap: Record<string, AcceptedPriceInfo> = {};
 
   try {
-    const fullCache: any =
-      electronAPI?.marketCache?.get
-        ? await electronAPI.marketCache.get()
-        : {};
+    const fullCache: any = electronAPI?.marketCache?.get
+      ? await electronAPI.marketCache.get()
+      : {};
     const allItemNames = Object.keys(fullCache || {});
 
     if (allItemNames.length === 0) {
@@ -375,7 +374,9 @@ export async function runScanSnipe(): Promise<void> {
         ? { markets: selectedMarkets }
         : { providers: selectedCs2capProviders }),
     });
-    toast.success(`Snipe scan mode — auto-refresh enabled (${intervalMinutes} min)`);
+    toast.success(
+      `Snipe scan mode — auto-refresh enabled (${intervalMinutes} min)`,
+    );
   } catch (err: any) {
     toast.error(err.message || "Failed to enable snipe auto-refresh");
   }
@@ -416,10 +417,9 @@ export async function runBuildListingPrices(
   );
 
   try {
-    const fullCache: any =
-      electronAPI?.marketCache?.get
-        ? await electronAPI.marketCache.get()
-        : {};
+    const fullCache: any = electronAPI?.marketCache?.get
+      ? await electronAPI.marketCache.get()
+      : {};
     const allItemNames = Object.keys(fullCache || {});
 
     const filteredItemNames = allItemNames.filter(
@@ -434,8 +434,7 @@ export async function runBuildListingPrices(
       return;
     }
 
-    const acceptedPricesRes =
-      await electronAPI.oracle.getAcceptedPrices();
+    const acceptedPricesRes = await electronAPI.oracle.getAcceptedPrices();
     const acceptedMap = acceptedPricesRes?.map || {};
 
     const listingPriceMap: Record<

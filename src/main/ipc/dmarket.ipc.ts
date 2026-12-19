@@ -1,19 +1,19 @@
-import { ipcMain } from "electron";
 import axios from "axios";
+import { ipcMain } from "electron";
 import nacl from "tweetnacl";
-import { secureGet, STORAGE_KEYS } from "../../storage/secure-store";
-import {
-  DMARKET_API,
-  DMARKET_CS2_GAME_ID,
-  DMARKET_SYNC_CSGO_GAME_ID,
-  DMARKET_STORE_ITEMS,
-} from "../constants/apiUrls";
+import { buildDmarketSpendableBalance } from "../../shared/dmarketUtils";
 import {
   getTargetHoldInfo,
   parseTargetTimestamp,
 } from "../../shared/targetHoldUtils";
-import { buildDmarketSpendableBalance } from "../../shared/dmarketUtils";
 import { buildSteamApisImageUrl } from "../../shared/utils/itemImageUrl";
+import { secureGet, STORAGE_KEYS } from "../../storage/secure-store";
+import {
+  DMARKET_API,
+  DMARKET_CS2_GAME_ID,
+  DMARKET_STORE_ITEMS,
+  DMARKET_SYNC_CSGO_GAME_ID,
+} from "../constants/apiUrls";
 import { getAppUserAgent } from "../constants/userAgent";
 
 // ─────────────────────────────────────────────────────────────────
@@ -665,11 +665,7 @@ if (ipcMain?.handle) {
         });
 
         const title =
-          raw?.title ||
-          raw?.Title ||
-          raw?.name ||
-          raw?.attributes?.title ||
-          "";
+          raw?.title || raw?.Title || raw?.name || raw?.attributes?.title || "";
 
         const image =
           raw?.image ||
@@ -900,7 +896,9 @@ if (ipcMain?.handle) {
             Amount: parseFloat(Number(r.Price?.Amount || 0).toFixed(2)),
           },
           Title: r.Title,
-          ...(r.Attrs && Object.keys(r.Attrs).length > 0 ? { Attrs: r.Attrs } : {}),
+          ...(r.Attrs && Object.keys(r.Attrs).length > 0
+            ? { Attrs: r.Attrs }
+            : {}),
         })),
       };
 
@@ -922,7 +920,9 @@ if (ipcMain?.handle) {
         `[DMarket IPC] Batch deleting ${targetIds?.length || 0} target(s)...`,
       );
       if (!Array.isArray(targetIds) || targetIds.length === 0) {
-        throw new Error("Target IDs array is required for batch target deletion");
+        throw new Error(
+          "Target IDs array is required for batch target deletion",
+        );
       }
 
       const body = {
@@ -1409,7 +1409,8 @@ if (ipcMain?.handle) {
 
         const isP2P =
           attributes?.provider === "ICS" ||
-          (typeof attributes?.botId === "string" && attributes.botId.trim() === "") ||
+          (typeof attributes?.botId === "string" &&
+            attributes.botId.trim() === "") ||
           (!attributes?.botId && !attributes?.depositor);
         const listingMode: "p2p" | "bot" = isP2P ? "p2p" : "bot";
         const instantPriceUsd = resolveDmarketInstantPrice(item);
@@ -1539,18 +1540,18 @@ if (ipcMain?.handle) {
 
         const inGameAssetId = String(
           attributes?.inGameAssetId ||
-          attributes?.inGameAssetID ||
-          item?.inGameAssetId ||
-          (assetId.includes(":") ? assetId : "") ||
-          "",
+            attributes?.inGameAssetID ||
+            item?.inGameAssetId ||
+            (assetId.includes(":") ? assetId : "") ||
+            "",
         ).trim();
 
         const steamAssetId = String(
           attributes?.steamAssetId ||
-          item?.steamAssetId ||
-          attributes?.inGameAssetID ||
-          item?.extra?.inGameAssetID ||
-          "",
+            item?.steamAssetId ||
+            attributes?.inGameAssetID ||
+            item?.extra?.inGameAssetID ||
+            "",
         ).trim();
 
         const instantPriceUsd = resolveDmarketInstantPrice(item);
@@ -1772,8 +1773,10 @@ if (ipcMain?.handle) {
                   undefined,
                   { requests: [formatCreateOfferRequest(rawId, cents)] },
                 );
-                if (Array.isArray(fallbackRes?.offers)) allCreated.push(...fallbackRes.offers);
-                if (Array.isArray(fallbackRes?.failed)) allFailed.push(...fallbackRes.failed);
+                if (Array.isArray(fallbackRes?.offers))
+                  allCreated.push(...fallbackRes.offers);
+                if (Array.isArray(fallbackRes?.failed))
+                  allFailed.push(...fallbackRes.failed);
               } catch {
                 allFailed.push({
                   assetId: r.assetId || r.itemId || r.id,
@@ -1803,7 +1806,12 @@ if (ipcMain?.handle) {
               `Invalid price for asset ${rawId}: price must be greater than 0`,
             );
           }
-          return { req: r, formatted: formatCreateOfferRequest(rawId, cents), cents, rawId };
+          return {
+            req: r,
+            formatted: formatCreateOfferRequest(rawId, cents),
+            cents,
+            rawId,
+          };
         });
 
         const chunkSize = 100;
@@ -1867,7 +1875,9 @@ if (ipcMain?.handle) {
             }
           } catch (err: any) {
             console.error("[DMarket IPC] Error in batchCreate:", err);
-            allFailed.push(...chunk.map((c) => ({ assetId: c.rawId, message: err.message })));
+            allFailed.push(
+              ...chunk.map((c) => ({ assetId: c.rawId, message: err.message })),
+            );
           }
 
           if (i + chunkSize < formattedRequests.length) {
@@ -1983,8 +1993,7 @@ if (ipcMain?.handle) {
                 id: newOfferId,
                 offerId: newOfferId,
                 oldOfferId: item.offerId || item.id,
-                assetId:
-                  matchingCreated?.assetId || (item as any).assetId,
+                assetId: matchingCreated?.assetId || (item as any).assetId,
                 isP2P: true,
               });
             });
@@ -2223,7 +2232,10 @@ if (ipcMain?.handle) {
               }
             });
           } catch (err: any) {
-            console.error("[DMarket IPC] Error in DELETE /exchange/v1/offers:", err);
+            console.error(
+              "[DMarket IPC] Error in DELETE /exchange/v1/offers:",
+              err,
+            );
             // Fallback to batchDelete in case it wasn't P2P
             for (const r of chunk) {
               try {
@@ -2234,10 +2246,15 @@ if (ipcMain?.handle) {
                   undefined,
                   { requests: [formatDeleteOfferRequest(targetOfferId)] },
                 );
-                if (Array.isArray(fallbackRes?.offers)) allDeleted.push(...fallbackRes.offers);
-                if (Array.isArray(fallbackRes?.failed)) allFailed.push(...fallbackRes.failed);
+                if (Array.isArray(fallbackRes?.offers))
+                  allDeleted.push(...fallbackRes.offers);
+                if (Array.isArray(fallbackRes?.failed))
+                  allFailed.push(...fallbackRes.failed);
               } catch {
-                allFailed.push({ offerId: r.offerId || r.id, message: err.message });
+                allFailed.push({
+                  offerId: r.offerId || r.id,
+                  message: err.message,
+                });
               }
             }
           }
@@ -2251,7 +2268,11 @@ if (ipcMain?.handle) {
         );
         const formattedRequests = botRequests.map((r) => {
           const offerId = r.offerId || r.id;
-          return { req: r, formatted: formatDeleteOfferRequest(offerId), offerId };
+          return {
+            req: r,
+            formatted: formatDeleteOfferRequest(offerId),
+            offerId,
+          };
         });
 
         const chunkSize = 100;
@@ -2272,7 +2293,8 @@ if (ipcMain?.handle) {
               // Check if any failed offer is actually P2P
               for (const fail of res.failed) {
                 const matching = chunk.find(
-                  (c) => c.offerId === fail.offerId || c.req.id === fail.offerId,
+                  (c) =>
+                    c.offerId === fail.offerId || c.req.id === fail.offerId,
                 );
                 if (matching && (fail.code === "BadRequest" || !fail.message)) {
                   try {
@@ -2285,7 +2307,9 @@ if (ipcMain?.handle) {
                         objects: [{ offerId: matching.offerId, type: "p2p" }],
                       },
                     );
-                    const failList = Array.isArray(fallbackRes?.fail) ? fallbackRes.fail : [];
+                    const failList = Array.isArray(fallbackRes?.fail)
+                      ? fallbackRes.fail
+                      : [];
                     if (!failList.includes(matching.offerId)) {
                       allDeleted.push({
                         offerId: matching.offerId,
@@ -2305,7 +2329,12 @@ if (ipcMain?.handle) {
             }
           } catch (err: any) {
             console.error("[DMarket IPC] Error in batchDelete:", err);
-            allFailed.push(...chunk.map((c) => ({ offerId: c.offerId, message: err.message })));
+            allFailed.push(
+              ...chunk.map((c) => ({
+                offerId: c.offerId,
+                message: err.message,
+              })),
+            );
           }
 
           if (i + chunkSize < formattedRequests.length) {
@@ -2557,7 +2586,10 @@ if (ipcMain?.handle) {
         offset?: number;
       },
     ) => {
-      console.log("[DMarket IPC] Fetching market sales history with params:", params);
+      console.log(
+        "[DMarket IPC] Fetching market sales history with params:",
+        params,
+      );
       if (!params?.title) {
         throw new Error("Item title is required to fetch sales history");
       }
@@ -2568,7 +2600,8 @@ if (ipcMain?.handle) {
       };
 
       if (params.filters) queryParams.filters = params.filters;
-      if (params.txOperationType) queryParams.txOperationType = params.txOperationType;
+      if (params.txOperationType)
+        queryParams.txOperationType = params.txOperationType;
       if (params.limit !== undefined) {
         queryParams.limit = String(Math.min(Math.max(1, params.limit), 20));
       }
@@ -2648,7 +2681,10 @@ if (ipcMain?.handle) {
         cursor?: string;
       },
     ) => {
-      console.log("[DMarket IPC] Browsing marketplace offers with params:", params);
+      console.log(
+        "[DMarket IPC] Browsing marketplace offers with params:",
+        params,
+      );
       const queryParams: Record<string, any> = {
         gameId: params?.gameId || DMARKET_CS2_GAME_ID,
         limit: Math.min(Math.max(1, params?.limit || 100), 100),
@@ -2656,7 +2692,8 @@ if (ipcMain?.handle) {
 
       if (params?.title) queryParams.title = params.title;
       if (params?.treeFilters) queryParams.treeFilters = params.treeFilters;
-      if (params?.priceFrom !== undefined) queryParams.priceFrom = params.priceFrom;
+      if (params?.priceFrom !== undefined)
+        queryParams.priceFrom = params.priceFrom;
       if (params?.priceTo !== undefined) queryParams.priceTo = params.priceTo;
       if (params?.orderBy) queryParams.orderBy = params.orderBy;
       if (params?.orderDir) queryParams.orderDir = params.orderDir;

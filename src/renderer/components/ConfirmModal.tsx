@@ -1,6 +1,6 @@
+import { AlertCircle, AlertTriangle, HelpCircle, X } from "lucide-react";
 import React, { useEffect, useRef } from "react";
-import { AlertTriangle, AlertCircle, HelpCircle, X } from "lucide-react";
-import { useConfirmStore, ConfirmVariant } from "../store/useConfirmStore";
+import { ConfirmVariant, useConfirmStore } from "../store/useConfirmStore";
 
 export const ConfirmModal: React.FC = () => {
   const { isOpen, options, handleConfirm, handleCancel } = useConfirmStore();
@@ -123,7 +123,8 @@ export const ConfirmModal: React.FC = () => {
             onClick={handleCancel}
             style={styles.cancelBtn}
             onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = "var(--so-surface-card-hover)";
+              e.currentTarget.style.backgroundColor =
+                "var(--so-surface-card-hover)";
               e.currentTarget.style.borderColor = "var(--so-border-strong)";
             }}
             onMouseLeave={(e) => {
@@ -194,7 +195,12 @@ function renderDefaultIcon(variant: ConfirmVariant): React.ReactNode {
       return <AlertCircle size={20} style={{ color: "#f59e0b" }} />;
     case "info":
     case "primary":
-      return <HelpCircle size={20} style={{ color: "var(--so-primary-light, #38bdf8)" }} />;
+      return (
+        <HelpCircle
+          size={20}
+          style={{ color: "var(--so-primary-light, #38bdf8)" }}
+        />
+      );
   }
 }
 
@@ -307,7 +313,8 @@ const styles: Record<string, React.CSSProperties> = {
     backgroundColor: "var(--so-surface-card)",
     border: "1px solid var(--so-border-medium)",
     borderRadius: "var(--so-radius-md)",
-    boxShadow: "0 25px 60px rgba(0, 0, 0, 0.9), 0 0 1px rgba(255, 255, 255, 0.1)",
+    boxShadow:
+      "0 25px 60px rgba(0, 0, 0, 0.9), 0 0 1px rgba(255, 255, 255, 0.1)",
     padding: "22px 24px",
     display: "flex",
     flexDirection: "column",

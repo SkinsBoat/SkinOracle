@@ -1,33 +1,26 @@
-import {
-  KeyRound,
-  Loader2,
-  Package,
-  RefreshCw,
-  Tag,
-  Zap,
-} from "lucide-react";
+import { KeyRound, Loader2, Package, RefreshCw, Tag, Zap } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
 import { csfloatLogo } from "../../../../assets/images";
 import {
+  AcceptedPriceInfo as AcceptedPriceEntry,
   CsFloatInventoryItem,
   ListingAnalysis,
   ListingPriceInfo,
   OrderAnalysis,
   SoCloseResultItem,
-  AcceptedPriceInfo as AcceptedPriceEntry,
 } from "../../../shared/types";
+import { WorkstationHeader } from "../../components/WorkstationHeader";
+import { WorkstationOracleAction } from "../../components/WorkstationOracleAction";
+import { confirmModal } from "../../store/useConfirmStore";
 import { useLayoutStore } from "../../store/useLayoutStore";
 import { useTrendStore } from "../../store/useTrendStore";
-import { confirmModal } from "../../store/useConfirmStore";
 import { CSFloatBuyLimitIndicator } from "./components/CSFloatBuyLimitIndicator";
 import { CSFloatLookupModal } from "./modals/CSFloatLookupModal";
 import { BuyOrdersTab } from "./tabs/BuyOrdersTab";
 import { ListingsTab } from "./tabs/ListingsTab";
 import { SoCloseTab } from "./tabs/SoCloseTab";
-import { WorkstationOracleAction } from "../../components/WorkstationOracleAction";
-import { WorkstationHeader } from "../../components/WorkstationHeader";
 
 import {
   getMarketDisplayName,
@@ -35,13 +28,13 @@ import {
 } from "../../../shared/canonicalMarkets";
 import { getCsfloatSearchUrl } from "../../utils/csfloatUrls";
 import {
-  roundToCsFloatStep,
-  snapCsFloatBuyOrderPriceCents,
-} from "../Oracle/utils/oracleUtils";
-import {
   getPersistedThreshold,
   setPersistedThreshold,
 } from "../../utils/storage";
+import {
+  roundToCsFloatStep,
+  snapCsFloatBuyOrderPriceCents,
+} from "../Oracle/utils/oracleUtils";
 
 const getWearShortcut = (wear?: string) => {
   if (!wear) return "";

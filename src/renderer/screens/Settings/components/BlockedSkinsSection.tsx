@@ -1,20 +1,20 @@
-import React from "react";
 import {
+  AlertTriangle,
   Ban,
   Clipboard,
-  Trash2,
   Download,
-  Upload,
-  Search,
-  X,
-  AlertTriangle,
-  Plus,
   Info,
+  Plus,
+  Search,
+  Trash2,
+  Upload,
+  X,
 } from "lucide-react";
-import { useOracleStore } from "../../../store/useOracleStore";
-import { confirmModal } from "../../../store/useConfirmStore";
-import { extractBaseName } from "../../Oracle/utils/oracleUtils";
+import React from "react";
 import toast from "react-hot-toast";
+import { confirmModal } from "../../../store/useConfirmStore";
+import { useOracleStore } from "../../../store/useOracleStore";
+import { extractBaseName } from "../../Oracle/utils/oracleUtils";
 
 export const BlockedSkinsSection: React.FC = () => {
   const { blockedSkins, blockSkin, unblockSkin, clearBlockedSkins } =
@@ -64,7 +64,9 @@ export const BlockedSkinsSection: React.FC = () => {
         toast("Clipboard is empty", { icon: "📋" });
       }
     } catch (err: any) {
-      toast.error("Failed to read clipboard: " + (err?.message || "Permission denied"));
+      toast.error(
+        "Failed to read clipboard: " + (err?.message || "Permission denied"),
+      );
     }
   };
 
@@ -157,12 +159,21 @@ export const BlockedSkinsSection: React.FC = () => {
     if (!previewBaseName) return null;
     const isNormalized = previewBaseName !== inputValue.trim();
     if (isDuplicate) {
-      return { text: `Already blocked: ${previewBaseName}`, type: "warn" as const };
+      return {
+        text: `Already blocked: ${previewBaseName}`,
+        type: "warn" as const,
+      };
     }
     if (isNormalized) {
-      return { text: `Will block as: ${previewBaseName}`, type: "info" as const };
+      return {
+        text: `Will block as: ${previewBaseName}`,
+        type: "info" as const,
+      };
     }
-    return { text: `Will block: ${previewBaseName} (all wears & variants)`, type: "ok" as const };
+    return {
+      text: `Will block: ${previewBaseName} (all wears & variants)`,
+      type: "ok" as const,
+    };
   }, [inputValue, previewBaseName, isDuplicate]);
 
   return (
@@ -236,9 +247,9 @@ export const BlockedSkinsSection: React.FC = () => {
 
         <p style={styles.inputHelp}>
           Short name (<code style={styles.code}>AWP | Atheris</code>) or full
-          hash (<code style={styles.code}>StatTrak™ AWP | Atheris (FN)</code>
-          ) — both work. Wear suffix and StatTrak™ / Souvenir prefix are
-          stripped automatically so one entry covers all variants.
+          hash (<code style={styles.code}>StatTrak™ AWP | Atheris (FN)</code>) —
+          both work. Wear suffix and StatTrak™ / Souvenir prefix are stripped
+          automatically so one entry covers all variants.
         </p>
       </div>
 
@@ -312,7 +323,10 @@ export const BlockedSkinsSection: React.FC = () => {
         <div style={styles.errorBanner}>
           <AlertTriangle size={14} style={{ flexShrink: 0 }} />
           <span style={{ flex: 1 }}>{importError}</span>
-          <button onClick={() => setImportError(null)} style={styles.errorClose}>
+          <button
+            onClick={() => setImportError(null)}
+            style={styles.errorClose}
+          >
             <X size={12} />
           </button>
         </div>
@@ -333,7 +347,10 @@ export const BlockedSkinsSection: React.FC = () => {
               spellCheck={false}
             />
             {searchQuery && (
-              <button onClick={() => setSearchQuery("")} style={styles.clearSearchBtn}>
+              <button
+                onClick={() => setSearchQuery("")}
+                style={styles.clearSearchBtn}
+              >
                 <X size={12} />
               </button>
             )}
@@ -351,8 +368,7 @@ export const BlockedSkinsSection: React.FC = () => {
             <Ban size={34} style={styles.emptyIcon} />
             <p style={styles.emptyTitle}>No Blocked Skins Yet</p>
             <p style={styles.emptyDesc}>
-              Add a skin name above to start blocking it from Oracle
-              evaluation.
+              Add a skin name above to start blocking it from Oracle evaluation.
             </p>
           </div>
         ) : filteredList.length === 0 ? (
@@ -448,7 +464,9 @@ function getAddBtnStyle(disabled: boolean): React.CSSProperties {
     border: disabled
       ? "1px solid var(--so-border-subtle)"
       : "1px solid rgba(239, 68, 68, 0.4)",
-    backgroundColor: disabled ? "var(--so-surface-input)" : "rgba(239, 68, 68, 0.14)",
+    backgroundColor: disabled
+      ? "var(--so-surface-input)"
+      : "rgba(239, 68, 68, 0.14)",
     color: disabled ? "var(--so-text-muted)" : "var(--so-danger-text, #ef4444)",
     cursor: disabled ? "not-allowed" : "pointer",
     opacity: disabled ? 0.55 : 1,
@@ -458,9 +476,7 @@ function getAddBtnStyle(disabled: boolean): React.CSSProperties {
   };
 }
 
-function getHintStyle(
-  type: "info" | "ok" | "warn",
-): React.CSSProperties {
+function getHintStyle(type: "info" | "ok" | "warn"): React.CSSProperties {
   const colorMap = {
     ok: "rgba(34, 197, 94, 0.12)",
     info: "rgba(99, 102, 241, 0.1)",

@@ -1,16 +1,20 @@
-import { ipcMain } from "electron";
 import axios from "axios";
-import { SKINPORT_ITEMS, SKINPORT_SHOP, SKINPORT_SITE } from "../constants/apiUrls";
-import { getAppUserAgent } from "../constants/userAgent";
+import { ipcMain } from "electron";
 import type {
   SkinportItemsParams,
   SkinportMarketItem,
   SkinportShopApiResponse,
 } from "../../shared/types/skinport.types";
 import {
+  SKINPORT_ITEMS,
+  SKINPORT_SHOP,
+  SKINPORT_SITE,
+} from "../constants/apiUrls";
+import { getAppUserAgent } from "../constants/userAgent";
+import {
+  getSkinportStreamStatus,
   startSkinportStream,
   stopSkinportStream,
-  getSkinportStreamStatus,
 } from "../services/skinportSocket";
 
 // ─────────────────────────────────────────────────────────────────
@@ -23,7 +27,10 @@ import {
 
 ipcMain.handle(
   "skinport:get-items",
-  async (_, params: SkinportItemsParams = {}): Promise<SkinportMarketItem[]> => {
+  async (
+    _,
+    params: SkinportItemsParams = {},
+  ): Promise<SkinportMarketItem[]> => {
     const query = {
       app_id: params.app_id ?? 730,
       currency: params.currency ?? "USD",

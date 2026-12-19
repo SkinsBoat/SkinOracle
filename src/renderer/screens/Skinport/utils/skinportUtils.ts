@@ -115,7 +115,8 @@ export function wearKeyFromName(name: string): WearKey | null {
 
 /** Wear bucket key from a sale-feed wear float. */
 export function wearKeyFromFloat(wear?: number | null): WearKey | null {
-  if (wear === null || wear === undefined || !Number.isFinite(wear)) return null;
+  if (wear === null || wear === undefined || !Number.isFinite(wear))
+    return null;
   if (wear < 0.07) return "fn";
   if (wear < 0.15) return "mw";
   if (wear < 0.38) return "ft";
@@ -133,7 +134,7 @@ export function splitMarketName(name: string): {
     /\((Factory New|Minimal Wear|Field-Tested|Well-Worn|Battle-Scarred)\)\s*$/i,
   );
   const wear = exterior
-    ? WEAR_SHORTCUTS[exterior[1].toLowerCase()] ?? exterior[1]
+    ? (WEAR_SHORTCUTS[exterior[1].toLowerCase()] ?? exterior[1])
     : "";
   const title = exterior ? n.slice(0, exterior.index).trim() : n;
   return { title, wear };

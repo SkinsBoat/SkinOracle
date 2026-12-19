@@ -1,16 +1,16 @@
+import { ExternalLink, History, Loader2, RefreshCw } from "lucide-react";
 import React from "react";
-import { History, RefreshCw, Loader2, ExternalLink } from "lucide-react";
-import {
-  getWearShortcut,
-  getTradeTitle,
-  getTradePrice,
-  getTradeAmount,
-  getTradeDate,
-} from "../../../dmarket-utils";
 import {
   buildSteamApisImageUrl,
   resolveItemImageUrl,
 } from "../../../../../../shared/utils/itemImageUrl";
+import {
+  getTradeAmount,
+  getTradeDate,
+  getTradePrice,
+  getTradeTitle,
+  getWearShortcut,
+} from "../../../dmarket-utils";
 
 export interface TargetHistoryViewProps {
   closedTrades: any[];
@@ -30,8 +30,8 @@ export const TargetHistoryView: React.FC<TargetHistoryViewProps> = ({
       {/* Header */}
       <div style={styles.header}>
         <div style={styles.headerTitle}>
-          <History size={16} style={styles.historyIcon} />{" "}
-          Completed Target Purchases
+          <History size={16} style={styles.historyIcon} /> Completed Target
+          Purchases
         </div>
         <button
           className="btn btn-secondary btn-sm"
@@ -52,9 +52,7 @@ export const TargetHistoryView: React.FC<TargetHistoryViewProps> = ({
       ) : closedTrades.length === 0 ? (
         <div style={styles.emptyContainer}>
           <History size={36} style={styles.emptyIcon} />
-          <div style={styles.emptyTitle}>
-            No completed target trades yet
-          </div>
+          <div style={styles.emptyTitle}>No completed target trades yet</div>
           <div style={styles.emptySubtitle}>
             When your buy targets are fulfilled by sellers, they appear here.
           </div>
@@ -86,8 +84,7 @@ export const TargetHistoryView: React.FC<TargetHistoryViewProps> = ({
                 const match = title.match(/^(.+?)\s*\(([^)]+)\)$/);
                 const cleanTitle = match ? match[1] : title;
                 const wearShortcut = getWearShortcut(
-                  trade.attributes?.cs2?.exterior ||
-                    (match ? match[2] : ""),
+                  trade.attributes?.cs2?.exterior || (match ? match[2] : ""),
                 );
                 const isStattrak = title.includes("StatTrak™");
                 const imageUrl = resolveItemImageUrl(
@@ -98,10 +95,7 @@ export const TargetHistoryView: React.FC<TargetHistoryViewProps> = ({
                 return (
                   <tr
                     key={
-                      trade.tradeId ||
-                      trade.OfferID ||
-                      trade.TargetID ||
-                      idx
+                      trade.tradeId || trade.OfferID || trade.TargetID || idx
                     }
                     style={styles.tableRow}
                   >
@@ -123,9 +117,7 @@ export const TargetHistoryView: React.FC<TargetHistoryViewProps> = ({
                           style={styles.thumbnail}
                         />
                         <div>
-                          <div style={styles.tradeTitleText}>
-                            {cleanTitle}
-                          </div>
+                          <div style={styles.tradeTitleText}>{cleanTitle}</div>
                           <div style={styles.tagRow}>
                             {wearShortcut && (
                               <span style={styles.wearShortcutTag}>
@@ -133,9 +125,7 @@ export const TargetHistoryView: React.FC<TargetHistoryViewProps> = ({
                               </span>
                             )}
                             {isStattrak && (
-                              <span style={styles.stattrakTag}>
-                                ST™
-                              </span>
+                              <span style={styles.stattrakTag}>ST™</span>
                             )}
                           </div>
                         </div>
@@ -143,9 +133,7 @@ export const TargetHistoryView: React.FC<TargetHistoryViewProps> = ({
                     </td>
 
                     {/* Quantity */}
-                    <td style={styles.tdAmount}>
-                      {amount}
-                    </td>
+                    <td style={styles.tdAmount}>{amount}</td>
 
                     {/* Purchased Price */}
                     <td style={styles.tdPrice}>
@@ -154,15 +142,11 @@ export const TargetHistoryView: React.FC<TargetHistoryViewProps> = ({
 
                     {/* Status */}
                     <td style={styles.tdStatus}>
-                      <span style={styles.statusBadge}>
-                        {cleanStatus}
-                      </span>
+                      <span style={styles.statusBadge}>{cleanStatus}</span>
                     </td>
 
                     {/* Completed Date */}
-                    <td style={styles.tdDate}>
-                      {dateStr}
-                    </td>
+                    <td style={styles.tdDate}>{dateStr}</td>
 
                     {/* Action link */}
                     <td style={styles.tdMarket}>

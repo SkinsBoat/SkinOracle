@@ -35,13 +35,13 @@
  * reading `acceptedPrice`; `overrideApplied` / `appliedAdjustmentPercent` mark
  * entries that were overridden so a bad fill stays traceable to the policy.
  */
+import { roundToCsFloatStep } from "../../../../shared/csfloatUtils";
 import {
   AcceptedPriceInfo,
   ProfitOverridePolicy,
   ProfitSssBucket,
   ProfitWearBucket,
 } from "../../../../shared/types/oracle.types";
-import { roundToCsFloatStep } from "../../../../shared/csfloatUtils";
 
 export type ProfitWearClassification = {
   wear: ProfitWearBucket;
@@ -112,7 +112,7 @@ export function computeEffectiveAdjustment(
   info: Pick<AcceptedPriceInfo, "supplyStabilityScore" | "isHyperStable">,
 ): number {
   const usesBase = policy.mode === "flat" || policy.mode === "combined";
-  let adjustment = usesBase ? policy.bidAdjustmentPercent ?? 0 : 0;
+  let adjustment = usesBase ? (policy.bidAdjustmentPercent ?? 0) : 0;
 
   if (policy.mode === "wear" || policy.mode === "combined") {
     const wear = classifyWear(itemName);

@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   AlertTriangle,
   Check,
@@ -7,12 +6,13 @@ import {
   Handshake,
   Layers,
   XCircle,
-} from 'lucide-react';
-import type { NegotiationItemGroup } from '../../utils/negotiationMath';
-import { getEffectiveOfferPrice } from '../../utils/negotiationMath';
-import { formatUsd } from '../../utils/raidUtils';
-import { buildSteamApisImageUrl } from '../../../../../shared/utils/itemImageUrl';
-import { NegotiationItemRow } from './NegotiationItemRow';
+} from "lucide-react";
+import React from "react";
+import { buildSteamApisImageUrl } from "../../../../../shared/utils/itemImageUrl";
+import type { NegotiationItemGroup } from "../../utils/negotiationMath";
+import { getEffectiveOfferPrice } from "../../utils/negotiationMath";
+import { formatUsd } from "../../utils/raidUtils";
+import { NegotiationItemRow } from "./NegotiationItemRow";
 
 interface StackedItemCardProps {
   group: NegotiationItemGroup;
@@ -46,14 +46,15 @@ export const StackedItemCard: React.FC<StackedItemCardProps> = ({
   onDeclineCounter,
 }) => {
   const first = group.items[0];
-  const effectiveTotal = Math.round(
-    group.items.reduce(
-      (sum, item) => sum + getEffectiveOfferPrice(item, discountPct),
-      0,
-    ) * 100,
-  ) / 100;
+  const effectiveTotal =
+    Math.round(
+      group.items.reduce(
+        (sum, item) => sum + getEffectiveOfferPrice(item, discountPct),
+        0,
+      ) * 100,
+    ) / 100;
   const acceptedCount = group.items.filter(
-    (item) => item.status === 'accepted',
+    (item) => item.status === "accepted",
   ).length;
 
   return (
@@ -86,7 +87,7 @@ export const StackedItemCard: React.FC<StackedItemCardProps> = ({
                 if (img.src !== fallback) {
                   img.src = fallback;
                 } else {
-                  img.style.opacity = '0.3';
+                  img.style.opacity = "0.3";
                 }
               }}
             />
@@ -112,7 +113,7 @@ export const StackedItemCard: React.FC<StackedItemCardProps> = ({
             {acceptedCount > 0 && (
               <span style={styles.itemStatusAccepted}>
                 {acceptedCount === group.count
-                  ? 'ACCEPTED'
+                  ? "ACCEPTED"
                   : `${acceptedCount}/${group.count} ACCEPTED`}
               </span>
             )}
@@ -130,7 +131,7 @@ export const StackedItemCard: React.FC<StackedItemCardProps> = ({
             {group.exterior && <span>{group.exterior}</span>}
             {group.floatMin !== undefined && (
               <span>
-                Float{' '}
+                Float{" "}
                 {group.floatMin === group.floatMax
                   ? group.floatMin.toFixed(6)
                   : `${group.floatMin.toFixed(4)}–${(
@@ -138,7 +139,9 @@ export const StackedItemCard: React.FC<StackedItemCardProps> = ({
                     ).toFixed(4)}`}
               </span>
             )}
-            <span>{group.selectedCount}/{group.count} linked</span>
+            <span>
+              {group.selectedCount}/{group.count} linked
+            </span>
           </div>
           <div style={styles.itemPrices}>
             <span style={styles.itemPriceBase}>
@@ -150,7 +153,7 @@ export const StackedItemCard: React.FC<StackedItemCardProps> = ({
             {group.counterCount > 0 && (
               <span style={styles.itemPriceCounter}>
                 {group.counterCount} counter
-                {group.counterCount === 1 ? '' : 's'}
+                {group.counterCount === 1 ? "" : "s"}
               </span>
             )}
           </div>
@@ -185,11 +188,7 @@ export const StackedItemCard: React.FC<StackedItemCardProps> = ({
             style={styles.stackExpandBtn}
             aria-expanded={expanded}
           >
-            {expanded ? (
-              <ChevronDown size={13} />
-            ) : (
-              <ChevronRight size={13} />
-            )}
+            {expanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
             <span>{group.count} listings</span>
           </button>
         </div>
@@ -219,224 +218,224 @@ export const StackedItemCard: React.FC<StackedItemCardProps> = ({
 
 const styles: Record<string, React.CSSProperties> = {
   stackCard: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '0px',
-    padding: '9px',
-    borderRadius: '10px',
-    backgroundColor: '#131720',
-    border: '1px solid #1e2430',
+    display: "flex",
+    flexDirection: "column",
+    gap: "0px",
+    padding: "9px",
+    borderRadius: "10px",
+    backgroundColor: "#131720",
+    border: "1px solid #1e2430",
   },
   stackHeader: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '9px',
+    display: "flex",
+    alignItems: "center",
+    gap: "9px",
     minWidth: 0,
   },
   stackThumb: {
-    position: 'relative',
-    width: '48px',
-    height: '36px',
+    position: "relative",
+    width: "48px",
+    height: "36px",
     flexShrink: 0,
   },
   stackImage: {
-    width: '48px',
-    height: '36px',
-    objectFit: 'contain',
-    borderRadius: '6px',
-    backgroundColor: '#0d1117',
+    width: "48px",
+    height: "36px",
+    objectFit: "contain",
+    borderRadius: "6px",
+    backgroundColor: "#0d1117",
   },
   stackCount: {
-    position: 'absolute',
-    right: '-5px',
-    bottom: '-5px',
-    minWidth: '19px',
-    height: '17px',
-    padding: '0 4px',
-    borderRadius: '9px',
-    backgroundColor: '#2563eb',
-    border: '1px solid #0b0f14',
-    color: '#ffffff',
-    fontSize: '9px',
+    position: "absolute",
+    right: "-5px",
+    bottom: "-5px",
+    minWidth: "19px",
+    height: "17px",
+    padding: "0 4px",
+    borderRadius: "9px",
+    backgroundColor: "#2563eb",
+    border: "1px solid #0b0f14",
+    color: "#ffffff",
+    fontSize: "9px",
     fontWeight: 900,
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
   },
   stackBadge: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '3px',
-    fontSize: '8px',
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "3px",
+    fontSize: "8px",
     fontWeight: 900,
-    letterSpacing: '0.3px',
-    padding: '2px 5px',
-    borderRadius: '3px',
-    backgroundColor: 'rgba(56, 189, 248, 0.12)',
-    border: '1px solid rgba(56, 189, 248, 0.32)',
-    color: '#38bdf8',
+    letterSpacing: "0.3px",
+    padding: "2px 5px",
+    borderRadius: "3px",
+    backgroundColor: "rgba(56, 189, 248, 0.12)",
+    border: "1px solid rgba(56, 189, 248, 0.32)",
+    color: "#38bdf8",
   },
   stackActions: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'flex-end',
-    gap: '5px',
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-end",
+    gap: "5px",
     flexShrink: 0,
   },
   stackExpandBtn: {
-    height: '24px',
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '4px',
-    padding: '0 7px',
-    borderRadius: '6px',
-    backgroundColor: '#0d1117',
-    border: '1px solid #2a3342',
-    color: '#94a3b8',
-    fontSize: '9.5px',
+    height: "24px",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "4px",
+    padding: "0 7px",
+    borderRadius: "6px",
+    backgroundColor: "#0d1117",
+    border: "1px solid #2a3342",
+    color: "#94a3b8",
+    fontSize: "9.5px",
     fontWeight: 800,
-    cursor: 'pointer',
+    cursor: "pointer",
   },
   stackChildren: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '6px',
-    marginTop: '8px',
-    paddingTop: '8px',
-    paddingLeft: '9px',
-    borderTop: '1px solid #1e2430',
-    borderLeft: '1px solid #1e2430',
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+    marginTop: "8px",
+    paddingTop: "8px",
+    paddingLeft: "9px",
+    borderTop: "1px solid #1e2430",
+    borderLeft: "1px solid #1e2430",
   },
   stackMain: {
     flex: 1,
     minWidth: 0,
-    cursor: 'pointer',
+    cursor: "pointer",
   },
   itemCheckbox: {
-    width: '15px',
-    height: '15px',
-    accentColor: 'var(--so-primary)',
-    cursor: 'pointer',
+    width: "15px",
+    height: "15px",
+    accentColor: "var(--so-primary)",
+    cursor: "pointer",
     flexShrink: 0,
   },
   itemImageFallback: {
-    width: '48px',
-    height: '36px',
-    borderRadius: '6px',
-    backgroundColor: '#0d1117',
-    border: '1px solid #1e2430',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
+    width: "48px",
+    height: "36px",
+    borderRadius: "6px",
+    backgroundColor: "#0d1117",
+    border: "1px solid #1e2430",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
     flexShrink: 0,
   },
-  itemImageFallbackIcon: { color: '#475569' },
+  itemImageFallbackIcon: { color: "#475569" },
   itemNameRow: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '7px',
-    flexWrap: 'wrap',
+    display: "flex",
+    alignItems: "center",
+    gap: "7px",
+    flexWrap: "wrap",
   },
   itemName: {
-    fontSize: '12.5px',
+    fontSize: "12.5px",
     fontWeight: 700,
-    color: '#e2e8f0',
+    color: "#e2e8f0",
     lineHeight: 1.35,
-    wordBreak: 'break-word',
+    wordBreak: "break-word",
   },
   itemStatusAccepted: {
-    fontSize: '8px',
+    fontSize: "8px",
     fontWeight: 900,
-    letterSpacing: '0.4px',
-    padding: '2px 5px',
-    borderRadius: '3px',
-    backgroundColor: 'rgba(37, 99, 235, 0.16)',
-    border: '1px solid rgba(37, 99, 235, 0.4)',
-    color: 'var(--so-primary-light)',
+    letterSpacing: "0.4px",
+    padding: "2px 5px",
+    borderRadius: "3px",
+    backgroundColor: "rgba(37, 99, 235, 0.16)",
+    border: "1px solid rgba(37, 99, 235, 0.4)",
+    color: "var(--so-primary-light)",
   },
   itemStatusRejected: {
-    fontSize: '8px',
+    fontSize: "8px",
     fontWeight: 900,
-    letterSpacing: '0.4px',
-    padding: '2px 5px',
-    borderRadius: '3px',
-    backgroundColor: 'rgba(148, 163, 184, 0.12)',
-    border: '1px solid rgba(148, 163, 184, 0.3)',
-    color: '#94a3b8',
+    letterSpacing: "0.4px",
+    padding: "2px 5px",
+    borderRadius: "3px",
+    backgroundColor: "rgba(148, 163, 184, 0.12)",
+    border: "1px solid rgba(148, 163, 184, 0.3)",
+    color: "#94a3b8",
   },
   itemStatusAction: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '3px',
-    fontSize: '8px',
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "3px",
+    fontSize: "8px",
     fontWeight: 900,
-    letterSpacing: '0.4px',
-    padding: '2px 5px',
-    borderRadius: '3px',
-    backgroundColor: 'rgba(245, 158, 11, 0.16)',
-    border: '1px solid rgba(245, 158, 11, 0.45)',
-    color: '#fbbf24',
+    letterSpacing: "0.4px",
+    padding: "2px 5px",
+    borderRadius: "3px",
+    backgroundColor: "rgba(245, 158, 11, 0.16)",
+    border: "1px solid rgba(245, 158, 11, 0.45)",
+    color: "#fbbf24",
   },
   itemMeta: {
-    display: 'flex',
-    gap: '10px',
-    flexWrap: 'wrap',
-    marginTop: '2px',
-    fontSize: '10.5px',
+    display: "flex",
+    gap: "10px",
+    flexWrap: "wrap",
+    marginTop: "2px",
+    fontSize: "10.5px",
     fontWeight: 600,
-    color: '#64748b',
+    color: "#64748b",
   },
   itemPrices: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-    flexWrap: 'wrap',
-    marginTop: '4px',
-    fontSize: '11px',
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    flexWrap: "wrap",
+    marginTop: "4px",
+    fontSize: "11px",
     fontWeight: 700,
   },
-  itemPriceBase: { color: '#94a3b8' },
-  itemPriceOffer: { color: '#38bdf8' },
-  itemPriceCounter: { color: '#fbbf24' },
+  itemPriceBase: { color: "#94a3b8" },
+  itemPriceOffer: { color: "#38bdf8" },
+  itemPriceCounter: { color: "#fbbf24" },
   counterActions: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '5px',
+    display: "flex",
+    flexDirection: "column",
+    gap: "5px",
     flexShrink: 0,
   },
   counterAcceptBtn: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '4px',
-    height: '25px',
-    padding: '0 8px',
-    borderRadius: '6px',
-    backgroundColor: 'rgba(37, 99, 235, 0.14)',
-    border: '1px solid rgba(37, 99, 235, 0.4)',
-    color: 'var(--so-primary-light)',
-    fontSize: '10px',
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "4px",
+    height: "25px",
+    padding: "0 8px",
+    borderRadius: "6px",
+    backgroundColor: "rgba(37, 99, 235, 0.14)",
+    border: "1px solid rgba(37, 99, 235, 0.4)",
+    color: "var(--so-primary-light)",
+    fontSize: "10px",
     fontWeight: 800,
-    cursor: 'pointer',
+    cursor: "pointer",
   },
   counterDeclineBtn: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '4px',
-    height: '25px',
-    padding: '0 8px',
-    borderRadius: '6px',
-    backgroundColor: 'rgba(239, 68, 68, 0.1)',
-    border: '1px solid rgba(239, 68, 68, 0.32)',
-    color: '#f87171',
-    fontSize: '10px',
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "4px",
+    height: "25px",
+    padding: "0 8px",
+    borderRadius: "6px",
+    backgroundColor: "rgba(239, 68, 68, 0.1)",
+    border: "1px solid rgba(239, 68, 68, 0.32)",
+    color: "#f87171",
+    fontSize: "10px",
     fontWeight: 800,
-    cursor: 'pointer',
+    cursor: "pointer",
   },
 };
 
 function getStackCardStyle(partial: boolean): React.CSSProperties {
   return {
     ...styles.stackCard,
-    borderColor: partial ? 'rgba(245, 158, 11, 0.4)' : '#1e2430',
+    borderColor: partial ? "rgba(245, 158, 11, 0.4)" : "#1e2430",
   };
 }

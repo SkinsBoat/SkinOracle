@@ -1,4 +1,11 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
+import type {
+  SkinportMarketItem,
+  SkinportSale,
+} from "../../../../shared/types/skinport.types";
+import type { AcceptedPriceEntry } from "../../../hooks/useAcceptedPrices";
+import { DEFAULT_FILTERS } from "../constants";
+import { buildCeilingMap, selectVisibleItems } from "../utils/skinportFilters";
 import {
   classifySkinportItem,
   computeCloseness,
@@ -13,13 +20,6 @@ import {
   wearKeyFromFloat,
   wearKeyFromName,
 } from "../utils/skinportUtils";
-import { buildCeilingMap, selectVisibleItems } from "../utils/skinportFilters";
-import { DEFAULT_FILTERS } from "../constants";
-import type {
-  SkinportMarketItem,
-  SkinportSale,
-} from "../../../../shared/types/skinport.types";
-import type { AcceptedPriceEntry } from "../../../hooks/useAcceptedPrices";
 
 const item = (
   overrides: Partial<SkinportMarketItem> = {},

@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   AcceptedPriceInfo,
   ProfitOverridePolicy,
@@ -179,13 +179,25 @@ describe("profitOverride — apply", () => {
       sssAdjustments: { prime: 0, solid: 0, moderate: -3, thin: -12 },
     });
     expect(
-      computeEffectiveAdjustment(policy, "x", makeInfo({ supplyStabilityScore: 2 })),
+      computeEffectiveAdjustment(
+        policy,
+        "x",
+        makeInfo({ supplyStabilityScore: 2 }),
+      ),
     ).toBe(0);
     expect(
-      computeEffectiveAdjustment(policy, "x", makeInfo({ supplyStabilityScore: 0.7 })),
+      computeEffectiveAdjustment(
+        policy,
+        "x",
+        makeInfo({ supplyStabilityScore: 0.7 }),
+      ),
     ).toBe(-3);
     expect(
-      computeEffectiveAdjustment(policy, "x", makeInfo({ supplyStabilityScore: 0.1 })),
+      computeEffectiveAdjustment(
+        policy,
+        "x",
+        makeInfo({ supplyStabilityScore: 0.1 }),
+      ),
     ).toBe(-12);
   });
 
@@ -195,13 +207,25 @@ describe("profitOverride — apply", () => {
       sssAdjustments: { prime: -20, solid: 0, moderate: 0, thin: 0 },
     });
     expect(
-      computeEffectiveAdjustment(policy, "x", makeInfo({ supplyStabilityScore: 1.5 })),
+      computeEffectiveAdjustment(
+        policy,
+        "x",
+        makeInfo({ supplyStabilityScore: 1.5 }),
+      ),
     ).toBe(-20);
     expect(
-      computeEffectiveAdjustment(policy, "x", makeInfo({ supplyStabilityScore: 1.55 })),
+      computeEffectiveAdjustment(
+        policy,
+        "x",
+        makeInfo({ supplyStabilityScore: 1.55 }),
+      ),
     ).toBe(-20);
     expect(
-      computeEffectiveAdjustment(policy, "x", makeInfo({ supplyStabilityScore: 2.4 })),
+      computeEffectiveAdjustment(
+        policy,
+        "x",
+        makeInfo({ supplyStabilityScore: 2.4 }),
+      ),
     ).toBe(-20);
   });
 
@@ -274,15 +298,19 @@ describe("profitOverride — apply", () => {
   it("does not mutate the input entry", () => {
     const info = makeInfo();
     const snapshot = { ...info };
-    applyProfitOverride(info, "AK-47 | Redline (Field-Tested)", makePolicy({ bidAdjustmentPercent: -30 }));
+    applyProfitOverride(
+      info,
+      "AK-47 | Redline (Field-Tested)",
+      makePolicy({ bidAdjustmentPercent: -30 }),
+    );
     expect(info).toEqual(snapshot);
   });
 
   it("reports active only when enabled and not off", () => {
     expect(isProfitOverrideActive(makePolicy({ enabled: false }))).toBe(false);
     expect(isProfitOverrideActive(makePolicy({ mode: "off" }))).toBe(false);
-    expect(isProfitOverrideActive(makePolicy({ enabled: true, mode: "flat" }))).toBe(
-      true,
-    );
+    expect(
+      isProfitOverrideActive(makePolicy({ enabled: true, mode: "flat" })),
+    ).toBe(true);
   });
 });

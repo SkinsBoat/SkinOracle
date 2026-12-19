@@ -1,16 +1,16 @@
-import { describe, it, expect } from "vitest";
 import nacl from "tweetnacl";
+import { describe, expect, it } from "vitest";
 import {
-  hexToBytes,
-  bytesToHex,
-  getNormalizedSecretKey,
-  generateDmarketSignature,
   buildDmarketHeaders,
   buildDmarketSyncPayload,
-  formatDmarketError,
+  bytesToHex,
   formatCreateOfferRequest,
-  formatUpdateOfferRequest,
   formatDeleteOfferRequest,
+  formatDmarketError,
+  formatUpdateOfferRequest,
+  generateDmarketSignature,
+  getNormalizedSecretKey,
+  hexToBytes,
 } from "../dmarket.ipc";
 
 describe("DMarket Ed25519 Signing Engine", () => {

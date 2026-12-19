@@ -9,27 +9,27 @@ import type {
   NegotiationItem,
   NegotiationMarketplace,
   NegotiationState,
-} from '../types/negotiation.types';
+} from "../types/negotiation.types";
 import {
   NEGOTIATION_DISCOUNT_MAX,
   NEGOTIATION_DISCOUNT_MIN,
-} from '../types/negotiation.types';
+} from "../types/negotiation.types";
 
 export const NEGOTIATION_MARKETPLACES: NegotiationMarketplace[] = [
-  'skinport',
-  'csfloat',
-  'dmarket',
-  'steam',
+  "skinport",
+  "csfloat",
+  "dmarket",
+  "steam",
 ];
 
 export function isNegotiationMarketplace(
   value: unknown,
 ): value is NegotiationMarketplace {
   return (
-    value === 'skinport' ||
-    value === 'csfloat' ||
-    value === 'dmarket' ||
-    value === 'steam'
+    value === "skinport" ||
+    value === "csfloat" ||
+    value === "dmarket" ||
+    value === "steam"
   );
 }
 
@@ -71,8 +71,8 @@ export function sortNegotiationItemsByAction(
   return items
     .map((item, index) => ({ item, index }))
     .sort((a, b) => {
-      const aAction = typeof a.item.counterPrice === 'number' ? 1 : 0;
-      const bAction = typeof b.item.counterPrice === 'number' ? 1 : 0;
+      const aAction = typeof a.item.counterPrice === "number" ? 1 : 0;
+      const bAction = typeof b.item.counterPrice === "number" ? 1 : 0;
       if (aAction !== bAction) return bAction - aAction;
       if (aAction === 1) {
         const aTime = a.item.counterUpdatedAt ?? 0;
@@ -86,10 +86,10 @@ export function sortNegotiationItemsByAction(
 
 function normalizeGroupName(name: string): string {
   return name
-    .replace(/[\u2122\u00ae\u2120]/gi, '')
-    .normalize('NFKC')
+    .replace(/[\u2122\u00ae\u2120]/gi, "")
+    .normalize("NFKC")
     .toLowerCase()
-    .replace(/\s+/g, ' ')
+    .replace(/\s+/g, " ")
     .trim();
 }
 
@@ -127,9 +127,9 @@ export function groupNegotiationItems(
     if (item.selected) group.selectedCount += 1;
     group.totalListing += item.listingPrice;
     group.totalProposed += item.proposedPrice;
-    if (typeof item.counterPrice === 'number') group.counterCount += 1;
+    if (typeof item.counterPrice === "number") group.counterCount += 1;
     if (!group.exterior && item.exterior) group.exterior = item.exterior;
-    if (typeof item.floatValue === 'number') {
+    if (typeof item.floatValue === "number") {
       group.floatMin =
         group.floatMin === undefined
           ? item.floatValue
@@ -178,10 +178,7 @@ export function getNegotiationTotals(
     if (!item.selected) continue;
     itemCount += 1;
     listedTotal += item.listingPrice;
-    proposedTotal += getEffectiveOfferPrice(
-      item,
-      state.globalDiscountPct,
-    );
+    proposedTotal += getEffectiveOfferPrice(item, state.globalDiscountPct);
   }
 
   listedTotal = roundUsd(listedTotal);

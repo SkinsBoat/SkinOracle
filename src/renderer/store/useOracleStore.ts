@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { SkinsnipeMarketId } from "../../shared/types";
 import { DEFAULT_CS2CAP_PROVIDERS } from "../../shared/cs2capProviders";
+import { SkinsnipeMarketId } from "../../shared/types";
 
 export interface BuildPreFilters {
   excludeSouvenir: boolean;
@@ -25,8 +25,8 @@ export interface BuildPreFilters {
 }
 
 import {
-  OracleStrategyProfile,
   NexusStrategyProfile,
+  OracleStrategyProfile,
   ProfitOverridePolicy,
 } from "../../shared/types/oracle.types";
 
@@ -468,8 +468,7 @@ export const useOracleStore = create<OracleStoreState>()(
               ? policy(state.profitOverride)
               : policy,
         })),
-      setShowProfitOverride: (visible) =>
-        set({ showProfitOverride: visible }),
+      setShowProfitOverride: (visible) => set({ showProfitOverride: visible }),
       setListingStrategy: (strategy) =>
         set((state) => ({
           listingStrategy:

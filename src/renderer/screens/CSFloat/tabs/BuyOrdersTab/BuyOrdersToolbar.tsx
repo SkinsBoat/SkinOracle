@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import {
   ArrowUpDown,
   CheckSquare,
@@ -10,14 +9,10 @@ import {
   Trash2,
   Wallet,
 } from "lucide-react";
+import React, { useState } from "react";
 
 export type BuyOrderStatusFilter =
-  | "all"
-  | "action"
-  | "exceeds"
-  | "drift"
-  | "unmatched"
-  | "advanced";
+  "all" | "action" | "exceeds" | "drift" | "unmatched" | "advanced";
 
 export type BuyOrderSortKey = "price" | "drift" | "name" | "quantity";
 export type BuyOrderSortDir = "asc" | "desc";
@@ -90,10 +85,7 @@ export const BuyOrdersToolbar: React.FC<BuyOrdersToolbarProps> = ({
                 : "Open Extra Controls (Threshold & Delete All)"
             }
           >
-            <Sliders
-              size={12}
-              style={getSlidersIconStyle(showExtraActions)}
-            />
+            <Sliders size={12} style={getSlidersIconStyle(showExtraActions)} />
             <span style={styles.optionsToggleText}>
               {showExtraActions ? "Hide" : "Options"}
             </span>
@@ -151,9 +143,7 @@ export const BuyOrdersToolbar: React.FC<BuyOrdersToolbarProps> = ({
             <button
               type="button"
               onClick={() =>
-                onSetStatusFilter(
-                  statusFilter === "action" ? "all" : "action",
-                )
+                onSetStatusFilter(statusFilter === "action" ? "all" : "action")
               }
               style={getStatusChipStyle(statusFilter === "action", "action")}
             >
@@ -237,7 +227,9 @@ export const BuyOrdersToolbar: React.FC<BuyOrdersToolbarProps> = ({
             >
               <CheckSquare size={13} />
               <span>
-                {isAllFilteredSelected ? "Unselect" : `Select ${displayedCount}`}
+                {isAllFilteredSelected
+                  ? "Unselect"
+                  : `Select ${displayedCount}`}
               </span>
             </button>
           )}
@@ -295,9 +287,7 @@ const SortControl: React.FC<{
     </select>
     <button
       type="button"
-      onClick={() =>
-        onSortChange(sortKey, sortDir === "asc" ? "desc" : "asc")
-      }
+      onClick={() => onSortChange(sortKey, sortDir === "asc" ? "desc" : "asc")}
       style={styles.sortDirButton}
       title={sortDir === "asc" ? "Ascending" : "Descending"}
     >
@@ -314,9 +304,7 @@ const getOptionsToggleButtonStyle = (
   backgroundColor: showExtraActions
     ? "var(--so-surface-input)"
     : "var(--so-surface-panel)",
-  color: showExtraActions
-    ? "var(--so-primary)"
-    : "var(--so-text-secondary)",
+  color: showExtraActions ? "var(--so-primary)" : "var(--so-text-secondary)",
   border: "1px solid var(--so-border-medium)",
   padding: "4px 8px",
   display: "flex",

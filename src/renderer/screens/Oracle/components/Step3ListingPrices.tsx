@@ -1,21 +1,21 @@
-import React from "react";
 import {
-  Tag,
-  ChevronDown,
-  Zap,
-  Scale,
-  Scissors,
-  TrendingUp,
   Check,
-  ShieldAlert,
+  ChevronDown,
+  Clock,
   HelpCircle,
-  Sliders,
   Loader2,
   RotateCw,
-  Clock,
+  Scale,
+  Scissors,
+  ShieldAlert,
+  Sliders,
+  Tag,
+  TrendingUp,
+  Zap,
 } from "lucide-react";
-import { ListingPriceStrategy } from "../../../store/useOracleStore";
+import React from "react";
 import { useDataFreshnessStore } from "../../../store/useDataFreshnessStore";
+import { ListingPriceStrategy } from "../../../store/useOracleStore";
 import { isExpiredNow } from "../../../utils/dataFreshness";
 import { formatTimeAgo } from "../utils/oracleUtils";
 

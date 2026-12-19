@@ -15,11 +15,11 @@ export function buildDealShareUrl(
   roomId: string,
   guestToken?: string,
 ): string {
-  const base = String(baseUrl || '')
-    .split('#')[0]
-    .replace(/\/+$/, '');
+  const base = String(baseUrl || "")
+    .split("#")[0]
+    .replace(/\/+$/, "");
   const params = new URLSearchParams();
-  params.set('room', roomId);
-  if (guestToken) params.set('token', guestToken);
+  params.set("room", roomId);
+  if (guestToken) params.set("token", guestToken);
   return `${base}#${params.toString()}`;
 }

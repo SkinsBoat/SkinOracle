@@ -1,8 +1,8 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
-  parseTargetTimestamp,
   formatTargetCooldown,
   getTargetHoldInfo,
+  parseTargetTimestamp,
   TARGET_HOLD_DURATION_SECONDS,
 } from "../targetHoldUtils";
 import { DmarketTargetItem } from "../types";
@@ -93,7 +93,9 @@ describe("targetHoldUtils - 11-Minute Hold Logic & Cooldown Formatting", () => {
       // 11 min - 2 min = 9 min (540 seconds)
       expect(info.remainingSeconds).toBe(9 * 60);
       expect(info.formattedRemaining).toBe("09:00");
-      expect(info.holdExpiresAt).toBe(new Date(twoMinutesAgoIso).getTime() + 660 * 1000);
+      expect(info.holdExpiresAt).toBe(
+        new Date(twoMinutesAgoIso).getTime() + 660 * 1000,
+      );
     });
 
     it("prefers updatedAt over createdAt for hold expiration", () => {

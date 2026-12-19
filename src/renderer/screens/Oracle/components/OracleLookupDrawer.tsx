@@ -1,7 +1,7 @@
-import React, { useEffect } from "react";
 import { X } from "lucide-react";
-import { Step4SingleLookup } from "./Step4SingleLookup";
+import React, { useEffect } from "react";
 import { ListingPriceStrategy } from "../../../store/useOracleStore";
+import { Step4SingleLookup } from "./Step4SingleLookup";
 
 export interface OracleLookupDrawerProps {
   isOpen: boolean;

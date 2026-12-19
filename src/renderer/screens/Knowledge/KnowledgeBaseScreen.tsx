@@ -1,10 +1,10 @@
-import React, { useMemo, useState } from "react";
 import { BookOpen, ChevronDown, ChevronUp, Lightbulb } from "lucide-react";
+import React, { useMemo, useState } from "react";
 import {
-  KNOWLEDGE_ARTICLES,
-  KNOWLEDGE_CATEGORIES,
   KnowledgeArticle,
   KnowledgeCategory,
+  KNOWLEDGE_ARTICLES,
+  KNOWLEDGE_CATEGORIES,
 } from "./knowledgeArticles";
 
 const ALL_FILTER = "All";
@@ -47,7 +47,9 @@ export default function KnowledgeBaseScreen() {
             </p>
           </div>
           <div style={styles.heroStatBox}>
-            <span style={styles.heroStatValue}>{KNOWLEDGE_ARTICLES.length}</span>
+            <span style={styles.heroStatValue}>
+              {KNOWLEDGE_ARTICLES.length}
+            </span>
             <span style={styles.heroStatLabel}>
               {KNOWLEDGE_ARTICLES.length === 1 ? "Guide" : "Guides"}
             </span>
@@ -103,9 +105,7 @@ export default function KnowledgeBaseScreen() {
                   <div style={styles.articleIconBox}>{article.icon}</div>
                   <div style={styles.articleTitleWrap}>
                     <div style={styles.articleMetaRow}>
-                      <span
-                        style={getCategoryBadgeStyle(article.badgeColor)}
-                      >
+                      <span style={getCategoryBadgeStyle(article.badgeColor)}>
                         {article.category}
                       </span>
                       <span style={styles.readTime}>{article.readTime}</span>

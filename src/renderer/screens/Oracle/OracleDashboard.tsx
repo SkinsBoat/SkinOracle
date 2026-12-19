@@ -1,30 +1,30 @@
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import { ChevronDown, ChevronUp, Cpu } from "lucide-react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import toast from "react-hot-toast";
-import { Cpu, ChevronDown, ChevronUp } from "lucide-react";
-import {
-  useOracleStore,
-  DEFAULT_SELECTED_MARKETS,
-} from "../../store/useOracleStore";
-import { SkinsnipeMarketId, AcceptedPriceInfo } from "../../../shared/types";
 import { isTradeMarket } from "../../../shared/canonicalMarkets";
 import { CS2CAP_PROVIDERS } from "../../../shared/cs2capProviders";
+import { AcceptedPriceInfo, SkinsnipeMarketId } from "../../../shared/types";
 import {
-  passesSmartPreFilters,
-  isBlockedBySkinList,
-  calculateSuggestedListingPrice,
-  auditCacheQuantityIntegrity,
-  QuantityIntegrityReport,
-} from "./utils/oracleUtils";
-import { runBuildAcceptedPrices } from "./utils/oracleActions";
+  DEFAULT_SELECTED_MARKETS,
+  useOracleStore,
+} from "../../store/useOracleStore";
+import { OracleLookupDrawer } from "./components/OracleLookupDrawer";
+import { OracleStepper } from "./components/OracleStepper";
 import {
-  Step1MarketCache,
   SKINSNIPE_AVAILABLE_MARKETS,
+  Step1MarketCache,
 } from "./components/Step1MarketCache";
-import { applyProfitOverride } from "./utils/profitOverride";
 import { Step2AcceptedPrices } from "./components/Step2AcceptedPrices";
 import { Step3ListingPrices } from "./components/Step3ListingPrices";
-import { OracleStepper } from "./components/OracleStepper";
-import { OracleLookupDrawer } from "./components/OracleLookupDrawer";
+import { runBuildAcceptedPrices } from "./utils/oracleActions";
+import {
+  auditCacheQuantityIntegrity,
+  calculateSuggestedListingPrice,
+  isBlockedBySkinList,
+  passesSmartPreFilters,
+  QuantityIntegrityReport,
+} from "./utils/oracleUtils";
+import { applyProfitOverride } from "./utils/profitOverride";
 
 export default function OracleDashboard() {
   const [cacheStatus, setCacheStatus] = useState<{
@@ -70,8 +70,7 @@ export default function OracleDashboard() {
     step3: false,
   });
 
-  const allStepsOpen =
-    openSteps.step1 && openSteps.step2 && openSteps.step3;
+  const allStepsOpen = openSteps.step1 && openSteps.step2 && openSteps.step3;
 
   const toggleStep = (stepKey: "step1" | "step2" | "step3") => {
     setOpenSteps((prev) => ({ ...prev, [stepKey]: !prev[stepKey] }));
@@ -83,8 +82,7 @@ export default function OracleDashboard() {
   };
 
   const scrollToStep = (step: 1 | 2 | 3) => {
-    const target =
-      step === 1 ? step1Ref : step === 2 ? step2Ref : step3Ref;
+    const target = step === 1 ? step1Ref : step === 2 ? step2Ref : step3Ref;
     setOpenSteps((prev) => ({ ...prev, [`step${step}`]: true }));
     target.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -272,15 +270,16 @@ export default function OracleDashboard() {
       },
     );
 
-    const unsubCacheStatus =
-      window.electronAPI?.marketCache?.onStatusUpdated?.((status) => {
+    const unsubCacheStatus = window.electronAPI?.marketCache?.onStatusUpdated?.(
+      (status) => {
         if (status) {
           setCacheStatus((prev) => ({ ...prev, ...status }));
           if (status.marketCounts) {
             setMarketCounts(status.marketCounts);
           }
         }
-      });
+      },
+    );
 
     return () => {
       unsubSkinsnipe?.();

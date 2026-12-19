@@ -10,11 +10,8 @@ import type {
   NegotiationRole,
   NegotiationState,
   PeerMessage,
-} from '../types/negotiation.types';
-import {
-  clampGlobalDiscountPct,
-  roundUsd,
-} from './negotiationMath';
+} from "../types/negotiation.types";
+import { clampGlobalDiscountPct, roundUsd } from "./negotiationMath";
 
 function withDealChange(
   state: NegotiationState,
@@ -49,8 +46,8 @@ function withUpdate(
 }
 
 function removeCounter(
-  item: NegotiationState['items'][number],
-): NegotiationState['items'][number] {
+  item: NegotiationState["items"][number],
+): NegotiationState["items"][number] {
   const rest = { ...item };
   delete rest.counterPrice;
   delete rest.counterUpdatedAt;
@@ -76,10 +73,10 @@ export function applyPeerMessage(
   now: number = Date.now(),
 ): NegotiationState {
   switch (message.type) {
-    case 'SYNC_STATE':
+    case "SYNC_STATE":
       return state;
 
-    case 'TOGGLE_ITEMS': {
+    case "TOGGLE_ITEMS": {
       if (state.dealLocked) return state;
       const ids = new Set(message.itemIds);
       let changed = false;
@@ -94,7 +91,7 @@ export function applyPeerMessage(
       return withDealChange(state, { items }, fromRole, now);
     }
 
-    case 'TOGGLE_ITEM': {
+    case "TOGGLE_ITEM": {
       if (state.dealLocked) return state;
       const current = state.items.find((item) => item.id === message.itemId);
       if (!current || current.selected === message.selected) return state;
@@ -106,14 +103,14 @@ export function applyPeerMessage(
       return withDealChange(state, { items }, fromRole, now);
     }
 
-    case 'SET_GLOBAL_DISCOUNT': {
+    case "SET_GLOBAL_DISCOUNT": {
       if (state.dealLocked) return state;
       const globalDiscountPct = clampGlobalDiscountPct(message.discountPct);
       if (globalDiscountPct === state.globalDiscountPct) return state;
       return withDealChange(state, { globalDiscountPct }, fromRole, now);
     }
 
-    case 'SET_ITEM_COUNTER': {
+    case "SET_ITEM_COUNTER": {
       if (state.dealLocked) return state;
       if (!Number.isFinite(message.counterPrice) || message.counterPrice <= 0) {
         return state;
@@ -124,7 +121,7 @@ export function applyPeerMessage(
       if (
         current.counterPrice === counterPrice &&
         current.selected &&
-        current.status === 'pending'
+        current.status === "pending"
       ) {
         return state;
       }
@@ -135,14 +132,14 @@ export function applyPeerMessage(
               counterPrice,
               counterUpdatedAt: now,
               selected: true,
-              status: 'pending' as const,
+              status: "pending" as const,
             }
           : item,
       );
       return withDealChange(state, { items }, fromRole, now);
     }
 
-    case 'SET_ITEM_COUNTERS': {
+    case "SET_ITEM_COUNTERS": {
       if (state.dealLocked) return state;
       if (!Number.isFinite(message.counterPrice) || message.counterPrice <= 0) {
         return state;
@@ -155,7 +152,7 @@ export function applyPeerMessage(
         if (
           item.counterPrice === counterPrice &&
           item.selected &&
-          item.status === 'pending'
+          item.status === "pending"
         ) {
           return item;
         }
@@ -165,20 +162,20 @@ export function applyPeerMessage(
           counterPrice,
           counterUpdatedAt: now,
           selected: true,
-          status: 'pending' as const,
+          status: "pending" as const,
         };
       });
       if (!changed) return state;
       return withDealChange(state, { items }, fromRole, now);
     }
 
-    case 'ACCEPT_COUNTERS': {
-      if (fromRole !== 'trader') return state;
+    case "ACCEPT_COUNTERS": {
+      if (fromRole !== "trader") return state;
       if (state.dealLocked) return state;
       const ids = new Set(message.itemIds);
       let changed = false;
       const items = state.items.map((item) => {
-        if (!ids.has(item.id) || typeof item.counterPrice !== 'number') {
+        if (!ids.has(item.id) || typeof item.counterPrice !== "number") {
           return item;
         }
         changed = true;
@@ -186,93 +183,82 @@ export function applyPeerMessage(
           ...removeCounter(item),
           proposedPrice: item.counterPrice,
           selected: true,
-          status: 'accepted' as const,
+          status: "accepted" as const,
         };
       });
       if (!changed) return state;
       return withDealChange(state, { items }, fromRole, now);
     }
 
-    case 'DECLINE_COUNTERS': {
-      if (fromRole !== 'trader') return state;
+    case "DECLINE_COUNTERS": {
+      if (fromRole !== "trader") return state;
       if (state.dealLocked) return state;
       const ids = new Set(message.itemIds);
       let changed = false;
       const items = state.items.map((item) => {
-        if (!ids.has(item.id) || typeof item.counterPrice !== 'number') {
+        if (!ids.has(item.id) || typeof item.counterPrice !== "number") {
           return item;
         }
         changed = true;
         return {
           ...removeCounter(item),
-          status: 'pending' as const,
+          status: "pending" as const,
         };
       });
       if (!changed) return state;
       return withDealChange(state, { items }, fromRole, now);
     }
 
-    case 'ACCEPT_COUNTER': {
-      if (fromRole !== 'trader') return state;
+    case "ACCEPT_COUNTER": {
+      if (fromRole !== "trader") return state;
       if (state.dealLocked) return state;
       const current = state.items.find((item) => item.id === message.itemId);
-      if (!current || typeof current.counterPrice !== 'number') return state;
+      if (!current || typeof current.counterPrice !== "number") return state;
       const items = state.items.map((item) =>
         item.id === message.itemId
           ? {
               ...removeCounter(item),
               proposedPrice: current.counterPrice as number,
               selected: true,
-              status: 'accepted' as const,
+              status: "accepted" as const,
             }
           : item,
       );
       return withDealChange(state, { items }, fromRole, now);
     }
 
-    case 'DECLINE_COUNTER': {
-      if (fromRole !== 'trader') return state;
+    case "DECLINE_COUNTER": {
+      if (fromRole !== "trader") return state;
       if (state.dealLocked) return state;
       const current = state.items.find((item) => item.id === message.itemId);
-      if (!current || typeof current.counterPrice !== 'number') return state;
+      if (!current || typeof current.counterPrice !== "number") return state;
       const items = state.items.map((item) =>
         item.id === message.itemId
-          ? { ...removeCounter(item), status: 'pending' as const }
+          ? { ...removeCounter(item), status: "pending" as const }
           : item,
       );
       return withDealChange(state, { items }, fromRole, now);
     }
 
-    case 'SET_READY': {
+    case "SET_READY": {
       if (state.dealLocked) return state;
       // Each party controls only its own readiness flag.
       if (message.role !== fromRole) return state;
-      if (message.role === 'trader') {
+      if (message.role === "trader") {
         if (state.traderReady === message.ready) return state;
-        return withUpdate(
-          state,
-          { traderReady: message.ready },
-          fromRole,
-          now,
-        );
+        return withUpdate(state, { traderReady: message.ready }, fromRole, now);
       }
       if (state.sellerReady === message.ready) return state;
-      return withUpdate(
-        state,
-        { sellerReady: message.ready },
-        fromRole,
-        now,
-      );
+      return withUpdate(state, { sellerReady: message.ready }, fromRole, now);
     }
 
-    case 'LOCK_DEAL': {
+    case "LOCK_DEAL": {
       if (state.dealLocked) return state;
       if (!state.traderReady || !state.sellerReady) return state;
       const items = state.items.map((item) => ({
         ...item,
-        status: (item.selected ? 'accepted' : 'rejected') as
-          | 'accepted'
-          | 'rejected',
+        status: (item.selected ? "accepted" : "rejected") as
+          "accepted" | "rejected",
       }));
       return withUpdate(state, { dealLocked: true, items }, fromRole, now);
     }

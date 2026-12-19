@@ -1,17 +1,17 @@
-import React from "react";
 import {
   Bell,
-  Volume2,
-  VolumeX,
   Monitor,
-  ShieldCheck,
   RotateCcw,
+  ShieldCheck,
   Sparkles,
   Target,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
-import { useNotificationStore } from "../../../store/useNotificationStore";
-import { soundService } from "../../../services/soundService";
+import React from "react";
 import { notificationManager } from "../../../services/notificationManager";
+import { soundService } from "../../../services/soundService";
+import { useNotificationStore } from "../../../store/useNotificationStore";
 
 export const NotificationsSection: React.FC = () => {
   const {
@@ -47,9 +47,12 @@ export const NotificationsSection: React.FC = () => {
             <Bell size={18} style={{ color: "var(--so-primary)" }} />
           </div>
           <div>
-            <h2 style={styles.cardTitle}>Auditory &amp; Desktop Notifications</h2>
+            <h2 style={styles.cardTitle}>
+              Auditory &amp; Desktop Notifications
+            </h2>
             <p style={styles.cardSubtitle}>
-              Configure audio alerts, sound volume, and native OS desktop notifications for market milestones and live sniping.
+              Configure audio alerts, sound volume, and native OS desktop
+              notifications for market milestones and live sniping.
             </p>
           </div>
         </div>
@@ -93,7 +96,10 @@ export const NotificationsSection: React.FC = () => {
         <div style={styles.sectionHeaderRow}>
           <div style={styles.sectionIconRow}>
             {soundEnabled ? (
-              <Volume2 size={16} style={{ color: "var(--so-success, #22c55e)" }} />
+              <Volume2
+                size={16}
+                style={{ color: "var(--so-success, #22c55e)" }}
+              />
             ) : (
               <VolumeX size={16} style={{ color: "var(--so-text-muted)" }} />
             )}
@@ -109,7 +115,8 @@ export const NotificationsSection: React.FC = () => {
           <div style={styles.labelCol}>
             <span style={styles.controlLabel}>Enable Auditory Chimes</span>
             <span style={styles.controlDesc}>
-              Play distinct, lightweight audio alerts when important events complete.
+              Play distinct, lightweight audio alerts when important events
+              complete.
             </span>
           </div>
           <label style={styles.switchWrapper}>
@@ -160,7 +167,9 @@ export const NotificationsSection: React.FC = () => {
             <Monitor size={16} style={{ color: "var(--so-primary)" }} />
             <h3 style={styles.sectionTitle}>Desktop OS Notifications</h3>
           </div>
-          <span style={getStatusBadgeStyle(desktopNotificationsEnabled, "blue")}>
+          <span
+            style={getStatusBadgeStyle(desktopNotificationsEnabled, "blue")}
+          >
             <span style={getDotStyle(desktopNotificationsEnabled, "blue")} />
             {desktopNotificationsEnabled ? "OS Banners Active" : "Disabled"}
           </span>
@@ -170,7 +179,8 @@ export const NotificationsSection: React.FC = () => {
           <div style={styles.labelCol}>
             <span style={styles.controlLabel}>Native System Banners</span>
             <span style={styles.controlDesc}>
-              Deliver native OS notification toasts when critical events happen. Clicking the banner immediately focuses the app.
+              Deliver native OS notification toasts when critical events happen.
+              Clicking the banner immediately focuses the app.
             </span>
           </div>
           <label style={styles.switchWrapper}>
@@ -191,7 +201,9 @@ export const NotificationsSection: React.FC = () => {
             <div style={styles.labelCol}>
               <span style={styles.controlLabel}>Background Only Banners</span>
               <span style={styles.controlDesc}>
-                Only deliver native OS banners when Skin Oracle is in the background or minimized, preventing desktop clutter when actively using the app.
+                Only deliver native OS banners when Skin Oracle is in the
+                background or minimized, preventing desktop clutter when
+                actively using the app.
               </span>
             </div>
             <label style={styles.switchWrapper}>
@@ -230,8 +242,8 @@ export const NotificationsSection: React.FC = () => {
             <span style={styles.controlDesc}>
               The market workstations chime, toast, and raise an OS banner the
               moment a genuine deal appears (price ≤ Oracle Buy Ceiling). Each
-              item alerts once per session and rapid bursts are summarised into a
-              single, safe notification.
+              item alerts once per session and rapid bursts are summarised into
+              a single, safe notification.
             </span>
           </div>
           <label style={styles.switchWrapper}>
@@ -252,8 +264,9 @@ export const NotificationsSection: React.FC = () => {
             <div style={styles.labelCol}>
               <span style={styles.controlLabel}>Alert cooldown (seconds)</span>
               <span style={styles.controlDesc}>
-                Minimum gap between consecutive deal chimes. Repeated matches for
-                the same item are always suppressed regardless of this value.
+                Minimum gap between consecutive deal chimes. Repeated matches
+                for the same item are always suppressed regardless of this
+                value.
               </span>
             </div>
             <input
@@ -276,9 +289,14 @@ export const NotificationsSection: React.FC = () => {
 
       {/* Information strip */}
       <div style={styles.infoStrip}>
-        <ShieldCheck size={16} style={{ color: "var(--so-primary)", flexShrink: 0 }} />
+        <ShieldCheck
+          size={16}
+          style={{ color: "var(--so-primary)", flexShrink: 0 }}
+        />
         <span style={styles.infoText}>
-          Sound files are bundled locally (4.8 KB). No audio streaming or external network connections are required. All preferences are preserved across app restarts.
+          Sound files are bundled locally (4.8 KB). No audio streaming or
+          external network connections are required. All preferences are
+          preserved across app restarts.
         </span>
       </div>
     </div>
@@ -364,7 +382,9 @@ function getSwitchTrackStyle(checked: boolean): React.CSSProperties {
     width: "40px",
     height: "22px",
     borderRadius: "12px",
-    backgroundColor: checked ? "var(--so-primary)" : "rgba(255, 255, 255, 0.12)",
+    backgroundColor: checked
+      ? "var(--so-primary)"
+      : "rgba(255, 255, 255, 0.12)",
     transition: "background-color 0.2s ease",
     cursor: "pointer",
   };

@@ -7,12 +7,15 @@
  * "server is restarting" message instead of a raw failure.
  */
 
-export type ApiErrorLike = {
-  statusCode?: number;
-  code?: string;
-  message?: string;
-  rawMessage?: string;
-} | null | undefined;
+export type ApiErrorLike =
+  | {
+      statusCode?: number;
+      code?: string;
+      message?: string;
+      rawMessage?: string;
+    }
+  | null
+  | undefined;
 
 function messageOf(err: ApiErrorLike): string {
   return `${err?.message || ""} ${err?.rawMessage || ""}`.toLowerCase();

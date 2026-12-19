@@ -1,12 +1,12 @@
-import { describe, it, expect } from "vitest";
-import {
-  flushFrozenEvents,
-  reduceSkinportFeedEvent,
-} from "../hooks/useSkinportEventStream";
+import { describe, expect, it } from "vitest";
 import type {
   SkinportSale,
   SkinportStreamEvent,
 } from "../../../../shared/types/skinport.types";
+import {
+  flushFrozenEvents,
+  reduceSkinportFeedEvent,
+} from "../hooks/useSkinportEventStream";
 
 const sale = (overrides: Partial<SkinportSale> = {}): SkinportSale =>
   ({

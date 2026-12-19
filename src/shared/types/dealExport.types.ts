@@ -6,7 +6,7 @@ export interface DealExportItem {
   proposedPrice: number;
   counterPrice?: number;
   selected: boolean;
-  status: 'pending' | 'accepted' | 'rejected';
+  status: "pending" | "accepted" | "rejected";
 }
 
 /**

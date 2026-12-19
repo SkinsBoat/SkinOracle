@@ -1,12 +1,12 @@
-import { create } from 'zustand';
+import toast from "react-hot-toast";
+import { create } from "zustand";
 import {
-  DealMakerItem,
   CreateDealPayload,
+  DealMakerItem,
   DEALMAKER_CONSTANTS,
-} from '../../shared/types/dealmaker.types';
-import toast from 'react-hot-toast';
+} from "../../shared/types/dealmaker.types";
 
-export type DealMakerFilter = 'all' | 'my-bids' | 'my-auctions' | 'config';
+export type DealMakerFilter = "all" | "my-bids" | "my-auctions" | "config";
 
 export interface DealMakerStoreState {
   activeAuctions: DealMakerItem[]; // Live deals
@@ -34,7 +34,11 @@ export interface DealMakerStoreState {
   activeTradersCount: number;
 
   createAuction: (payload: CreateDealPayload) => Promise<boolean>;
-  placeBid: (dealId: string, bidAmount: number, bidderTag?: string) => Promise<boolean>;
+  placeBid: (
+    dealId: string,
+    bidAmount: number,
+    bidderTag?: string,
+  ) => Promise<boolean>;
   submitListingLink: (dealId: string, listingUrl: string) => Promise<boolean>;
   submitMarketLink: (dealId: string, marketLink: string) => Promise<boolean>;
   submitDealLinks: (
@@ -45,7 +49,7 @@ export interface DealMakerStoreState {
 }
 
 const getDealMakerAPI = () => {
-  if (typeof window !== 'undefined') {
+  if (typeof window !== "undefined") {
     if (window.electronAPI?.dealmaker) return window.electronAPI.dealmaker;
     if (window.electronAPI?.auction) return window.electronAPI.auction;
   }
@@ -65,7 +69,7 @@ export const useDealMakerStore = create<DealMakerStoreState>((set, get) => ({
   isLoading: false,
   isCreating: false,
   isBidding: false,
-  activeFilter: 'all',
+  activeFilter: "all",
   activeTradersCount: 1,
   isCreateModalOpen: false,
   initialCreateData: null,
@@ -90,7 +94,7 @@ export const useDealMakerStore = create<DealMakerStoreState>((set, get) => ({
       const items = await api.getActive();
       set({ activeAuctions: items || [] });
     } catch (err: any) {
-      console.error('[DealMakerStore] fetchActiveDeals error:', err);
+      console.error("[DealMakerStore] fetchActiveDeals error:", err);
     }
   },
 
@@ -102,7 +106,7 @@ export const useDealMakerStore = create<DealMakerStoreState>((set, get) => ({
       const items = await fn();
       set({ myAuctions: items || [] });
     } catch (err: any) {
-      console.error('[DealMakerStore] fetchMyDeals error:', err);
+      console.error("[DealMakerStore] fetchMyDeals error:", err);
     }
   },
 
@@ -117,7 +121,7 @@ export const useDealMakerStore = create<DealMakerStoreState>((set, get) => ({
         activeBidAuctions: res?.activeBidAuctions || [],
       });
     } catch (err: any) {
-      console.error('[DealMakerStore] fetchMyOffers error:', err);
+      console.error("[DealMakerStore] fetchMyOffers error:", err);
     }
   },
 
@@ -126,11 +130,11 @@ export const useDealMakerStore = create<DealMakerStoreState>((set, get) => ({
     if (!api?.getPresence) return;
     try {
       const res = await api.getPresence();
-      if (typeof res?.activeTradersCount === 'number') {
+      if (typeof res?.activeTradersCount === "number") {
         set({ activeTradersCount: Math.max(res.activeTradersCount, 1) });
       }
     } catch (err: any) {
-      console.error('[DealMakerStore] fetchPresence error:', err);
+      console.error("[DealMakerStore] fetchPresence error:", err);
     }
   },
 
@@ -151,21 +155,31 @@ export const useDealMakerStore = create<DealMakerStoreState>((set, get) => ({
   createAuction: async (payload: CreateDealPayload) => {
     const api = getDealMakerAPI();
     if (!api) {
-      toast.error('DealMaker service is not available');
+      toast.error("DealMaker service is not available");
       return false;
     }
     set({ isCreating: true });
-    const sellerFee = (DEALMAKER_CONSTANTS.SELLER_BROADCAST_FEE_CENTS / 100).toFixed(2);
-    const toastId = toast.loading(`Broadcasting ${DEALMAKER_CONSTANTS.DURATION_MINUTES}-minute flash deal ($${sellerFee} fee)...`);
+    const sellerFee = (
+      DEALMAKER_CONSTANTS.SELLER_BROADCAST_FEE_CENTS / 100
+    ).toFixed(2);
+    const toastId = toast.loading(
+      `Broadcasting ${DEALMAKER_CONSTANTS.DURATION_MINUTES}-minute flash deal ($${sellerFee} fee)...`,
+    );
 
     try {
       await api.create(payload);
-      toast.success(`Deal broadcasted! ${DEALMAKER_CONSTANTS.DURATION_MINUTES}-minute matchmaking window started.`, { id: toastId });
+      toast.success(
+        `Deal broadcasted! ${DEALMAKER_CONSTANTS.DURATION_MINUTES}-minute matchmaking window started.`,
+        { id: toastId },
+      );
       await get().refreshAll();
       return true;
     } catch (err: any) {
-      console.error('[DealMakerStore] createDeal error:', err);
-      const msg = err?.response?.data?.message || err?.message || 'Failed to broadcast deal';
+      console.error("[DealMakerStore] createDeal error:", err);
+      const msg =
+        err?.response?.data?.message ||
+        err?.message ||
+        "Failed to broadcast deal";
       toast.error(`Broadcast failed: ${msg}`, { id: toastId });
       return false;
     } finally {
@@ -176,22 +190,29 @@ export const useDealMakerStore = create<DealMakerStoreState>((set, get) => ({
   placeBid: async (dealId: string, bidAmount: number, bidderTag?: string) => {
     const api = getDealMakerAPI();
     if (!api) {
-      toast.error('DealMaker service is not available');
+      toast.error("DealMaker service is not available");
       return false;
     }
     set({ isBidding: true });
     const offerFee = (DEALMAKER_CONSTANTS.OFFER_FEE_CENTS / 100).toFixed(2);
-    const toastId = toast.loading(`Submitting offer of $${bidAmount.toFixed(2)} ($${offerFee} fee)...`);
+    const toastId = toast.loading(
+      `Submitting offer of $${bidAmount.toFixed(2)} ($${offerFee} fee)...`,
+    );
 
     try {
       const fn = api.placeOffer || api.placeBid;
       await fn(dealId, { bidAmount, bidderTag });
-      toast.success(`Offer submitted at $${bidAmount.toFixed(2)}!`, { id: toastId });
+      toast.success(`Offer submitted at $${bidAmount.toFixed(2)}!`, {
+        id: toastId,
+      });
       await get().refreshAll();
       return true;
     } catch (err: any) {
-      console.error('[DealMakerStore] placeOffer error:', err);
-      const msg = err?.response?.data?.message || err?.message || 'Failed to submit offer';
+      console.error("[DealMakerStore] placeOffer error:", err);
+      const msg =
+        err?.response?.data?.message ||
+        err?.message ||
+        "Failed to submit offer";
       toast.error(`Offer failed: ${msg}`, { id: toastId });
       return false;
     } finally {
@@ -200,11 +221,19 @@ export const useDealMakerStore = create<DealMakerStoreState>((set, get) => ({
   },
 
   submitListingLink: async (dealId: string, listingUrl: string) => {
-    return get().submitDealLinks(dealId, { listingUrl }, 'Attaching marketplace listing link...');
+    return get().submitDealLinks(
+      dealId,
+      { listingUrl },
+      "Attaching marketplace listing link...",
+    );
   },
 
   submitMarketLink: async (dealId: string, marketLink: string) => {
-    return get().submitDealLinks(dealId, { marketLink }, 'Sharing your marketplace store link...');
+    return get().submitDealLinks(
+      dealId,
+      { marketLink },
+      "Sharing your marketplace store link...",
+    );
   },
 
   submitDealLinks: async (
@@ -214,7 +243,7 @@ export const useDealMakerStore = create<DealMakerStoreState>((set, get) => ({
   ) => {
     const api = getDealMakerAPI();
     if (!api) {
-      toast.error('DealMaker service is not available');
+      toast.error("DealMaker service is not available");
       return false;
     }
 
@@ -223,7 +252,7 @@ export const useDealMakerStore = create<DealMakerStoreState>((set, get) => ({
       get().myAuctions.find((a) => a.id === dealId) ||
       get().activeAuctions.find((a) => a.id === dealId);
     if (targetDeal && Number(targetDeal.bidsCount || 0) === 0) {
-      toast.error('Cannot share link: No offers were placed on this deal');
+      toast.error("Cannot share link: No offers were placed on this deal");
       return false;
     }
 
@@ -231,23 +260,26 @@ export const useDealMakerStore = create<DealMakerStoreState>((set, get) => ({
 
     try {
       const apiAny = api as any;
-      if (typeof apiAny.submitDealLink === 'function') {
+      if (typeof apiAny.submitDealLink === "function") {
         await apiAny.submitDealLink(dealId, payload);
-      } else if (typeof apiAny.submitListingLink === 'function') {
+      } else if (typeof apiAny.submitListingLink === "function") {
         // Backward-compatibility with preloads that predate market links.
         await apiAny.submitListingLink(
           dealId,
-          payload.listingUrl || payload.marketLink || '',
+          payload.listingUrl || payload.marketLink || "",
         );
       } else {
-        throw new Error('Link submission is not available');
+        throw new Error("Link submission is not available");
       }
-      toast.success('Link posted! Matched buyer has been notified.', { id: toastId });
+      toast.success("Link posted! Matched buyer has been notified.", {
+        id: toastId,
+      });
       await get().refreshAll();
       return true;
     } catch (err: any) {
-      console.error('[DealMakerStore] submitDealLinks error:', err);
-      const msg = err?.response?.data?.message || err?.message || 'Failed to submit link';
+      console.error("[DealMakerStore] submitDealLinks error:", err);
+      const msg =
+        err?.response?.data?.message || err?.message || "Failed to submit link";
       toast.error(`Link update failed: ${msg}`, { id: toastId });
       return false;
     }

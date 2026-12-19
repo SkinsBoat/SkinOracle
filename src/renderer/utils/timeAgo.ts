@@ -3,12 +3,15 @@
  * and determining staleness/expiration of cached Oracle pricing data.
  */
 
-export function formatTimeAgo(dateInput: string | number | Date | null | undefined): string {
+export function formatTimeAgo(
+  dateInput: string | number | Date | null | undefined,
+): string {
   if (!dateInput) return "";
 
-  const date = typeof dateInput === "object" && dateInput instanceof Date
-    ? dateInput
-    : new Date(dateInput);
+  const date =
+    typeof dateInput === "object" && dateInput instanceof Date
+      ? dateInput
+      : new Date(dateInput);
 
   const timestamp = date.getTime();
   if (isNaN(timestamp)) return "";
@@ -43,4 +46,3 @@ export function formatTimeAgo(dateInput: string | number | Date | null | undefin
     day: "numeric",
   });
 }
-

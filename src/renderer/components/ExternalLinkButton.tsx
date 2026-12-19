@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
 import { Check, ExternalLink } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 
 export interface ExternalLinkButtonProps {

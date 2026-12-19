@@ -1,11 +1,7 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import toast from 'react-hot-toast';
-import {
-  AlertTriangle,
-  Copy,
-  Crosshair,
-} from 'lucide-react';
+import { AlertTriangle, Copy, Crosshair } from "lucide-react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 import {
   DEFAULT_RAID_FILTERS,
   RaidAuditRow,
@@ -14,10 +10,25 @@ import {
   RaidSeller,
   RaidStockItem,
   RaidStorefrontRef,
-} from '../../../shared/types/raid.types';
-import { useDataFreshnessStore } from '../../store/useDataFreshnessStore';
-import { useTrendStore } from '../../store/useTrendStore';
-import { getFreshness } from '../../utils/dataFreshness';
+} from "../../../shared/types/raid.types";
+import { useDataFreshnessStore } from "../../store/useDataFreshnessStore";
+import { useTrendStore } from "../../store/useTrendStore";
+import { getFreshness } from "../../utils/dataFreshness";
+import { RaidBookmarks } from "./components/RaidBookmarks";
+import { RaidFilterBar } from "./components/RaidFilterBar";
+import { RaidIntroState } from "./components/RaidIntroState";
+import { RaidItemCard } from "./components/RaidItemCard";
+import { RaidNegotiationModal } from "./components/RaidNegotiationModal";
+import { RaidOfferBar } from "./components/RaidOfferBar";
+import { RaidScreenHeader } from "./components/RaidScreenHeader";
+import { RaidSellerHeader } from "./components/RaidSellerHeader";
+import { RaidStatCards } from "./components/RaidStatCards";
+import { RaidStorefrontSearch } from "./components/RaidStorefrontSearch";
+import {
+  loadRaidBookmarks,
+  removeRaidBookmark,
+  upsertRaidBookmark,
+} from "./utils/raidBookmarks";
 import {
   auditStock,
   buildRaidOfferPayload,
@@ -30,24 +41,9 @@ import {
   normalizeSkinportShop,
   normalizeSteamInventory,
   parseStorefrontUrl,
-  sortRaidRows,
   RaidSortKey,
-} from './utils/raidUtils';
-import {
-  loadRaidBookmarks,
-  removeRaidBookmark,
-  upsertRaidBookmark,
-} from './utils/raidBookmarks';
-import { RaidStatCards } from './components/RaidStatCards';
-import { RaidSellerHeader } from './components/RaidSellerHeader';
-import { RaidFilterBar } from './components/RaidFilterBar';
-import { RaidItemCard } from './components/RaidItemCard';
-import { RaidBookmarks } from './components/RaidBookmarks';
-import { RaidNegotiationModal } from './components/RaidNegotiationModal';
-import { RaidScreenHeader } from './components/RaidScreenHeader';
-import { RaidStorefrontSearch } from './components/RaidStorefrontSearch';
-import { RaidOfferBar } from './components/RaidOfferBar';
-import { RaidIntroState } from './components/RaidIntroState';
+  sortRaidRows,
+} from "./utils/raidUtils";
 
 /**
  * RAID — Targeted Seller Auditor.
@@ -57,7 +53,7 @@ import { RaidIntroState } from './components/RaidIntroState';
  * surface the "Raid Zone" (items at or below the ceiling).
  */
 export const RaidScreen: React.FC = () => {
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const [isScanning, setIsScanning] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -76,9 +72,8 @@ export const RaidScreen: React.FC = () => {
   // Monotonic token: only the newest scan may write results to state.
   const scanSeq = useRef(0);
 
-  const [filters, setFilters] =
-    useState<RaidFilters>(DEFAULT_RAID_FILTERS);
-  const [sortKey, setSortKey] = useState<RaidSortKey>('spread');
+  const [filters, setFilters] = useState<RaidFilters>(DEFAULT_RAID_FILTERS);
+  const [sortKey, setSortKey] = useState<RaidSortKey>("spread");
 
   const [bookmarks, setBookmarks] = useState<RaidBookmark[]>(() =>
     loadRaidBookmarks(),
@@ -112,7 +107,8 @@ export const RaidScreen: React.FC = () => {
           if (res?.map) {
             const ceilingNumbers: Record<string, number> = {};
             Object.entries(res.map).forEach(([name, info]) => {
-              if (info?.acceptedPrice) ceilingNumbers[name] = info.acceptedPrice;
+              if (info?.acceptedPrice)
+                ceilingNumbers[name] = info.acceptedPrice;
             });
             setCeilings(ceilingNumbers);
           }
@@ -130,10 +126,7 @@ export const RaidScreen: React.FC = () => {
   const acceptedIsStale =
     freshnessWarningsEnabled && ceilingCount > 0 && acceptedFreshness.isExpired;
 
-  const audit = useMemo(
-    () => auditStock(items, ceilings),
-    [items, ceilings],
-  );
+  const audit = useMemo(() => auditStock(items, ceilings), [items, ceilings]);
 
   const filteredRows = useMemo(() => {
     return sortRaidRows(filterRaidRows(audit.rows, filters), sortKey);
@@ -144,8 +137,7 @@ export const RaidScreen: React.FC = () => {
     () =>
       audit.rows.filter(
         (row) =>
-          typeof row.ceiling === 'number' &&
-          !excludedKeys.has(raidRowKey(row)),
+          typeof row.ceiling === "number" && !excludedKeys.has(raidRowKey(row)),
       ),
     [audit, excludedKeys],
   );
@@ -172,7 +164,7 @@ export const RaidScreen: React.FC = () => {
     setExcludedKeys(
       new Set(
         audit.rows
-          .filter((row) => typeof row.ceiling === 'number')
+          .filter((row) => typeof row.ceiling === "number")
           .map(raidRowKey),
       ),
     );
@@ -180,7 +172,9 @@ export const RaidScreen: React.FC = () => {
 
   const isFilterActive = isAnyRaidFilterActive(filters);
 
-  const activeBookmarkKey = seller ? `${seller.marketplace}:${seller.id}` : null;
+  const activeBookmarkKey = seller
+    ? `${seller.marketplace}:${seller.id}`
+    : null;
   const isSellerBookmarked = bookmarks.some(
     (b) => `${b.marketplace}:${b.handle}` === activeBookmarkKey,
   );
@@ -217,19 +211,21 @@ export const RaidScreen: React.FC = () => {
       const api = window.electronAPI;
       let normalized: { seller: RaidSeller; items: RaidStockItem[] };
 
-      if (ref.marketplace === 'skinport') {
-        normalized = normalizeSkinportShop(await api.skinport.getShop(ref.handle));
-      } else if (ref.marketplace === 'csfloat') {
+      if (ref.marketplace === "skinport") {
+        normalized = normalizeSkinportShop(
+          await api.skinport.getShop(ref.handle),
+        );
+      } else if (ref.marketplace === "csfloat") {
         normalized = normalizeCsFloatStall(
           await api.csfloat.getStall(ref.handle),
           ref.handle,
         );
-      } else if (ref.marketplace === 'dmarket') {
+      } else if (ref.marketplace === "dmarket") {
         normalized = normalizeDmarketStore(
           await api.dmarket.getStore(ref.handle),
           ref.handle,
         );
-      } else if (ref.marketplace === 'steam') {
+      } else if (ref.marketplace === "steam") {
         normalized = normalizeSteamInventory(
           await api.steam.getInventory(ref.handle),
           ref.handle,
@@ -266,8 +262,8 @@ export const RaidScreen: React.FC = () => {
       setSeller(null);
       setItems([]);
       setScannedAt(null);
-      setError(err?.message || 'Storefront scan failed.');
-      toast.error(err?.message || 'Storefront scan failed.');
+      setError(err?.message || "Storefront scan failed.");
+      toast.error(err?.message || "Storefront scan failed.");
     } finally {
       if (seq === scanSeq.current) setIsScanning(false);
     }
@@ -279,14 +275,14 @@ export const RaidScreen: React.FC = () => {
       // raw clipboard text (which may hold API keys) never reaches the renderer.
       const result = await window.electronAPI.raid.pasteStorefront();
       if (!result?.ok || !result.ref) {
-        toast(result?.error || 'Clipboard does not contain a storefront link.');
+        toast(result?.error || "Clipboard does not contain a storefront link.");
         return;
       }
       setInput(result.ref.canonicalUrl);
       setError(null);
       inputRef.current?.focus();
     } catch {
-      toast.error('Could not read the clipboard.');
+      toast.error("Could not read the clipboard.");
     }
   };
 
@@ -323,7 +319,7 @@ export const RaidScreen: React.FC = () => {
     const cryptoApi = globalThis.crypto;
     if (!cryptoApi?.getRandomValues) {
       toast.error(
-        'Secure randomness is unavailable — cannot create a billing-safe session key.',
+        "Secure randomness is unavailable — cannot create a billing-safe session key.",
       );
       return;
     }
@@ -342,10 +338,10 @@ export const RaidScreen: React.FC = () => {
       toast.success(
         result?.filePath
           ? `Offer exported to ${result.filePath}`
-          : 'Offer exported',
+          : "Offer exported",
       );
     } catch (err: any) {
-      toast.error(err?.message || 'Offer export failed.');
+      toast.error(err?.message || "Offer export failed.");
     } finally {
       setIsExportingOffer(false);
     }
@@ -355,7 +351,7 @@ export const RaidScreen: React.FC = () => {
     if (!seller) return;
     if (isSellerBookmarked) {
       setBookmarks(removeRaidBookmark(seller.marketplace, seller.id));
-      toast('Seller removed from saved list');
+      toast("Seller removed from saved list");
       return;
     }
     setBookmarks(
@@ -367,7 +363,7 @@ export const RaidScreen: React.FC = () => {
         savedAt: new Date().toISOString(),
       }),
     );
-    toast.success('Seller saved for quick rescanning');
+    toast.success("Seller saved for quick rescanning");
   };
 
   const handleSelectBookmark = (bookmark: RaidBookmark) => {
@@ -377,7 +373,7 @@ export const RaidScreen: React.FC = () => {
       handle: bookmark.handle,
       originalUrl: bookmark.url,
       canonicalUrl: bookmark.url,
-      scanSupported: getRaidProvider(bookmark.marketplace)?.status === 'live',
+      scanSupported: getRaidProvider(bookmark.marketplace)?.status === "live",
     });
   };
 
@@ -442,7 +438,7 @@ export const RaidScreen: React.FC = () => {
               onClick={() => {
                 const summary = audit.summary;
                 const report = [
-                  'SkinOracle RAID Audit Report',
+                  "SkinOracle RAID Audit Report",
                   `Seller: ${seller.name || seller.id || seller.url}`,
                   `Marketplace: ${getRaidMarketplaceName(seller.marketplace)}`,
                   `Scanned: ${scannedAt || new Date().toISOString()}`,
@@ -451,9 +447,9 @@ export const RaidScreen: React.FC = () => {
                   `In RAID zone: ${summary.raidCount}`,
                   `Potential profit: $${summary.potentialProfit.toFixed(2)}`,
                   `Total stock value: $${summary.totalStockValue.toFixed(2)}`,
-                ].join('\n');
+                ].join("\n");
                 navigator.clipboard.writeText(report);
-                toast.success('RAID audit report copied to clipboard');
+                toast.success("RAID audit report copied to clipboard");
               }}
               title="Copy a formatted plain-text audit summary"
             >
@@ -494,11 +490,11 @@ export const RaidScreen: React.FC = () => {
               <Crosshair size={38} style={styles.emptyIcon} />
               <h3 style={styles.emptyTitle}>No Auditable Listings</h3>
               <p style={styles.emptySubtitle}>
-                {seller.marketplace === 'csfloat'
-                  ? 'This CSFloat stall has no buy-now listings. Auction listings are excluded from the audit because their price is a live bid, not the seller\u2019s asking price.'
-                  : seller.marketplace === 'steam'
-                    ? 'This Steam inventory has no tradable CS2 items. Private inventories and trade-locked items are excluded from the audit.'
-                    : 'This seller has no listings to audit right now.'}
+                {seller.marketplace === "csfloat"
+                  ? "This CSFloat stall has no buy-now listings. Auction listings are excluded from the audit because their price is a live bid, not the seller\u2019s asking price."
+                  : seller.marketplace === "steam"
+                    ? "This Steam inventory has no tradable CS2 items. Private inventories and trade-locked items are excluded from the audit."
+                    : "This seller has no listings to audit right now."}
               </p>
             </div>
           ) : filteredRows.length === 0 ? (
@@ -507,8 +503,8 @@ export const RaidScreen: React.FC = () => {
               <h3 style={styles.emptyTitle}>No Listings Match The RAID Zone</h3>
               <p style={styles.emptySubtitle}>
                 {audit.summary.raidCount === 0
-                  ? 'This seller has no listings at or below your Buy Ceilings. Widen the criteria or recalculate accepted prices.'
-                  : 'Your filters excluded every raid. Relax the spread/profit floors or clear the search.'}
+                  ? "This seller has no listings at or below your Buy Ceilings. Widen the criteria or recalculate accepted prices."
+                  : "Your filters excluded every raid. Relax the spread/profit floors or clear the search."}
               </p>
               {isFilterActive && (
                 <button
@@ -551,7 +547,7 @@ export const RaidScreen: React.FC = () => {
           onTopUp={() => {
             setIsNegotiationOpen(false);
             setSessionIdempotencyKey(null);
-            navigate('/balance');
+            navigate("/balance");
           }}
         />
       )}
@@ -564,89 +560,89 @@ export const RaidScreen: React.FC = () => {
 // ─────────────────────────────────────────────────────────────────
 const styles: Record<string, React.CSSProperties> = {
   container: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '16px',
-    maxWidth: 'var(--so-screen-max-width)',
-    margin: '0 auto',
-    paddingBottom: '40px',
+    display: "flex",
+    flexDirection: "column",
+    gap: "16px",
+    maxWidth: "var(--so-screen-max-width)",
+    margin: "0 auto",
+    paddingBottom: "40px",
   },
   errorBanner: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
-    padding: '9px 12px',
-    borderRadius: '8px',
-    backgroundColor: 'rgba(239, 68, 68, 0.1)',
-    border: '1px solid rgba(239, 68, 68, 0.3)',
-    color: '#f87171',
-    fontSize: '12.5px',
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    padding: "9px 12px",
+    borderRadius: "8px",
+    backgroundColor: "rgba(239, 68, 68, 0.1)",
+    border: "1px solid rgba(239, 68, 68, 0.3)",
+    color: "#f87171",
+    fontSize: "12.5px",
     fontWeight: 600,
   },
   errorIcon: { flexShrink: 0 },
   reportBar: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: '12px',
-    flexWrap: 'wrap',
-    padding: '8px 12px',
-    borderRadius: '8px',
-    backgroundColor: 'var(--so-surface-panel)',
-    border: '1px solid var(--so-border-subtle)',
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "12px",
+    flexWrap: "wrap",
+    padding: "8px 12px",
+    borderRadius: "8px",
+    backgroundColor: "var(--so-surface-panel)",
+    border: "1px solid var(--so-border-subtle)",
   },
   reportHint: {
-    fontSize: '11.5px',
-    color: 'var(--so-text-muted)',
+    fontSize: "11.5px",
+    color: "var(--so-text-muted)",
   },
   reportBtn: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '6px',
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
   },
   grid: {
-    display: 'grid',
-    width: '100%',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-    gap: '16px',
-    alignItems: 'start',
+    display: "grid",
+    width: "100%",
+    gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+    gap: "16px",
+    alignItems: "start",
   },
   emptyState: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '50px 20px',
-    borderRadius: '12px',
-    backgroundColor: 'var(--so-surface-card, #131720)',
-    border: '1px dashed var(--so-border-subtle, #1e2430)',
-    textAlign: 'center',
-    gap: '10px',
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: "50px 20px",
+    borderRadius: "12px",
+    backgroundColor: "var(--so-surface-card, #131720)",
+    border: "1px dashed var(--so-border-subtle, #1e2430)",
+    textAlign: "center",
+    gap: "10px",
   },
-  emptyIcon: { color: 'var(--so-text-muted, #475569)' },
+  emptyIcon: { color: "var(--so-text-muted, #475569)" },
   emptyTitle: {
     margin: 0,
-    fontSize: '16px',
+    fontSize: "16px",
     fontWeight: 800,
-    color: 'var(--so-text-primary, #f8fafc)',
+    color: "var(--so-text-primary, #f8fafc)",
   },
   emptySubtitle: {
     margin: 0,
-    maxWidth: '480px',
-    fontSize: '13px',
-    color: 'var(--so-text-muted, #64748b)',
+    maxWidth: "480px",
+    fontSize: "13px",
+    color: "var(--so-text-muted, #64748b)",
     lineHeight: 1.45,
   },
   resetBtn: {
-    marginTop: '6px',
-    padding: '8px 16px',
-    borderRadius: '8px',
-    backgroundColor: 'rgba(239, 68, 68, 0.12)',
-    border: '1px solid rgba(239, 68, 68, 0.3)',
-    color: '#f87171',
-    fontSize: '13px',
+    marginTop: "6px",
+    padding: "8px 16px",
+    borderRadius: "8px",
+    backgroundColor: "rgba(239, 68, 68, 0.12)",
+    border: "1px solid rgba(239, 68, 68, 0.3)",
+    color: "#f87171",
+    fontSize: "13px",
     fontWeight: 700,
-    cursor: 'pointer',
+    cursor: "pointer",
   },
 };
 
@@ -660,14 +656,14 @@ function raidRowKey(row: RaidAuditRow): string {
  * 128-bit key from the platform CSPRNG. Never fall back to Math.random.
  */
 function createSessionIdempotencyKey(cryptoApi: Crypto): string {
-  if (typeof cryptoApi.randomUUID === 'function') {
+  if (typeof cryptoApi.randomUUID === "function") {
     return cryptoApi.randomUUID();
   }
 
   const bytes = new Uint8Array(16);
   cryptoApi.getRandomValues(bytes);
-  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join(
-    '',
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join(
+    "",
   );
 }
 

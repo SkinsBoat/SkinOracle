@@ -1,12 +1,12 @@
 import { BrowserWindow } from "electron";
 import { io, type Socket } from "socket.io-client";
 import * as msgpackParser from "socket.io-msgpack-parser";
-import { SKINPORT_WS } from "../constants/apiUrls";
 import type {
   SkinportSaleFeedPayload,
   SkinportStreamEvent,
   SkinportStreamStatus,
 } from "../../shared/types/skinport.types";
+import { SKINPORT_WS } from "../constants/apiUrls";
 
 // ─────────────────────────────────────────────────────────────────
 // Skinport live sale feed (socket.io + msgpack parser)

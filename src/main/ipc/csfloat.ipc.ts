@@ -1,24 +1,24 @@
-import { ipcMain } from "electron";
 import axios from "axios";
-import { secureGet, STORAGE_KEYS } from "../../storage/secure-store";
-import {
-  CSFLOAT_ME,
-  CSFLOAT_ME_BUY_ORDERS,
-  CSFLOAT_BUY_ORDERS,
-  CSFLOAT_BUY_ORDER_BY_ID,
-  CSFLOAT_ME_INVENTORY,
-  CSFLOAT_LISTINGS,
-  CSFLOAT_LISTING_BY_ID,
-  CSFLOAT_USER_STALL,
-  CSFLOAT_ITEM_BUY_ORDERS,
-  CSFLOAT_ME_TRADES,
-} from "../constants/apiUrls";
+import { ipcMain } from "electron";
 import { snapCsFloatBuyOrderPriceCents } from "../../shared/csfloatUtils";
-import { getAppUserAgent } from "../constants/userAgent";
 import type {
   CsFloatStallApiItem,
   CsFloatStallApiResponse,
 } from "../../shared/types/csfloat.types";
+import { secureGet, STORAGE_KEYS } from "../../storage/secure-store";
+import {
+  CSFLOAT_BUY_ORDERS,
+  CSFLOAT_BUY_ORDER_BY_ID,
+  CSFLOAT_ITEM_BUY_ORDERS,
+  CSFLOAT_LISTINGS,
+  CSFLOAT_LISTING_BY_ID,
+  CSFLOAT_ME,
+  CSFLOAT_ME_BUY_ORDERS,
+  CSFLOAT_ME_INVENTORY,
+  CSFLOAT_ME_TRADES,
+  CSFLOAT_USER_STALL,
+} from "../constants/apiUrls";
+import { getAppUserAgent } from "../constants/userAgent";
 export { snapCsFloatBuyOrderPriceCents };
 
 let cachedSteamId: string | null = null;
@@ -250,14 +250,17 @@ ipcMain.handle("csfloat:get-inventory", async () => {
     );
 
     const listed = inventory.filter((i: any) => !!i.listing_id);
-    console.log(
-      `[CSFloat IPC] 🔎 Listed/Stall items count: ${listed.length}`,
-    );
+    console.log(`[CSFloat IPC] 🔎 Listed/Stall items count: ${listed.length}`);
 
     // Track sold / queued / pending delivery trades and listings
     const soldMap: Record<
       string,
-      { is_sold: boolean; trade_state: string; trade_id?: string; price?: number }
+      {
+        is_sold: boolean;
+        trade_state: string;
+        trade_id?: string;
+        price?: number;
+      }
     > = {};
 
     // 0. Query active seller trades on CSFloat to detect pending P2P deliveries
@@ -728,4 +731,3 @@ ipcMain.handle(
     }
   },
 );
-

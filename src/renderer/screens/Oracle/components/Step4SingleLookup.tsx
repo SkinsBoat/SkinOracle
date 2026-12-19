@@ -1,26 +1,26 @@
-import React from "react";
 import {
-  Search,
-  ChevronDown,
-  Loader2,
-  Zap,
-  BarChart3,
   AlertCircle,
-  Tag,
-  Layers,
-  TrendingUp,
+  BarChart3,
+  ChevronDown,
   Clipboard,
   Download,
+  Layers,
+  Loader2,
+  Search,
+  Tag,
+  TrendingUp,
+  Zap,
 } from "lucide-react";
+import React from "react";
 import toast from "react-hot-toast";
-import { ListingPriceStrategy } from "../../../store/useOracleStore";
-import { calculateSuggestedListingPrice } from "../utils/oracleUtils";
-import { exportNodeAsPng } from "../utils/lookupImageExport";
+import { buildSteamApisImageUrl } from "../../../../shared/utils/itemImageUrl";
+import { MarketLogo } from "../../../components/MarketLogo";
 import { TrendDetailedChart } from "../../../components/TrendDetailedChart";
 import { TrendSparkline } from "../../../components/TrendSparkline";
-import { MarketLogo } from "../../../components/MarketLogo";
+import { ListingPriceStrategy } from "../../../store/useOracleStore";
+import { exportNodeAsPng } from "../utils/lookupImageExport";
+import { calculateSuggestedListingPrice } from "../utils/oracleUtils";
 import { MarketBreakdownGrid } from "./step4/MarketBreakdownGrid";
-import { buildSteamApisImageUrl } from "../../../../shared/utils/itemImageUrl";
 
 interface Step4SingleLookupProps {
   isOpen: boolean;

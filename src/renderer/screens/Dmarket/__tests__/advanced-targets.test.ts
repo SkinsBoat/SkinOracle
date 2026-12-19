@@ -1,6 +1,9 @@
-import { describe, it, expect } from "vitest";
-import { isAdvancedTarget, calculateTargetDrift } from "../tabs/TargetTab/types";
+import { describe, expect, it } from "vitest";
 import { DmarketTargetItem } from "../../../../shared/types";
+import {
+  calculateTargetDrift,
+  isAdvancedTarget,
+} from "../tabs/TargetTab/types";
 
 describe("DMarket Target Advanced Classification", () => {
   // Exact payload structure from DMarket API
@@ -83,7 +86,9 @@ describe("DMarket Target Advanced Classification", () => {
   });
 
   it("handles extra.isAdvanced and target.isAdvanced top-level flags", () => {
-    expect(isAdvancedTarget({ ...standardTarget1, isAdvanced: true })).toBe(true);
+    expect(isAdvancedTarget({ ...standardTarget1, isAdvanced: true })).toBe(
+      true,
+    );
     expect(
       isAdvancedTarget({
         ...standardTarget1,

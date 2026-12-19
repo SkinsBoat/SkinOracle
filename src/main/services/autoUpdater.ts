@@ -1,13 +1,13 @@
+import { app, BrowserWindow } from "electron";
 import {
   autoUpdater,
-  UpdateInfo as ElectronUpdateInfo,
   ProgressInfo,
+  UpdateInfo as ElectronUpdateInfo,
 } from "electron-updater";
-import { BrowserWindow, app } from "electron";
 import {
-  UpdateStatusState,
-  UpdateProgressInfo,
   UpdateInfo,
+  UpdateProgressInfo,
+  UpdateStatusState,
 } from "../../shared/types";
 
 class AutoUpdateService {
@@ -23,7 +23,9 @@ class AutoUpdateService {
   public init() {
     if (this.initialized) return;
     if (process.windowsStore) {
-      console.log("[AutoUpdateService] Running inside Microsoft Store package; self-updater disabled.");
+      console.log(
+        "[AutoUpdateService] Running inside Microsoft Store package; self-updater disabled.",
+      );
       this.initialized = true;
       return;
     }
@@ -139,12 +141,20 @@ class AutoUpdateService {
     message?: string;
   }> {
     if (process.windowsStore) {
-      return { success: false, message: "Updates are managed automatically by the Microsoft Store." };
+      return {
+        success: false,
+        message: "Updates are managed automatically by the Microsoft Store.",
+      };
     }
 
     if (!app.isPackaged && !process.env.FORCE_AUTO_UPDATE_TEST) {
-      console.log("[AutoUpdateService] Skipping update check in unpacked development environment");
-      return { success: false, message: "Updater is active in packaged builds." };
+      console.log(
+        "[AutoUpdateService] Skipping update check in unpacked development environment",
+      );
+      return {
+        success: false,
+        message: "Updater is active in packaged builds.",
+      };
     }
 
     try {
@@ -171,11 +181,17 @@ class AutoUpdateService {
     message?: string;
   }> {
     if (process.windowsStore) {
-      return { success: false, message: "Updates are managed automatically by the Microsoft Store." };
+      return {
+        success: false,
+        message: "Updates are managed automatically by the Microsoft Store.",
+      };
     }
 
     if (!app.isPackaged && !process.env.FORCE_AUTO_UPDATE_TEST) {
-      return { success: false, message: "Updater is active in packaged builds." };
+      return {
+        success: false,
+        message: "Updater is active in packaged builds.",
+      };
     }
 
     try {

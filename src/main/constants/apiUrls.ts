@@ -117,7 +117,8 @@ export const DEALMAKER_ACTIVE = `${DEALMAKER_API}/active`;
 export const DEALMAKER_STREAM = `${DEALMAKER_API}/stream`;
 export const DEALMAKER_BY_ID = (id: string) => `${DEALMAKER_API}/${id}`;
 export const DEALMAKER_OFFER = (id: string) => `${DEALMAKER_API}/${id}/offer`;
-export const DEALMAKER_LISTING_LINK = (id: string) => `${DEALMAKER_API}/${id}/listing-link`;
+export const DEALMAKER_LISTING_LINK = (id: string) =>
+  `${DEALMAKER_API}/${id}/listing-link`;
 export const DEALMAKER_MY_DEALS = `${DEALMAKER_API}/user/my-deals`;
 export const DEALMAKER_MY_OFFERS = `${DEALMAKER_API}/user/my-offers`;
 export const DEALMAKER_PRESENCE = `${DEALMAKER_API}/presence`;
@@ -144,5 +145,3 @@ export const TREND_MARKET_PURCHASE = (id: string) =>
   `${TREND_MARKET_API}/purchase/${encodeURIComponent(id)}`;
 export const TREND_MARKET_MY_LISTING = `${TREND_MARKET_API}/my-listing`;
 export const TREND_MARKET_DELETE_LISTING = `${TREND_MARKET_API}/delete-listing`;
-
-

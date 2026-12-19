@@ -5,11 +5,11 @@
  * so they use the plain localStorage helper, never the encrypted store.
  */
 
-import { RaidBookmark } from '../../../../shared/types/raid.types';
-import { safeGetItem, safeSetItem } from '../../../utils/storage';
-import { bookmarkKey } from './raidUtils';
+import { RaidBookmark } from "../../../../shared/types/raid.types";
+import { safeGetItem, safeSetItem } from "../../../utils/storage";
+import { bookmarkKey } from "./raidUtils";
 
-const RAID_BOOKMARKS_KEY = 'so_raid_bookmarks_v1';
+const RAID_BOOKMARKS_KEY = "so_raid_bookmarks_v1";
 
 /** Reads the saved-seller list, dropping malformed entries. */
 export function loadRaidBookmarks(): RaidBookmark[] {
@@ -22,10 +22,10 @@ export function loadRaidBookmarks(): RaidBookmark[] {
       .filter(
         (entry) =>
           entry &&
-          typeof entry === 'object' &&
-          typeof entry.handle === 'string' &&
-          typeof entry.marketplace === 'string' &&
-          typeof entry.url === 'string',
+          typeof entry === "object" &&
+          typeof entry.handle === "string" &&
+          typeof entry.marketplace === "string" &&
+          typeof entry.url === "string",
       )
       .map((entry) => ({
         marketplace: entry.marketplace,
@@ -44,9 +44,7 @@ export function saveRaidBookmarks(bookmarks: RaidBookmark[]): void {
 }
 
 /** Adds or replaces a bookmark (keyed by marketplace + handle). */
-export function upsertRaidBookmark(
-  bookmark: RaidBookmark,
-): RaidBookmark[] {
+export function upsertRaidBookmark(bookmark: RaidBookmark): RaidBookmark[] {
   const key = bookmarkKey(bookmark);
   const existing = loadRaidBookmarks().filter((b) => bookmarkKey(b) !== key);
   const next = [bookmark, ...existing];
@@ -55,7 +53,7 @@ export function upsertRaidBookmark(
 }
 
 export function removeRaidBookmark(
-  marketplace: RaidBookmark['marketplace'],
+  marketplace: RaidBookmark["marketplace"],
   handle: string,
 ): RaidBookmark[] {
   const key = bookmarkKey({ marketplace, handle });

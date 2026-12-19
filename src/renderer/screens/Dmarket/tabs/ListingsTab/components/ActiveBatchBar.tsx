@@ -1,5 +1,5 @@
+import { Clock, Loader2, Trash2, Zap } from "lucide-react";
 import React from "react";
-import { Loader2, Trash2, Zap, Clock } from "lucide-react";
 
 export interface ActiveBatchBarProps {
   selectedOfferCount: number;
@@ -107,7 +107,6 @@ export const ActiveBatchBar: React.FC<ActiveBatchBarProps> = ({
         >
           Clear Selection
         </button>
-
 
         <button
           onClick={onBatchDelist}

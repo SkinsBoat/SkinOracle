@@ -1,5 +1,5 @@
-import React from "react";
 import { Clock, Eye, ShieldAlert, Target } from "lucide-react";
+import React from "react";
 import {
   KnowledgeBullets,
   KnowledgeCallout,
@@ -10,10 +10,7 @@ import {
 } from "./components/KnowledgeBlocks";
 
 export type KnowledgeCategory =
-  | "Snipe Flow"
-  | "Valuation"
-  | "Execution"
-  | "Risk & Safety";
+  "Snipe Flow" | "Valuation" | "Execution" | "Risk & Safety";
 
 export interface KnowledgeArticle {
   id: string;
@@ -143,9 +140,7 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
           ]}
         />
 
-        <KnowledgeHeading>
-          Step 5 — Keep Your Ceilings Current
-        </KnowledgeHeading>
+        <KnowledgeHeading>Step 5 — Keep Your Ceilings Current</KnowledgeHeading>
         <KnowledgeParagraph>
           Accepted prices reflect the market only at the moment you calculated
           them. Prices move constantly, so treat your buy ceilings as something
@@ -214,7 +209,9 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
         </KnowledgeParagraph>
         <KnowledgeBullets
           items={[
-            <>Placing buy orders and DMarket targets at your intended prices.</>,
+            <>
+              Placing buy orders and DMarket targets at your intended prices.
+            </>,
             <>
               Creating listings and targets — and confirming the price, fee, and
               quantity are correct.
@@ -248,7 +245,9 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
         <KnowledgeCallout tone="warning" title="The One-Click Trap">
           A real support case: a trader intended to buy the{" "}
           <strong>vanilla ★ StatTrak™ Ursus Knife</strong> but purchased{" "}
-          <strong>★ StatTrak™ Ursus Knife | Boreal Forest (Field-Tested)</strong>{" "}
+          <strong>
+            ★ StatTrak™ Ursus Knife | Boreal Forest (Field-Tested)
+          </strong>{" "}
           because it appeared alongside it in the search results. Both names
           begin identically — only the finish and wear differ — so a single
           mismatched click bought the wrong item. Refunds are not automatic and
@@ -281,10 +280,9 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
               body: (
                 <>
                   Everything after <KnowledgeCode>|</KnowledgeCode> is the paint
-                  or finish, e.g.{" "}
-                  <KnowledgeCode>| Boreal Forest</KnowledgeCode>. A{" "}
-                  <strong>vanilla</strong> item has <strong>no</strong> pipe and
-                  no finish.
+                  or finish, e.g. <KnowledgeCode>| Boreal Forest</KnowledgeCode>
+                  . A <strong>vanilla</strong> item has <strong>no</strong> pipe
+                  and no finish.
                 </>
               ),
             },
@@ -294,8 +292,8 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
                 <>
                   <KnowledgeCode>(Factory New)</KnowledgeCode> through{" "}
                   <KnowledgeCode>(Battle-Scarred)</KnowledgeCode> describe a
-                  skin&apos;s condition. <strong>Vanilla items carry no wear
-                  tag.</strong>
+                  skin&apos;s condition.{" "}
+                  <strong>Vanilla items carry no wear tag.</strong>
                 </>
               ),
             },
@@ -324,16 +322,14 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
         <KnowledgeBullets
           items={[
             <>
-              Match the <strong>entire</strong> title string, not the first words
-              that happen to match your query.
+              Match the <strong>entire</strong> title string, not the first
+              words that happen to match your query.
             </>,
             <>
               Confirm the finish: buying vanilla? The name must have{" "}
               <strong>no</strong> <KnowledgeCode>|</KnowledgeCode> segment.
             </>,
-            <>
-              Confirm the wear: vanilla has none; every skin always has one.
-            </>,
+            <>Confirm the wear: vanilla has none; every skin always has one.</>,
             <>
               Re-check <KnowledgeCode>★</KnowledgeCode> and{" "}
               <KnowledgeCode>StatTrak™</KnowledgeCode> — they are easy to
@@ -347,7 +343,10 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
           ]}
         />
 
-        <KnowledgeCallout tone="warning" title="If You Already Bought the Wrong Item">
+        <KnowledgeCallout
+          tone="warning"
+          title="If You Already Bought the Wrong Item"
+        >
           Do not withdraw, accept, or trade the item. Contact the marketplace
           support where the order was placed with your{" "}
           <strong>Order or Trade ID</strong>, the exact item name, and the
@@ -368,23 +367,29 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
     icon: <Clock size={18} style={{ color: "#22d3ee" }} />,
     content: (
       <>
-        <KnowledgeCallout tone="warning" title="Stale Data Quietly Poisons Your Ceilings">
+        <KnowledgeCallout
+          tone="warning"
+          title="Stale Data Quietly Poisons Your Ceilings"
+        >
           Your accepted prices are only as good as the listings they were
-          calculated from. When a price provider&apos;s data is out of date — for
-          example sold or unavailable items still sitting in the feed because
-          updates were paused — your buy ceilings get built on supply that no
-          longer exists. Nothing looks broken: the numbers render normally, but
-          they describe a market that has already moved on.
+          calculated from. When a price provider&apos;s data is out of date —
+          for example sold or unavailable items still sitting in the feed
+          because updates were paused — your buy ceilings get built on supply
+          that no longer exists. Nothing looks broken: the numbers render
+          normally, but they describe a market that has already moved on.
         </KnowledgeCallout>
 
         <KnowledgeParagraph>
           The chain is simple:{" "}
-          <strong>listings data → accepted-price consensus → buy ceilings → your
-          decisions</strong>. If the input is stale, every step after it is wrong.
-          A ceiling that is too high makes you overpay; one that is skewed by
-          phantom listings makes you chase deals that cannot be filled or miss the
-          ones that can. Stale data does not just hide opportunity — it quietly
-          pushes you toward <strong>bad decisions that look justified</strong>.
+          <strong>
+            listings data → accepted-price consensus → buy ceilings → your
+            decisions
+          </strong>
+          . If the input is stale, every step after it is wrong. A ceiling that
+          is too high makes you overpay; one that is skewed by phantom listings
+          makes you chase deals that cannot be filled or miss the ones that can.
+          Stale data does not just hide opportunity — it quietly pushes you
+          toward <strong>bad decisions that look justified</strong>.
         </KnowledgeParagraph>
 
         <KnowledgeHeading>Where Outdated Data Comes From</KnowledgeHeading>
@@ -409,8 +414,8 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
         <KnowledgeBullets
           items={[
             <>
-              Listings that appear available but cannot be bought when you try to
-              execute.
+              Listings that appear available but cannot be bought when you try
+              to execute.
             </>,
             <>
               Prices that stay frozen — identical for a suspiciously long time —
@@ -425,10 +430,10 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
 
         <KnowledgeCallout tone="info" title="Why Freshness Is the Whole Game">
           We calculate on the expectation that listings data reflects the market{" "}
-          <strong>right now</strong> — not hours or days ago. When providers fall
-          behind, the safest move is to treat that data as untrustworthy rather
-          than calculate on it. Fresh, incomplete data beats complete but expired
-          data every time.
+          <strong>right now</strong> — not hours or days ago. When providers
+          fall behind, the safest move is to treat that data as untrustworthy
+          rather than calculate on it. Fresh, incomplete data beats complete but
+          expired data every time.
         </KnowledgeCallout>
 
         <KnowledgeHeading>What to Do</KnowledgeHeading>

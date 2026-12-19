@@ -1,10 +1,13 @@
 // CS2Cap integration — see src/main/services/CS2CAP_API.md before changing it.
 import {
-  CS2CAP_PROVIDERS,
+  isBlockedMarket,
+  toCanonicalMarketId,
+} from "../../shared/canonicalMarkets";
+import {
   Cs2CapProviderInfo,
+  CS2CAP_PROVIDERS,
   DEFAULT_CS2CAP_PROVIDERS,
 } from "../../shared/cs2capProviders";
-import { toCanonicalMarketId, isBlockedMarket } from "../../shared/canonicalMarkets";
 import { CS2CAP_PRICES_STREAM } from "../constants/apiUrls";
 
 // Standard internal PriceCache representation

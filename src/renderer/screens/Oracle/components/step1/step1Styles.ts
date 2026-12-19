@@ -28,7 +28,9 @@ export function getAccordionHeaderStyle(isOpen: boolean): React.CSSProperties {
   };
 }
 
-export function getAccordionCollapseStyle(isOpen: boolean): React.CSSProperties {
+export function getAccordionCollapseStyle(
+  isOpen: boolean,
+): React.CSSProperties {
   return {
     display: "grid",
     gridTemplateRows: isOpen ? "1fr" : "0fr",
@@ -124,7 +126,9 @@ export function getProviderTabStyle(
   };
 }
 
-export function getStreamLiveButtonStyle(disabled: boolean): React.CSSProperties {
+export function getStreamLiveButtonStyle(
+  disabled: boolean,
+): React.CSSProperties {
   return {
     background: "linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%)",
     border: "none",

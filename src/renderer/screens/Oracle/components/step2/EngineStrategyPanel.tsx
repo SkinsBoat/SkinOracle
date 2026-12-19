@@ -1,15 +1,15 @@
-import React from "react";
 import {
-  Cpu,
-  TrendingUp,
+  Activity,
   Check,
   Compass,
-  Shield,
-  Scale,
+  Cpu,
   Rocket,
-  Activity,
+  Scale,
+  Shield,
   ShieldAlert,
+  TrendingUp,
 } from "lucide-react";
+import React from "react";
 import { OracleStrategyProfile } from "../../../../store/useOracleStore";
 
 export const STRATEGY_PRESETS: Record<string, OracleStrategyProfile> = {
@@ -69,14 +69,24 @@ export const EngineStrategyPanel: React.FC<EngineStrategyPanelProps> = ({
           {/* Option 1: SkinOracle v20 Standard */}
           <div
             onClick={() => setSelectedEngine("standard")}
-            style={getEngineCardStyle(selectedEngine === "standard", "standard")}
+            style={getEngineCardStyle(
+              selectedEngine === "standard",
+              "standard",
+            )}
           >
-            <div style={getEngineIconBoxStyle(selectedEngine === "standard", "standard")}>
+            <div
+              style={getEngineIconBoxStyle(
+                selectedEngine === "standard",
+                "standard",
+              )}
+            >
               <Cpu size={20} />
             </div>
             <div style={styles.engineCardContent}>
               <div style={styles.engineTitleRow}>
-                <span style={getEngineTitleStyle(selectedEngine === "standard")}>
+                <span
+                  style={getEngineTitleStyle(selectedEngine === "standard")}
+                >
                   SkinOracle v20 Standard
                 </span>
                 <span className="badge badge-ghost" style={styles.costBadge}>
@@ -99,7 +109,9 @@ export const EngineStrategyPanel: React.FC<EngineStrategyPanelProps> = ({
             onClick={() => setSelectedEngine("nexus")}
             style={getEngineCardStyle(selectedEngine === "nexus", "nexus")}
           >
-            <div style={getEngineIconBoxStyle(selectedEngine === "nexus", "nexus")}>
+            <div
+              style={getEngineIconBoxStyle(selectedEngine === "nexus", "nexus")}
+            >
               <TrendingUp size={20} />
             </div>
             <div style={styles.engineCardContent}>
@@ -128,8 +140,8 @@ export const EngineStrategyPanel: React.FC<EngineStrategyPanelProps> = ({
       <div style={styles.strategyPanel}>
         <div style={styles.strategyHeaderRow}>
           <div style={styles.strategyTitle}>
-            <Compass size={16} style={styles.compassIcon} />{" "}
-            Section 2: Valuation Strategy & Risk Profile
+            <Compass size={16} style={styles.compassIcon} /> Section 2:
+            Valuation Strategy & Risk Profile
           </div>
 
           {/* Quick Strategy Presets */}
@@ -171,8 +183,8 @@ export const EngineStrategyPanel: React.FC<EngineStrategyPanelProps> = ({
           {/* 1. Market Liquidity Depth */}
           <div style={styles.controlCard}>
             <div style={styles.controlTitle}>
-              <Activity size={14} style={styles.activityIcon} />{" "}
-              Market Volume Threshold
+              <Activity size={14} style={styles.activityIcon} /> Market Volume
+              Threshold
             </div>
             <div style={styles.controlDesc}>
               Controls minimum market activity required for pricing
@@ -200,8 +212,7 @@ export const EngineStrategyPanel: React.FC<EngineStrategyPanelProps> = ({
           {/* 2. Valuation Margin Profile */}
           <div style={styles.controlCard}>
             <div style={styles.controlTitle}>
-              <Cpu size={14} style={styles.cpuIcon} /> Pricing
-              Target Profile
+              <Cpu size={14} style={styles.cpuIcon} /> Pricing Target Profile
             </div>
             <div style={styles.controlDesc}>
               Controls valuation aggressiveness for buy orders
@@ -231,11 +242,8 @@ export const EngineStrategyPanel: React.FC<EngineStrategyPanelProps> = ({
           {/* 3. Outlier & Spike Protection */}
           <div style={styles.controlCard}>
             <div style={styles.controlTitle}>
-              <ShieldAlert
-                size={14}
-                style={styles.shieldAlertIcon}
-              />{" "}
-              Spike Protection Filter
+              <ShieldAlert size={14} style={styles.shieldAlertIcon} /> Spike
+              Protection Filter
             </div>
             <div style={styles.controlDesc}>
               Filters temporary price spikes across market listings
@@ -271,7 +279,7 @@ export const EngineStrategyPanel: React.FC<EngineStrategyPanelProps> = ({
 
 function getEngineCardStyle(
   isSelected: boolean,
-  engineType: "standard" | "nexus"
+  engineType: "standard" | "nexus",
 ): React.CSSProperties {
   let backgroundColor = "var(--so-surface-panel)";
   let border = "1px solid var(--so-border-medium)";
@@ -306,7 +314,7 @@ function getEngineCardStyle(
 
 function getEngineIconBoxStyle(
   isSelected: boolean,
-  engineType: "standard" | "nexus"
+  engineType: "standard" | "nexus",
 ): React.CSSProperties {
   let backgroundColor = "var(--so-surface-input)";
   let color = "var(--so-text-muted)";
@@ -462,4 +470,3 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: "var(--so-radius-sm)",
   },
 };
-

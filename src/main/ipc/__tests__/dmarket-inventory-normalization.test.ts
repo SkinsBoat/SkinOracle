@@ -1,18 +1,18 @@
-import { describe, it, expect } from "vitest";
-import {
-  resolveDmarketTitle,
-  resolveDmarketImageUrl,
-  resolveDmarketAssetId,
-  resolveDmarketPriceCents,
-  formatAsUuid,
-  findDmarketUuid,
-} from "../dmarket.ipc";
+import { describe, expect, it } from "vitest";
+import { formatItemFloat } from "../../../renderer/screens/Dmarket/dmarket-utils";
 import {
   getItemListingPriceWithMap,
   getTradeTitle,
 } from "../../../renderer/screens/Dmarket/DmarketWorkstation";
-import { formatItemFloat } from "../../../renderer/screens/Dmarket/dmarket-utils";
 import { ListingPriceInfo } from "../../../shared/types";
+import {
+  findDmarketUuid,
+  formatAsUuid,
+  resolveDmarketAssetId,
+  resolveDmarketImageUrl,
+  resolveDmarketPriceCents,
+  resolveDmarketTitle,
+} from "../dmarket.ipc";
 
 describe("DMarket Inventory & Offer Normalization Engine", () => {
   describe("resolveDmarketTitle", () => {

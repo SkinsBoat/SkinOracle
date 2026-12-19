@@ -1,8 +1,8 @@
-import { describe, it, expect, beforeEach } from "vitest";
-import { useOracleStore } from "../useOracleStore";
-import { SKINSNIPE_AVAILABLE_MARKETS } from "../../screens/Oracle/components/Step1MarketCache";
-import { CS2CAP_PROVIDERS } from "../../../shared/cs2capProviders";
+import { beforeEach, describe, expect, it } from "vitest";
 import { isTradeMarket } from "../../../shared/canonicalMarkets";
+import { CS2CAP_PROVIDERS } from "../../../shared/cs2capProviders";
+import { SKINSNIPE_AVAILABLE_MARKETS } from "../../screens/Oracle/components/Step1MarketCache";
+import { useOracleStore } from "../useOracleStore";
 
 describe("useOracleStore - hideTradeMarkets & smart Select All", () => {
   beforeEach(() => {

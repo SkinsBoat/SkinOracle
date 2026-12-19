@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // Mock electron before importing saasAxios
 const mockSend = vi.fn();
@@ -38,11 +38,8 @@ vi.mock("../../../storage/secure-store", () => ({
   },
 }));
 
-import {
-  extractApiErrorDetails,
-  responseErrorInterceptor,
-} from "../saasAxios";
 import { secureDelete, STORAGE_KEYS } from "../../../storage/secure-store";
+import { extractApiErrorDetails, responseErrorInterceptor } from "../saasAxios";
 
 describe("saasAxios Error Interception & Diagnostic Extraction", () => {
   beforeEach(() => {
@@ -72,7 +69,9 @@ describe("saasAxios Error Interception & Diagnostic Extraction", () => {
       expect(result.statusCode).toBe(503);
       expect(result.code).toBe("DATABASE_SCHEMA_ERROR");
       expect(result.errorId).toBe("err_mu5l_9a2b");
-      expect(result.help).toBe("A required database table or schema update is pending.");
+      expect(result.help).toBe(
+        "A required database table or schema update is pending.",
+      );
       expect(result.displayMessage).toBe(
         "Database service is initializing or pending migration. Please try again shortly. (Ref: err_mu5l_9a2b)",
       );
@@ -86,7 +85,8 @@ describe("saasAxios Error Interception & Diagnostic Extraction", () => {
             success: false,
             error: {
               statusCode: 500,
-              message: "An internal server error occurred. Our team has been notified.",
+              message:
+                "An internal server error occurred. Our team has been notified.",
               code: "INTERNAL_SERVER_ERROR",
               errorId: "err_crash_4411",
             },
@@ -122,13 +122,16 @@ describe("saasAxios Error Interception & Diagnostic Extraction", () => {
               statusCode: 503,
               code: "MAINTENANCE_MODE",
               error: "MAINTENANCE_MODE",
-              message: "The system is currently undergoing maintenance. Please try again later.",
+              message:
+                "The system is currently undergoing maintenance. Please try again later.",
             },
           },
         },
       };
 
-      await expect(responseErrorInterceptor(mockMaintenanceErr)).rejects.toThrow(
+      await expect(
+        responseErrorInterceptor(mockMaintenanceErr),
+      ).rejects.toThrow(
         "The system is currently undergoing maintenance. Please try again later.",
       );
 

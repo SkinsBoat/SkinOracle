@@ -1,15 +1,15 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CooldownEntry,
-  loadStoredCooldowns,
-  saveStoredCooldowns,
-  parseCooldownSeconds,
   formatCooldown,
+  loadStoredCooldowns,
+  parseCooldownSeconds,
+  saveStoredCooldowns,
 } from "../../../dmarket-utils";
 
 export function useDmarketCooldowns() {
-  const [cooldowns, setCooldowns] = useState<Record<string, CooldownEntry>>(() =>
-    loadStoredCooldowns(),
+  const [cooldowns, setCooldowns] = useState<Record<string, CooldownEntry>>(
+    () => loadStoredCooldowns(),
   );
 
   // Keep a ref for stable access inside intervals and callbacks
@@ -131,7 +131,9 @@ export function useDmarketCooldowns() {
 
   // Check if an offer or item is currently time-locked
   const isItemLocked = useCallback(
-    (target: string | { id?: string; offerId?: string; assetId?: string }): boolean => {
+    (
+      target: string | { id?: string; offerId?: string; assetId?: string },
+    ): boolean => {
       if (!target) return false;
       const now = Date.now();
       if (typeof target === "string") {

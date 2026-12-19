@@ -1,12 +1,11 @@
-import React, { useEffect, useState } from "react";
 import { ExternalLink, Eye } from "lucide-react";
-import { CopyMarketHashButton } from "../../../components/CopyMarketHashButton";
+import React, { useEffect, useState } from "react";
 import type {
   SkinportFeedEventType,
   SkinportSale,
 } from "../../../../shared/types/skinport.types";
-import type { SkinportFeedEntry } from "../utils/skinportFilters";
-import type { CeilingMap } from "../utils/skinportFilters";
+import { CopyMarketHashButton } from "../../../components/CopyMarketHashButton";
+import type { CeilingMap, SkinportFeedEntry } from "../utils/skinportFilters";
 import {
   computeCloseness,
   formatUsdFromCents,
@@ -92,13 +91,18 @@ export const SkinportStreamTape: React.FC<SkinportStreamTapeProps> = ({
                 }
                 style={styles.tr}
               >
-                <td style={styles.tdMuted}>{formatAge(entry.receivedAt, now)}</td>
+                <td style={styles.tdMuted}>
+                  {formatAge(entry.receivedAt, now)}
+                </td>
                 <td style={styles.td}>
                   <span style={getEventBadgeStyle(entry.eventType)}>
                     {entry.eventType === "sold" ? "SOLD" : "LISTED"}
                   </span>
                   {entry.count > 1 && (
-                    <span style={styles.dupBadge} title={`${entry.count} events`}>
+                    <span
+                      style={styles.dupBadge}
+                      title={`${entry.count} events`}
+                    >
                       ×{entry.count}
                     </span>
                   )}

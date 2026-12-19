@@ -1,6 +1,6 @@
+import { Calculator, Clock, Crosshair, Database } from "lucide-react";
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { Calculator, Clock, Crosshair, Database } from "lucide-react";
 import EmptyState from "../../../components/EmptyState";
 import { Skeleton } from "../../../components/Skeleton";
 

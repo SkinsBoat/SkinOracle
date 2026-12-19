@@ -1,19 +1,19 @@
-import { useState, useEffect, useMemo, useCallback, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import {
-  DmarketOfferItem,
   DmarketInventoryItem,
-  ListingPriceInfo,
+  DmarketOfferItem,
   ListingAnalysis,
+  ListingPriceInfo,
 } from "../../../../../../shared/types";
+import { useTrendStore } from "../../../../../store/useTrendStore";
 import {
-  getTradeTitle,
+  formatCooldown,
   getItemListingPriceWithMap,
+  getTradeTitle,
   isDmarketP2POffer,
   parseCooldownSeconds,
-  formatCooldown,
 } from "../../../dmarket-utils";
-import { useTrendStore } from "../../../../../store/useTrendStore";
 import { useDmarketCooldowns } from "./useDmarketCooldowns";
 
 export interface UseListingsDataOptions {
@@ -200,7 +200,12 @@ export function useListingsData({
         setOffersLoading(false);
       }
     },
-    [checkApiKey, listingPriceMap, driftThresholdPercent, recalculateListingAnalysis],
+    [
+      checkApiKey,
+      listingPriceMap,
+      driftThresholdPercent,
+      recalculateListingAnalysis,
+    ],
   );
 
   const fetchInventory = useCallback(
@@ -238,7 +243,9 @@ export function useListingsData({
       } catch (err: any) {
         console.error("[DMarket Workstation] Error fetching inventory:", err);
         if (toastId) {
-          toast.error(`Failed to load inventory: ${err.message}`, { id: toastId });
+          toast.error(`Failed to load inventory: ${err.message}`, {
+            id: toastId,
+          });
         } else {
           toast.error(`Failed to load inventory: ${err.message}`);
         }
@@ -604,9 +611,7 @@ export function useListingsData({
           }
 
           const failMsg =
-            failItem?.message ||
-            failItem?.code ||
-            "Create listing failed";
+            failItem?.message || failItem?.code || "Create listing failed";
           toast.error(`Failed to list item: ${failMsg}`, { id: toastId });
           return;
         }
@@ -771,7 +776,9 @@ export function useListingsData({
 
   const handleBatchListInventoryAtOracle = useCallback(
     async (mode: "all" | "p2p" | "bot" = "all") => {
-      const selectedItems = inventory.filter((i) => selectedInventory[i.assetId]);
+      const selectedItems = inventory.filter(
+        (i) => selectedInventory[i.assetId],
+      );
       let targetItems = selectedItems;
       if (mode === "p2p") {
         targetItems = selectedItems.filter(
@@ -858,7 +865,13 @@ export function useListingsData({
         setBatchListingProcessing(false);
       }
     },
-    [inventory, selectedInventory, listingPriceMap, fetchInventory, fetchOffers],
+    [
+      inventory,
+      selectedInventory,
+      listingPriceMap,
+      fetchInventory,
+      fetchOffers,
+    ],
   );
 
   // NOTE (DMarket Instant Target / Insta-Sell):

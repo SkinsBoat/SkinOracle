@@ -1,14 +1,14 @@
+import { Cpu, Mail, ShieldCheck, TrendingUp, Zap } from "lucide-react";
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import { Zap, Mail, Cpu, ShieldCheck, TrendingUp } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { oracleLogo, skinsBoatLogo } from "../../../../assets/images";
 
 interface Props {
   onSuccess: () => void;
 }
 
-export default function RegisterScreen({ }: Props) {
+export default function RegisterScreen({}: Props) {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
@@ -18,7 +18,9 @@ export default function RegisterScreen({ }: Props) {
     e.preventDefault();
     const cleanEmail = email.trim();
     if (cleanEmail.includes("+")) {
-      setError("Email aliases using '+' are not permitted. Please enter your primary email address.");
+      setError(
+        "Email aliases using '+' are not permitted. Please enter your primary email address.",
+      );
       return;
     }
 
@@ -52,7 +54,9 @@ export default function RegisterScreen({ }: Props) {
             alt="Skin Oracle"
             style={{ width: 52, height: 52, objectFit: "contain" }}
           />
-          <h2 className="auth-marketing-title">Institutional CS2 Skin Trading Intelligence</h2>
+          <h2 className="auth-marketing-title">
+            Institutional CS2 Skin Trading Intelligence
+          </h2>
           <p className="auth-marketing-tagline">
             One workstation for price-cache building, buy ceilings, sell
             targets, and multi-market snipe scanning.
@@ -75,7 +79,10 @@ export default function RegisterScreen({ }: Props) {
 
         <div className="auth-form-column">
           <div className="auth-card">
-            <div className="auth-logo-badge" style={{ background: "transparent" }}>
+            <div
+              className="auth-logo-badge"
+              style={{ background: "transparent" }}
+            >
               <img
                 src={oracleLogo}
                 alt="Skin Oracle"
@@ -178,10 +185,16 @@ export default function RegisterScreen({ }: Props) {
                 <img
                   src={skinsBoatLogo}
                   alt="SkinsBoat"
-                  style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "contain",
+                  }}
                 />
               </div>
-              <span style={{ fontWeight: 700, color: "var(--so-text-secondary)" }}>
+              <span
+                style={{ fontWeight: 700, color: "var(--so-text-secondary)" }}
+              >
                 SkinsBoat
               </span>
             </div>

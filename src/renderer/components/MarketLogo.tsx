@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { getMarketLogo, getMarketInitials } from "../utils/marketLogos";
+import { getMarketInitials, getMarketLogo } from "../utils/marketLogos";
 
 export interface MarketLogoProps {
   marketId?: string | null;

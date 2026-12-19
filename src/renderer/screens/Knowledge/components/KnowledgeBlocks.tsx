@@ -1,5 +1,5 @@
-import React from "react";
 import { AlertTriangle, CheckCircle2, Info } from "lucide-react";
+import React from "react";
 
 export const KnowledgeParagraph: React.FC<{ children: React.ReactNode }> = ({
   children,

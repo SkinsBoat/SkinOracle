@@ -1,5 +1,5 @@
-import { describe, it, expect } from "vitest";
-import { getMarketLogo, getMarketInitials } from "../marketLogos";
+import { describe, expect, it } from "vitest";
+import { getMarketInitials, getMarketLogo } from "../marketLogos";
 
 describe("getMarketLogo", () => {
   it("resolves canonical market IDs correctly", () => {

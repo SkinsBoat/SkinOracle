@@ -1,15 +1,15 @@
-import React from "react";
 import {
-  Wand2,
-  AlertTriangle,
-  RotateCcw,
-  Info,
   Activity,
-  ShieldAlert,
-  Layers,
+  AlertTriangle,
   Check,
   ChevronDown,
+  Info,
+  Layers,
+  RotateCcw,
+  ShieldAlert,
+  Wand2,
 } from "lucide-react";
+import React from "react";
 import {
   BuildPreFilters,
   DEFAULT_PROFIT_OVERRIDE_POLICY,
@@ -80,7 +80,11 @@ const WEAR_ROWS: {
   { key: "ft", label: "Field-Tested", hint: "FT" },
   { key: "ww", label: "Well-Worn", hint: "WW" },
   { key: "bs", label: "Battle-Scarred", hint: "BS" },
-  { key: "vanilla", label: "Vanilla (Knives / Gloves)", hint: "No wear suffix" },
+  {
+    key: "vanilla",
+    label: "Vanilla (Knives / Gloves)",
+    hint: "No wear suffix",
+  },
   { key: "stattrak", label: "StatTrak™", hint: "Modifier" },
   { key: "souvenir", label: "Souvenir", hint: "Modifier" },
 ];
@@ -221,14 +225,11 @@ export const ProfitOverridePanel: React.FC<ProfitOverridePanelProps> = ({
 
   return (
     <div style={styles.panelContainer}>
-      <div
-        style={styles.headerRow}
-        onClick={() => setIsExpanded((v) => !v)}
-      >
+      <div style={styles.headerRow} onClick={() => setIsExpanded((v) => !v)}>
         <div style={styles.headerLeft}>
           <div style={styles.headerTitle}>
-            <Wand2 size={16} style={styles.wandIcon} /> Section 4: Profit Override
-            (Bid Policy)
+            <Wand2 size={16} style={styles.wandIcon} /> Section 4: Profit
+            Override (Bid Policy)
           </div>
           <div style={styles.headerSubtitle}>
             {activeModeLabel} · {active ? "Active" : "Disabled"}
@@ -272,248 +273,259 @@ export const ProfitOverridePanel: React.FC<ProfitOverridePanelProps> = ({
 
       <div style={getCollapseStyle(isExpanded)}>
         <div style={getCollapseInnerStyle(isExpanded)}>
-      <p style={styles.subtitle}>
-        Override the Oracle's accepted price (buy ceiling) with your own signed
-        adjustment. Negative trims the ceiling for more margin; positive bids
-        above the Oracle ceiling. The original Oracle value is always preserved.
-      </p>
+          <p style={styles.subtitle}>
+            Override the Oracle's accepted price (buy ceiling) with your own
+            signed adjustment. Negative trims the ceiling for more margin;
+            positive bids above the Oracle ceiling. The original Oracle value is
+            always preserved.
+          </p>
 
-      {active && (
-        <div style={styles.warningBanner}>
-          <AlertTriangle size={14} style={styles.warningIcon} />
-          <span>
-            <strong>Override active.</strong> Buy ceilings are no longer pure
-            Oracle values, and engine safety shields do not validate your custom
-            margins. Recalculate or Re-apply to push the new ceilings.
-          </span>
-        </div>
-      )}
-
-      {/* Mode selector */}
-      <div style={styles.modeGrid}>
-        {MODE_OPTIONS.map((mode) => (
-          <div
-            key={mode.id}
-            onClick={() =>
-              setPolicy((p) => ({ ...p, mode: mode.id }))
-            }
-            style={getModeCardStyle(policy.mode === mode.id)}
-          >
-            <div style={getModeIconStyle(policy.mode === mode.id)}>
-              {mode.icon}
-            </div>
-            <div>
-              <div style={getModeTitleStyle(policy.mode === mode.id)}>
-                {mode.label}
-              </div>
-              <div style={styles.modeDesc}>{mode.desc}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Base signed adjustment — only meaningful for Flat and Combined */}
-      {(policy.mode === "flat" || policy.mode === "combined") && (
-      <div style={styles.card}>
-        <div style={styles.cardHeaderRow}>
-          <div style={styles.cardTitle}>
-            <Activity size={14} style={styles.cardIconCyan} /> Base Bid
-            Adjustment
-          </div>
-          <div style={getSignedValueStyle(policy.bidAdjustmentPercent)}>
-            {formatSigned(policy.bidAdjustmentPercent)}%
-          </div>
-        </div>
-        <div style={styles.cardDesc}>
-          Applied to every item. Negative = trim (more margin). Positive = pay
-          above the Oracle ceiling (aggressive).
-        </div>
-        <div style={styles.sliderRow}>
-          <input
-            type="range"
-            min={-50}
-            max={50}
-            step={0.5}
-            value={policy.bidAdjustmentPercent}
-            onChange={(e) =>
-              update({ bidAdjustmentPercent: Number(e.target.value) })
-            }
-            style={styles.slider}
-          />
-          <input
-            type="number"
-            min={-50}
-            max={50}
-            step={0.5}
-            value={policy.bidAdjustmentPercent}
-            onChange={(e) => {
-              const parsed = Number(e.target.value);
-              if (Number.isFinite(parsed))
-                update({ bidAdjustmentPercent: clampPercent(parsed) });
-            }}
-            style={styles.numberInput}
-          />
-          <span style={styles.unitText}>%</span>
-        </div>
-        <div style={styles.quickRow}>
-          {[-20, -10, -5, 0, 5, 10].map((v) => (
-            <button
-              key={v}
-              type="button"
-              className="btn btn-sm btn-ghost"
-              style={styles.quickBtn}
-              onClick={() => update({ bidAdjustmentPercent: v })}
-            >
-              {formatSigned(v)}%
-            </button>
-          ))}
-        </div>
-      </div>
-      )}
-
-      {/* Wear-factored deltas */}
-      {usesWear && (
-        <div style={styles.card}>
-          <div style={styles.cardTitle}>
-            <Layers size={14} style={styles.cardIconPrimary} /> Wear Adjustments
-          </div>
-          <div style={styles.cardDesc}>
-            Applied per item wear. Rows hidden by your Step 2 pre-filters are
-            omitted.
-          </div>
-          <div style={styles.deltaGrid}>
-            {WEAR_ROWS.filter((row) => isWearRowVisible(row.key)).map((row) => (
-              <DeltaRow
-                key={row.key}
-                label={row.label}
-                hint={row.hint}
-                value={policy.wearAdjustments[row.key] ?? 0}
-                onChange={(v) => setWearDelta(row.key, v)}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* SSS-factored deltas */}
-      {usesSss && (
-        <div style={styles.card}>
-          <div style={styles.cardTitle}>
-            <ShieldAlert size={14} style={styles.cardIconWarning} /> Stability
-            (SSS) Adjustments
-          </div>
-          <div style={styles.cardDesc}>
-            Applied per supply-stability band. Thinner supply stability usually
-            deserves a heavier margin.
-          </div>
-          <div style={styles.deltaGrid}>
-            {SSS_ROWS.map((row) => (
-              <DeltaRow
-                key={row.key}
-                label={row.label}
-                hint={row.range}
-                value={policy.sssAdjustments[row.key] ?? 0}
-                onChange={(v) => setSssDelta(row.key, v)}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Live preview */}
-      {active && previewRows.length > 0 && (
-        <div style={styles.card}>
-          <div style={styles.previewHeaderRow}>
-            <div style={styles.cardTitle}>
-              <Info size={14} style={styles.cardIconCyan} /> Live Preview
-            </div>
-            <button
-              type="button"
-              className="btn btn-sm btn-ghost"
-              style={styles.shuffleBtn}
-              onClick={() => setSampleSeed((s) => s + 1)}
-              title="Show a different representative sample."
-            >
-              <RotateCcw size={12} /> Shuffle
-            </button>
-          </div>
-          <div style={styles.cardDesc}>
-            Representative sample — one item per wear × stability combo, using
-            the exact math that will be applied.
-          </div>
-          {previewSummary && (
-            <div style={styles.summaryLine}>
+          {active && (
+            <div style={styles.warningBanner}>
+              <AlertTriangle size={14} style={styles.warningIcon} />
               <span>
-                <strong>{previewSummary.total.toLocaleString()}</strong> items
+                <strong>Override active.</strong> Buy ceilings are no longer
+                pure Oracle values, and engine safety shields do not validate
+                your custom margins. Recalculate or Re-apply to push the new
+                ceilings.
               </span>
-              <span style={getSignedValueStyle(previewSummary.avgAdjustment)}>
-                avg {formatSigned(previewSummary.avgAdjustment)}%
-              </span>
-              {previewSummary.trimmed > 0 && (
-                <span style={styles.summaryTrim}>
-                  {previewSummary.trimmed.toLocaleString()} trimmed
-                </span>
-              )}
-              {previewSummary.premium > 0 && (
-                <span style={styles.summaryPremium}>
-                  {previewSummary.premium.toLocaleString()} above Oracle
-                </span>
-              )}
             </div>
           )}
-          <div style={styles.previewTable}>
-            <div style={styles.previewHeadRow}>
-              <span style={{ flex: 1, minWidth: 0 }}>Item</span>
-              <span style={styles.previewHeadCell}>Oracle</span>
-              <span style={styles.previewHeadCell}>Your Bid</span>
-              <span style={styles.previewHeadCell}>Δ</span>
-            </div>
-            {previewRows.map((row) => (
-              <div key={row.name} style={styles.previewRow}>
-                <span style={styles.previewNameCol}>
-                  <span style={styles.previewName} title={row.name}>
-                    {row.name}
-                  </span>
-                  <span style={styles.previewTags}>
-                    <span style={styles.previewTag}>{row.wear.toUpperCase()}</span>
-                    <span style={styles.previewTag}>SSS {row.band}</span>
-                  </span>
-                </span>
-                <span style={styles.previewCell}>
-                  ${row.oraclePrice.toFixed(2)}
-                </span>
-                <span style={styles.previewBidCell}>
-                  ${row.bidPrice.toFixed(2)}
-                </span>
-                <span
-                  style={getSignedValueStyle(row.adjustment, styles.deltaCell)}
-                >
-                  {formatSigned(row.adjustment)}%
-                </span>
+
+          {/* Mode selector */}
+          <div style={styles.modeGrid}>
+            {MODE_OPTIONS.map((mode) => (
+              <div
+                key={mode.id}
+                onClick={() => setPolicy((p) => ({ ...p, mode: mode.id }))}
+                style={getModeCardStyle(policy.mode === mode.id)}
+              >
+                <div style={getModeIconStyle(policy.mode === mode.id)}>
+                  {mode.icon}
+                </div>
+                <div>
+                  <div style={getModeTitleStyle(policy.mode === mode.id)}>
+                    {mode.label}
+                  </div>
+                  <div style={styles.modeDesc}>{mode.desc}</div>
+                </div>
               </div>
             ))}
           </div>
-        </div>
-      )}
 
-      {/* Primary action: push the policy to stored buy ceilings */}
-      {active && onReapply && (
-        <div style={styles.actionRow}>
-          <button
-            type="button"
-            className="btn btn-primary btn-lg"
-            style={styles.reapplyBtn}
-            onClick={onReapply}
-            title="Re-apply this policy to your stored buy ceilings instantly. Uses no valuation credits."
-          >
-            <RotateCcw size={15} /> Apply Override to Buy Ceilings
-          </button>
-          <span style={styles.actionHint}>
-            Recomputes from the preserved Oracle values. No valuation credits
-            are used.
-          </span>
-        </div>
-      )}
+          {/* Base signed adjustment — only meaningful for Flat and Combined */}
+          {(policy.mode === "flat" || policy.mode === "combined") && (
+            <div style={styles.card}>
+              <div style={styles.cardHeaderRow}>
+                <div style={styles.cardTitle}>
+                  <Activity size={14} style={styles.cardIconCyan} /> Base Bid
+                  Adjustment
+                </div>
+                <div style={getSignedValueStyle(policy.bidAdjustmentPercent)}>
+                  {formatSigned(policy.bidAdjustmentPercent)}%
+                </div>
+              </div>
+              <div style={styles.cardDesc}>
+                Applied to every item. Negative = trim (more margin). Positive =
+                pay above the Oracle ceiling (aggressive).
+              </div>
+              <div style={styles.sliderRow}>
+                <input
+                  type="range"
+                  min={-50}
+                  max={50}
+                  step={0.5}
+                  value={policy.bidAdjustmentPercent}
+                  onChange={(e) =>
+                    update({ bidAdjustmentPercent: Number(e.target.value) })
+                  }
+                  style={styles.slider}
+                />
+                <input
+                  type="number"
+                  min={-50}
+                  max={50}
+                  step={0.5}
+                  value={policy.bidAdjustmentPercent}
+                  onChange={(e) => {
+                    const parsed = Number(e.target.value);
+                    if (Number.isFinite(parsed))
+                      update({ bidAdjustmentPercent: clampPercent(parsed) });
+                  }}
+                  style={styles.numberInput}
+                />
+                <span style={styles.unitText}>%</span>
+              </div>
+              <div style={styles.quickRow}>
+                {[-20, -10, -5, 0, 5, 10].map((v) => (
+                  <button
+                    key={v}
+                    type="button"
+                    className="btn btn-sm btn-ghost"
+                    style={styles.quickBtn}
+                    onClick={() => update({ bidAdjustmentPercent: v })}
+                  >
+                    {formatSigned(v)}%
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Wear-factored deltas */}
+          {usesWear && (
+            <div style={styles.card}>
+              <div style={styles.cardTitle}>
+                <Layers size={14} style={styles.cardIconPrimary} /> Wear
+                Adjustments
+              </div>
+              <div style={styles.cardDesc}>
+                Applied per item wear. Rows hidden by your Step 2 pre-filters
+                are omitted.
+              </div>
+              <div style={styles.deltaGrid}>
+                {WEAR_ROWS.filter((row) => isWearRowVisible(row.key)).map(
+                  (row) => (
+                    <DeltaRow
+                      key={row.key}
+                      label={row.label}
+                      hint={row.hint}
+                      value={policy.wearAdjustments[row.key] ?? 0}
+                      onChange={(v) => setWearDelta(row.key, v)}
+                    />
+                  ),
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* SSS-factored deltas */}
+          {usesSss && (
+            <div style={styles.card}>
+              <div style={styles.cardTitle}>
+                <ShieldAlert size={14} style={styles.cardIconWarning} />{" "}
+                Stability (SSS) Adjustments
+              </div>
+              <div style={styles.cardDesc}>
+                Applied per supply-stability band. Thinner supply stability
+                usually deserves a heavier margin.
+              </div>
+              <div style={styles.deltaGrid}>
+                {SSS_ROWS.map((row) => (
+                  <DeltaRow
+                    key={row.key}
+                    label={row.label}
+                    hint={row.range}
+                    value={policy.sssAdjustments[row.key] ?? 0}
+                    onChange={(v) => setSssDelta(row.key, v)}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Live preview */}
+          {active && previewRows.length > 0 && (
+            <div style={styles.card}>
+              <div style={styles.previewHeaderRow}>
+                <div style={styles.cardTitle}>
+                  <Info size={14} style={styles.cardIconCyan} /> Live Preview
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-ghost"
+                  style={styles.shuffleBtn}
+                  onClick={() => setSampleSeed((s) => s + 1)}
+                  title="Show a different representative sample."
+                >
+                  <RotateCcw size={12} /> Shuffle
+                </button>
+              </div>
+              <div style={styles.cardDesc}>
+                Representative sample — one item per wear × stability combo,
+                using the exact math that will be applied.
+              </div>
+              {previewSummary && (
+                <div style={styles.summaryLine}>
+                  <span>
+                    <strong>{previewSummary.total.toLocaleString()}</strong>{" "}
+                    items
+                  </span>
+                  <span
+                    style={getSignedValueStyle(previewSummary.avgAdjustment)}
+                  >
+                    avg {formatSigned(previewSummary.avgAdjustment)}%
+                  </span>
+                  {previewSummary.trimmed > 0 && (
+                    <span style={styles.summaryTrim}>
+                      {previewSummary.trimmed.toLocaleString()} trimmed
+                    </span>
+                  )}
+                  {previewSummary.premium > 0 && (
+                    <span style={styles.summaryPremium}>
+                      {previewSummary.premium.toLocaleString()} above Oracle
+                    </span>
+                  )}
+                </div>
+              )}
+              <div style={styles.previewTable}>
+                <div style={styles.previewHeadRow}>
+                  <span style={{ flex: 1, minWidth: 0 }}>Item</span>
+                  <span style={styles.previewHeadCell}>Oracle</span>
+                  <span style={styles.previewHeadCell}>Your Bid</span>
+                  <span style={styles.previewHeadCell}>Δ</span>
+                </div>
+                {previewRows.map((row) => (
+                  <div key={row.name} style={styles.previewRow}>
+                    <span style={styles.previewNameCol}>
+                      <span style={styles.previewName} title={row.name}>
+                        {row.name}
+                      </span>
+                      <span style={styles.previewTags}>
+                        <span style={styles.previewTag}>
+                          {row.wear.toUpperCase()}
+                        </span>
+                        <span style={styles.previewTag}>SSS {row.band}</span>
+                      </span>
+                    </span>
+                    <span style={styles.previewCell}>
+                      ${row.oraclePrice.toFixed(2)}
+                    </span>
+                    <span style={styles.previewBidCell}>
+                      ${row.bidPrice.toFixed(2)}
+                    </span>
+                    <span
+                      style={getSignedValueStyle(
+                        row.adjustment,
+                        styles.deltaCell,
+                      )}
+                    >
+                      {formatSigned(row.adjustment)}%
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Primary action: push the policy to stored buy ceilings */}
+          {active && onReapply && (
+            <div style={styles.actionRow}>
+              <button
+                type="button"
+                className="btn btn-primary btn-lg"
+                style={styles.reapplyBtn}
+                onClick={onReapply}
+                title="Re-apply this policy to your stored buy ceilings instantly. Uses no valuation credits."
+              >
+                <RotateCcw size={15} /> Apply Override to Buy Ceilings
+              </button>
+              <span style={styles.actionHint}>
+                Recomputes from the preserved Oracle values. No valuation
+                credits are used.
+              </span>
+            </div>
+          )}
         </div>
       </div>
     </div>

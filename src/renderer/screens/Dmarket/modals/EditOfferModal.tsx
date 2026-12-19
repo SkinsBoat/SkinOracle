@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from "react";
-import { Edit3, X, Loader2, CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Edit3, Loader2, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { DmarketOfferItem } from "../../../../shared/types";
 import { buildSteamApisImageUrl } from "../../../../shared/utils/itemImageUrl";
-import toast from "react-hot-toast";
 
 interface EditOfferModalProps {
   offer: DmarketOfferItem | null;
@@ -198,8 +198,6 @@ export const EditOfferModal: React.FC<EditOfferModalProps> = ({
             </button>
           </div>
         )}
-
-
 
         <form
           onSubmit={handleSubmit}

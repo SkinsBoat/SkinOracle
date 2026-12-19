@@ -1,25 +1,25 @@
-import React, { useState, useMemo } from "react";
-import toast from "react-hot-toast";
 import {
-  Wallet,
-  Search,
-  X,
-  Zap,
-  Loader2,
   CheckCircle2,
   ExternalLink,
   Eye,
   EyeOff,
-  PlusCircle,
   Info,
+  Loader2,
+  PlusCircle,
+  Search,
+  Wallet,
+  X,
+  Zap,
 } from "lucide-react";
-import { getWearShortcut, SoCloseResultItem } from "../../dmarket-utils";
+import React, { useMemo, useState } from "react";
+import toast from "react-hot-toast";
 import { isMarketMatch } from "../../../../../shared/canonicalMarkets";
 import { resolveItemImageUrl } from "../../../../../shared/utils/itemImageUrl";
-import TrendSparkline from "../../../../components/TrendSparkline";
 import { CopyMarketHashButton } from "../../../../components/CopyMarketHashButton";
 import { SkinImage } from "../../../../components/SkinImage";
+import TrendSparkline from "../../../../components/TrendSparkline";
 import { useTrendStore } from "../../../../store/useTrendStore";
+import { getWearShortcut, SoCloseResultItem } from "../../dmarket-utils";
 
 // Normalize skin names so DMarket target titles and Oracle cache keys match
 // even when they differ by trademark glyphs, star prefixes, or spacing.
@@ -211,9 +211,7 @@ export const SoCloseTab: React.FC<SoCloseTabProps> = ({
 
         const closeness = dmarketPrice / acceptedPrice;
         if (closeness <= soCloseMaxCloseness) {
-          const hasExisting = activeTargetNamesSet.has(
-            normalizeSkinName(name),
-          );
+          const hasExisting = activeTargetNamesSet.has(normalizeSkinName(name));
           results.push({
             name,
             acceptedPrice,
@@ -299,8 +297,7 @@ export const SoCloseTab: React.FC<SoCloseTabProps> = ({
     const itemsToCreate = selectedNames
       .map((name) => soCloseResults.find((r) => r.name === name))
       .filter(
-        (item): item is SoCloseResultItem =>
-          !!item && !item.hasExistingTarget,
+        (item): item is SoCloseResultItem => !!item && !item.hasExistingTarget,
       );
 
     if (!itemsToCreate.length) {
@@ -344,8 +341,7 @@ export const SoCloseTab: React.FC<SoCloseTabProps> = ({
             if (resultItem && resultItem.Successful === false) {
               failed.push({
                 name: item.name,
-                message:
-                  resultItem.Error?.Message || "Rejected by DMarket",
+                message: resultItem.Error?.Message || "Rejected by DMarket",
               });
             } else {
               createdCount++;
@@ -744,7 +740,10 @@ export const SoCloseTab: React.FC<SoCloseTabProps> = ({
                 style={{ fontSize: "10.5px", padding: "3px 8px" }}
               >
                 Select Available (
-                {filteredSoCloseResults.filter((r) => !r.hasExistingTarget).length}
+                {
+                  filteredSoCloseResults.filter((r) => !r.hasExistingTarget)
+                    .length
+                }
                 )
               </button>
               {selectedSoCloseCount > 0 && (
@@ -957,8 +956,8 @@ export const SoCloseTab: React.FC<SoCloseTabProps> = ({
                 No So Close opportunities loaded
               </div>
               <div style={{ fontSize: "12px" }}>
-                Click &quot;Scan&quot; above to evaluate DMarket
-                market prices against Oracle Accepted Prices
+                Click &quot;Scan&quot; above to evaluate DMarket market prices
+                against Oracle Accepted Prices
               </div>
             </div>
           )}

@@ -1,7 +1,7 @@
-import { useState, useMemo } from "react";
+import { useMemo, useState } from "react";
 import {
-  DmarketOfferItem,
   DmarketInventoryItem,
+  DmarketOfferItem,
   ListingAnalysis,
 } from "../../../../../../shared/types";
 import { isDmarketP2POffer } from "../../../dmarket-utils";
@@ -83,7 +83,8 @@ export function useListingsFilter({
         const q = listingSearch.toLowerCase().trim();
         if (!offer.title.toLowerCase().includes(q)) return false;
       }
-      if (listingModeFilter === "p2p" && !isDmarketP2POffer(offer)) return false;
+      if (listingModeFilter === "p2p" && !isDmarketP2POffer(offer))
+        return false;
       if (listingModeFilter === "bot" && isDmarketP2POffer(offer)) return false;
 
       if (listingFilterAction === "all") return true;
@@ -95,7 +96,13 @@ export function useListingsFilter({
       if (listingFilterAction === "safe") return !a.isActionRequired;
       return true;
     });
-  }, [offers, listingSearch, listingFilterAction, listingModeFilter, listingAnalysis]);
+  }, [
+    offers,
+    listingSearch,
+    listingFilterAction,
+    listingModeFilter,
+    listingAnalysis,
+  ]);
 
   // Filtered inventory
   const filteredInventory = useMemo(() => {

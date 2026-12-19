@@ -1,21 +1,21 @@
-import React, { useState, useEffect, useCallback } from "react";
+import {
+  Calendar,
+  Check,
+  Copy,
+  Database,
+  FolderOpen,
+  HardDrive,
+  Layers,
+  RotateCw,
+  Scissors,
+  Sparkles,
+  Trash2,
+  Wrench,
+} from "lucide-react";
+import React, { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { confirmModal } from "../../../store/useConfirmStore";
 import { formatTrendDateRange } from "../../Oracle/utils/oracleUtils";
-import {
-  Database,
-  FolderOpen,
-  Copy,
-  Check,
-  RotateCw,
-  Trash2,
-  Scissors,
-  HardDrive,
-  Calendar,
-  Layers,
-  Sparkles,
-  Wrench,
-} from "lucide-react";
 
 interface TrendStats {
   daysCount: number;
@@ -65,7 +65,9 @@ export const DatabaseStorageSection: React.FC = () => {
         toast.error(err?.message || "Failed to open folder");
       }
     } else {
-      toast("Local storage explorer is active in desktop builds.", { icon: "ℹ️" });
+      toast("Local storage explorer is active in desktop builds.", {
+        icon: "ℹ️",
+      });
     }
   };
 
@@ -93,7 +95,8 @@ export const DatabaseStorageSection: React.FC = () => {
     setIsPruning(true);
     try {
       if (window.electronAPI?.trendStore?.prune) {
-        const removed = await window.electronAPI.trendStore.prune(retentionDays);
+        const removed =
+          await window.electronAPI.trendStore.prune(retentionDays);
         toast.success(
           `Pruning complete: Removed ${removed.toLocaleString()} old snapshot entries.`,
         );
@@ -140,7 +143,8 @@ export const DatabaseStorageSection: React.FC = () => {
   const handleClearDatabase = async () => {
     const confirmed = await confirmModal({
       title: "Wipe Local Database?",
-      message: "Are you sure you want to permanently wipe all local historical trend snapshots? All recorded daily prices will be cleared from SQLite. This action cannot be undone.",
+      message:
+        "Are you sure you want to permanently wipe all local historical trend snapshots? All recorded daily prices will be cleared from SQLite. This action cannot be undone.",
       confirmText: "Wipe Database",
       cancelText: "Cancel",
       variant: "danger",
@@ -151,7 +155,9 @@ export const DatabaseStorageSection: React.FC = () => {
     try {
       if (window.electronAPI?.trendStore?.clear) {
         const removed = await window.electronAPI.trendStore.clear();
-        toast.success(`Wiped database: Removed ${removed.toLocaleString()} snapshots.`);
+        toast.success(
+          `Wiped database: Removed ${removed.toLocaleString()} snapshots.`,
+        );
         await fetchStatsAndPath();
       }
     } catch (err: any) {
@@ -170,7 +176,8 @@ export const DatabaseStorageSection: React.FC = () => {
           Local Database & Trend Storage
         </h2>
         <p style={styles.sectionSubtitle}>
-          Manage your high-frequency SQLite pricing snapshots, monitor database health, and export or backup your historical market records.
+          Manage your high-frequency SQLite pricing snapshots, monitor database
+          health, and export or backup your historical market records.
         </p>
       </div>
 
@@ -188,7 +195,9 @@ export const DatabaseStorageSection: React.FC = () => {
                 <span style={styles.localBadge}>100% Local Drive</span>
               </div>
               <p style={styles.dbDesc}>
-                Atomic embedded SQLite database stored directly on your computer. Contains historical market medians, active listing volumes, and trend snapshots used by OracleNexus v2.
+                Atomic embedded SQLite database stored directly on your
+                computer. Contains historical market medians, active listing
+                volumes, and trend snapshots used by OracleNexus v2.
               </p>
             </div>
           </div>
@@ -196,9 +205,14 @@ export const DatabaseStorageSection: React.FC = () => {
 
         {/* File Path Display & Action Buttons Row */}
         <div style={styles.pathRow}>
-          <div style={styles.pathBox} title={dbPath || "Loading database path..."}>
+          <div
+            style={styles.pathBox}
+            title={dbPath || "Loading database path..."}
+          >
             <span style={styles.pathLabel}>Location:</span>
-            <code style={styles.pathCode}>{dbPath || "Detecting OS application path..."}</code>
+            <code style={styles.pathCode}>
+              {dbPath || "Detecting OS application path..."}
+            </code>
           </div>
 
           <div style={styles.pathActions}>
@@ -208,7 +222,11 @@ export const DatabaseStorageSection: React.FC = () => {
               style={styles.actionBtn}
               title="Copy absolute database file path"
             >
-              {copied ? <Check size={14} style={{ color: "#10b981" }} /> : <Copy size={14} />}
+              {copied ? (
+                <Check size={14} style={{ color: "#10b981" }} />
+              ) : (
+                <Copy size={14} />
+              )}
               {copied ? "Copied!" : "Copy Path"}
             </button>
 
@@ -290,7 +308,10 @@ export const DatabaseStorageSection: React.FC = () => {
             </div>
             <div style={styles.metricDateValue}>
               {trendStats?.oldestDate && trendStats?.latestDate
-                ? formatTrendDateRange(trendStats.oldestDate, trendStats.latestDate)
+                ? formatTrendDateRange(
+                    trendStats.oldestDate,
+                    trendStats.latestDate,
+                  )
                 : "No snapshots yet"}
             </div>
             <div style={styles.metricSubtext}>Oldest to newest capture</div>
@@ -305,7 +326,9 @@ export const DatabaseStorageSection: React.FC = () => {
           Database Maintenance & Retention
         </div>
         <p style={styles.maintenanceDesc}>
-          Keep your SQLite database compact and fast by pruning historical snapshots beyond your active trading window, or safely reset your cache.
+          Keep your SQLite database compact and fast by pruning historical
+          snapshots beyond your active trading window, or safely reset your
+          cache.
         </p>
 
         <div style={styles.maintenanceRow}>
@@ -362,7 +385,9 @@ export const DatabaseStorageSection: React.FC = () => {
           <button
             type="button"
             onClick={handleClearDatabase}
-            disabled={isClearing || !trendStats || trendStats.totalSnapshots === 0}
+            disabled={
+              isClearing || !trendStats || trendStats.totalSnapshots === 0
+            }
             style={styles.dangerBtn}
             title="Permanently wipe all price snapshots"
           >

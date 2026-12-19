@@ -1,13 +1,19 @@
-import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import {
-  X,
-  Search,
-  TrendingUp,
-  TrendingDown,
   Activity,
   Download,
   Loader2,
+  Search,
+  TrendingDown,
+  TrendingUp,
+  X,
 } from "lucide-react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { TrendMarketListing } from "../../../../shared/types/electron-api.types";
 
 interface InteractiveSkinTesterModalProps {
@@ -146,7 +152,8 @@ export const InteractiveSkinTesterModal: React.FC<
     const points = prices.map((price, idx) => {
       const x =
         paddingX + (idx / (prices.length - 1 || 1)) * (width - paddingX * 2);
-      const y = height - paddingY - ((price - min) / range) * (height - paddingY * 2);
+      const y =
+        height - paddingY - ((price - min) / range) * (height - paddingY * 2);
       return { x, y };
     });
 
@@ -181,7 +188,8 @@ export const InteractiveSkinTesterModal: React.FC<
               <span style={styles.packBadge}>{pack.title}</span>
             </div>
             <div style={styles.subtitleText}>
-              Sample testing top 50 skins across {pack.daysCount} days of verified market history.
+              Sample testing top 50 skins across {pack.daysCount} days of
+              verified market history.
             </div>
           </div>
           <button
@@ -298,7 +306,10 @@ export const InteractiveSkinTesterModal: React.FC<
                   {/* Render Area & Line Path */}
                   {chartGeometry && (
                     <>
-                      <path d={chartGeometry.areaD} fill="url(#priceGradient)" />
+                      <path
+                        d={chartGeometry.areaD}
+                        fill="url(#priceGradient)"
+                      />
                       <path
                         d={chartGeometry.pathD}
                         fill="none"
@@ -334,9 +345,7 @@ export const InteractiveSkinTesterModal: React.FC<
                   <span>
                     {chartData.labels[Math.floor(chartData.labels.length / 2)]}
                   </span>
-                  <span>
-                    {chartData.labels[chartData.labels.length - 1]}
-                  </span>
+                  <span>{chartData.labels[chartData.labels.length - 1]}</span>
                 </div>
               )}
             </div>
@@ -359,7 +368,8 @@ export const InteractiveSkinTesterModal: React.FC<
                 <div style={styles.metricItem}>
                   <span style={styles.metricLabel}>30d Range</span>
                   <span style={styles.metricVal}>
-                    ${metrics.minPrice.toFixed(2)} &ndash; ${metrics.maxPrice.toFixed(2)}
+                    ${metrics.minPrice.toFixed(2)} &ndash; $
+                    {metrics.maxPrice.toFixed(2)}
                   </span>
                 </div>
               </div>
@@ -373,11 +383,7 @@ export const InteractiveSkinTesterModal: React.FC<
             Replaces local trend history with this pack (own scans are cleared).
           </div>
           <div style={styles.footerActions}>
-            <button
-              type="button"
-              style={styles.cancelBtn}
-              onClick={onClose}
-            >
+            <button type="button" style={styles.cancelBtn} onClick={onClose}>
               Close
             </button>
             <button
@@ -440,7 +446,8 @@ const styles: Record<string, React.CSSProperties> = {
   },
   header: {
     padding: "16px 20px",
-    borderBottom: "1px solid var(--so-border-subtle, rgba(255, 255, 255, 0.08))",
+    borderBottom:
+      "1px solid var(--so-border-subtle, rgba(255, 255, 255, 0.08))",
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",

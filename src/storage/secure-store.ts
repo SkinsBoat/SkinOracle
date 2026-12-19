@@ -1,7 +1,6 @@
-import { ipcMain, safeStorage } from "electron";
+import { app, ipcMain, safeStorage } from "electron";
 import * as fs from "fs";
 import * as path from "path";
-import { app } from "electron";
 
 // ─────────────────────────────────────────────────────────────────
 // Secure local storage for API keys using Electron safeStorage

@@ -1,9 +1,9 @@
-import React from "react";
 import { CheckCircle2, ExternalLink, Eye } from "lucide-react";
-import TrendSparkline from "../../../components/TrendSparkline";
+import React from "react";
+import type { SkinportMarketItem } from "../../../../shared/types/skinport.types";
 import { CopyMarketHashButton } from "../../../components/CopyMarketHashButton";
 import { SkinImage } from "../../../components/SkinImage";
-import type { SkinportMarketItem } from "../../../../shared/types/skinport.types";
+import TrendSparkline from "../../../components/TrendSparkline";
 import {
   buildSkinportItemImageUrl,
   computeCloseness,
@@ -80,9 +80,11 @@ export const SkinportMarketCard: React.FC<SkinportMarketCardProps> = ({
       </div>
 
       <div style={styles.badgesStrip}>
-        {supplyStabilityScore !== null &&
-        supplyStabilityScore !== undefined ? (
-          <span className="badge" style={getSssBadgeStyle(supplyStabilityScore)}>
+        {supplyStabilityScore !== null && supplyStabilityScore !== undefined ? (
+          <span
+            className="badge"
+            style={getSssBadgeStyle(supplyStabilityScore)}
+          >
             SSS: {supplyStabilityScore.toFixed(1)}
           </span>
         ) : (

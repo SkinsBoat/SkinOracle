@@ -1,19 +1,19 @@
-import { ipcMain, BrowserWindow } from "electron";
+import { BrowserWindow, ipcMain } from "electron";
 import {
   AutoRefreshConfig,
-  AutoRefreshStatus,
   AutoRefreshCycleStatus,
+  AutoRefreshStatus,
 } from "../../shared/types/autoRefresh.types";
 import {
-  runSkinsnipeFetchCycle,
-  getSkinsnipeIsFetching,
-  cancelSkinsnipeFetch,
-} from "./skinsnipe.ipc";
-import {
-  runCs2CapStreamCycle,
-  getCs2CapIsFetching,
   cancelCs2CapStream,
+  getCs2CapIsFetching,
+  runCs2CapStreamCycle,
 } from "./cs2cap.ipc";
+import {
+  cancelSkinsnipeFetch,
+  getSkinsnipeIsFetching,
+  runSkinsnipeFetchCycle,
+} from "./skinsnipe.ipc";
 
 // ─────────────────────────────────────────────────────────────────
 // Auto-Refresh Scheduler — runs in the MAIN process so price cycles

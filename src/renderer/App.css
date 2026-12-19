@@ -781,8 +781,7 @@ label {
   padding: 6px 8px;
   text-decoration: none;
   cursor: pointer;
-  transition:
-    color var(--so-duration-fast) var(--so-ease-out);
+  transition: color var(--so-duration-fast) var(--so-ease-out);
 }
 
 .source-badge:hover {

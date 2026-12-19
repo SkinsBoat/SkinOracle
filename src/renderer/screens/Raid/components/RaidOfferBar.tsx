@@ -1,7 +1,7 @@
-import React from 'react';
-import { FileDown, Handshake } from 'lucide-react';
-import type { RaidOfferPayload } from '../../../../shared/types/raid.types';
-import { formatUsd } from '../utils/raidUtils';
+import { FileDown, Handshake } from "lucide-react";
+import React from "react";
+import type { RaidOfferPayload } from "../../../../shared/types/raid.types";
+import { formatUsd } from "../utils/raidUtils";
 
 interface RaidOfferBarProps {
   offer: RaidOfferPayload | null;
@@ -44,10 +44,10 @@ export const RaidOfferBar: React.FC<RaidOfferBarProps> = ({
               offer?.summary.ceilingTotal,
             )} total offer.`
           : valuedItems > 0
-            ? 'All matched listings are excluded from the offer — re-select any you want to include.'
+            ? "All matched listings are excluded from the offer — re-select any you want to include."
             : itemCount === 0
-              ? 'No auditable listings to offer on.'
-              : 'No seller listings matched a local Buy Ceiling — recalculate accepted prices.'}
+              ? "No auditable listings to offer on."
+              : "No seller listings matched a local Buy Ceiling — recalculate accepted prices."}
       </span>
       <div style={styles.offerActions}>
         {valuedItems > 0 && (
@@ -79,13 +79,13 @@ export const RaidOfferBar: React.FC<RaidOfferBarProps> = ({
           style={getLiveRoomBtnStyle(liveRoomDisabled)}
           title={
             hasSession
-              ? 'Reopen the active live room without another charge'
-              : 'Host a live P2P negotiation table ($0.20 per session)'
+              ? "Reopen the active live room without another charge"
+              : "Host a live P2P negotiation table ($0.20 per session)"
           }
         >
           <Handshake size={14} />
           <span>
-            {hasSession ? 'Resume Live Room' : 'Start Live Room · $0.20'}
+            {hasSession ? "Resume Live Room" : "Start Live Room · $0.20"}
           </span>
         </button>
         <button
@@ -98,9 +98,9 @@ export const RaidOfferBar: React.FC<RaidOfferBarProps> = ({
           <FileDown size={14} />
           <span>
             {isExporting
-              ? 'Exporting…'
+              ? "Exporting…"
               : `Export Purchase Offer${
-                  offerItemCount > 0 ? ` (${offerItemCount})` : ''
+                  offerItemCount > 0 ? ` (${offerItemCount})` : ""
                 }`}
           </span>
         </button>
@@ -113,42 +113,42 @@ export const RaidOfferBar: React.FC<RaidOfferBarProps> = ({
 
 const styles: Record<string, React.CSSProperties> = {
   offerBar: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: '12px',
-    flexWrap: 'wrap',
-    padding: '10px 12px',
-    borderRadius: '10px',
-    backgroundColor: 'var(--so-surface-card, #131720)',
-    border: '1px solid var(--so-border-subtle, #1e2430)',
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "12px",
+    flexWrap: "wrap",
+    padding: "10px 12px",
+    borderRadius: "10px",
+    backgroundColor: "var(--so-surface-card, #131720)",
+    border: "1px solid var(--so-border-subtle, #1e2430)",
   },
   offerInfo: {
-    fontSize: '12px',
+    fontSize: "12px",
     fontWeight: 600,
-    color: 'var(--so-text-muted, #94a3b8)',
+    color: "var(--so-text-muted, #94a3b8)",
     lineHeight: 1.4,
     flex: 1,
-    minWidth: '220px',
+    minWidth: "220px",
   },
   offerActions: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
-    flexWrap: 'wrap',
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    flexWrap: "wrap",
   },
   selectAllBtn: {
-    height: '30px',
-    padding: '0 10px',
-    borderRadius: '7px',
-    backgroundColor: 'transparent',
-    border: '1px solid var(--so-border-subtle, #1e2430)',
-    color: 'var(--so-text-secondary, #94a3b8)',
-    fontSize: '11.5px',
+    height: "30px",
+    padding: "0 10px",
+    borderRadius: "7px",
+    backgroundColor: "transparent",
+    border: "1px solid var(--so-border-subtle, #1e2430)",
+    color: "var(--so-text-secondary, #94a3b8)",
+    fontSize: "11.5px",
     fontWeight: 700,
-    cursor: 'pointer',
-    boxSizing: 'border-box',
-    whiteSpace: 'nowrap',
+    cursor: "pointer",
+    boxSizing: "border-box",
+    whiteSpace: "nowrap",
   },
 };
 
@@ -156,46 +156,46 @@ function getBulkBtnStyle(disabled: boolean): React.CSSProperties {
   return {
     ...styles.selectAllBtn,
     opacity: disabled ? 0.45 : 1,
-    cursor: disabled ? 'not-allowed' : 'pointer',
+    cursor: disabled ? "not-allowed" : "pointer",
   };
 }
 
 function getLiveRoomBtnStyle(disabled: boolean): React.CSSProperties {
   return {
-    height: '34px',
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '7px',
-    padding: '0 14px',
-    borderRadius: '8px',
-    backgroundColor: disabled ? 'rgba(37, 99, 235, 0.35)' : 'var(--so-primary)',
-    border: 'none',
-    color: disabled ? 'rgba(255, 255, 255, 0.6)' : '#ffffff',
-    fontSize: '12.5px',
+    height: "34px",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "7px",
+    padding: "0 14px",
+    borderRadius: "8px",
+    backgroundColor: disabled ? "rgba(37, 99, 235, 0.35)" : "var(--so-primary)",
+    border: "none",
+    color: disabled ? "rgba(255, 255, 255, 0.6)" : "#ffffff",
+    fontSize: "12.5px",
     fontWeight: 800,
-    cursor: disabled ? 'not-allowed' : 'pointer',
-    whiteSpace: 'nowrap',
-    boxSizing: 'border-box',
-    boxShadow: disabled ? 'none' : '0 3px 10px rgba(37, 99, 235, 0.28)',
+    cursor: disabled ? "not-allowed" : "pointer",
+    whiteSpace: "nowrap",
+    boxSizing: "border-box",
+    boxShadow: disabled ? "none" : "0 3px 10px rgba(37, 99, 235, 0.28)",
   };
 }
 
 function getOfferBtnStyle(disabled: boolean): React.CSSProperties {
   return {
-    height: '34px',
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '7px',
-    padding: '0 14px',
-    borderRadius: '8px',
-    backgroundColor: disabled ? 'rgba(37, 99, 235, 0.35)' : '#2563eb',
-    border: 'none',
-    color: disabled ? 'rgba(255, 255, 255, 0.6)' : '#ffffff',
-    fontSize: '12.5px',
+    height: "34px",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "7px",
+    padding: "0 14px",
+    borderRadius: "8px",
+    backgroundColor: disabled ? "rgba(37, 99, 235, 0.35)" : "#2563eb",
+    border: "none",
+    color: disabled ? "rgba(255, 255, 255, 0.6)" : "#ffffff",
+    fontSize: "12.5px",
     fontWeight: 800,
-    cursor: disabled ? 'not-allowed' : 'pointer',
-    whiteSpace: 'nowrap',
-    boxSizing: 'border-box',
-    boxShadow: disabled ? 'none' : '0 3px 10px rgba(37, 99, 235, 0.28)',
+    cursor: disabled ? "not-allowed" : "pointer",
+    whiteSpace: "nowrap",
+    boxSizing: "border-box",
+    boxShadow: disabled ? "none" : "0 3px 10px rgba(37, 99, 235, 0.28)",
   };
 }

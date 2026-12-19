@@ -1,21 +1,21 @@
-import React from "react";
 import {
-  ExternalLink,
-  Eye,
   AlertTriangle,
   CheckCircle2,
-  Trash2,
-  Loader2,
   CheckSquare,
-  Square,
-  Wallet,
+  ExternalLink,
+  Eye,
   HelpCircle,
+  Loader2,
   SlidersHorizontal,
+  Square,
+  Trash2,
+  Wallet,
 } from "lucide-react";
-import TrendSparkline from "../../../components/TrendSparkline";
+import React from "react";
+import { buildSteamApisImageUrl } from "../../../../shared/utils/itemImageUrl";
 import { CopyMarketHashButton } from "../../../components/CopyMarketHashButton";
 import { SkinImage } from "../../../components/SkinImage";
-import { buildSteamApisImageUrl } from "../../../../shared/utils/itemImageUrl";
+import TrendSparkline from "../../../components/TrendSparkline";
 
 export interface OrderDriftDetails {
   acceptedPrice: number;
@@ -71,8 +71,8 @@ export const CSFloatOrderCard: React.FC<CSFloatOrderCardProps> = ({
 
   const isAdvanced = Boolean(
     order?.hybrid_properties &&
-      typeof order.hybrid_properties === "object" &&
-      Object.keys(order.hybrid_properties).length > 0,
+    typeof order.hybrid_properties === "object" &&
+    Object.keys(order.hybrid_properties).length > 0,
   );
 
   const hybridDetailsText = React.useMemo(() => {

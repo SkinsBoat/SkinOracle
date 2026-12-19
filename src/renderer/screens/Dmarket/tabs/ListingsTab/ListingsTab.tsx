@@ -1,20 +1,20 @@
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
-  DmarketOfferItem,
   DmarketInventoryItem,
+  DmarketOfferItem,
 } from "../../../../../shared/types";
-import { EditOfferModal } from "../../modals/EditOfferModal";
 import { CreateListingModal } from "../../modals/CreateListingModal";
+import { EditOfferModal } from "../../modals/EditOfferModal";
 
 import { useListingsData } from "./hooks/useListingsData";
 import { useListingsFilter } from "./hooks/useListingsFilter";
 
-import { ListingsToolbar } from "./components/ListingsToolbar";
-import { ActiveListingsView } from "./components/ActiveListingsView";
-import { InventoryView } from "./components/InventoryView";
-import { SalesHistoryView } from "./components/SalesHistoryView";
 import { ActiveBatchBar } from "./components/ActiveBatchBar";
+import { ActiveListingsView } from "./components/ActiveListingsView";
 import { InventoryBatchBar } from "./components/InventoryBatchBar";
+import { InventoryView } from "./components/InventoryView";
+import { ListingsToolbar } from "./components/ListingsToolbar";
+import { SalesHistoryView } from "./components/SalesHistoryView";
 
 export interface ListingsTabProps {
   hasKey: boolean;
@@ -29,7 +29,10 @@ export interface ListingsTabProps {
   onOpenMarket: (title: string) => void;
   driftThresholdPercent?: number;
   onRegisterLoadOracle?: (fn: () => Promise<void>) => void;
-  onListingPricesLoaded?: (meta: { itemCount: number; storedAt: string | null }) => void;
+  onListingPricesLoaded?: (meta: {
+    itemCount: number;
+    storedAt: string | null;
+  }) => void;
 }
 
 export const ListingsTab: React.FC<ListingsTabProps> = ({
@@ -140,26 +143,37 @@ export const ListingsTab: React.FC<ListingsTabProps> = ({
     useState<DmarketInventoryItem | null>(null);
 
   // Selection toggle callbacks
-  const handleToggleSelectOffer = useCallback((id: string) => {
-    setSelectedOffers((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
-  }, [setSelectedOffers]);
+  const handleToggleSelectOffer = useCallback(
+    (id: string) => {
+      setSelectedOffers((prev) => ({
+        ...prev,
+        [id]: !prev[id],
+      }));
+    },
+    [setSelectedOffers],
+  );
 
-  const handleToggleSelectInventory = useCallback((assetId: string) => {
-    setSelectedInventory((prev) => ({
-      ...prev,
-      [assetId]: !prev[assetId],
-    }));
-  }, [setSelectedInventory]);
+  const handleToggleSelectInventory = useCallback(
+    (assetId: string) => {
+      setSelectedInventory((prev) => ({
+        ...prev,
+        [assetId]: !prev[assetId],
+      }));
+    },
+    [setSelectedInventory],
+  );
 
   const handleResetFilters = useCallback(() => {
     setListingSearch("");
     setListingFilterAction("all");
     setListingModeFilter("all");
     setInventoryMarketFilter("all");
-  }, [setListingSearch, setListingFilterAction, setListingModeFilter, setInventoryMarketFilter]);
+  }, [
+    setListingSearch,
+    setListingFilterAction,
+    setListingModeFilter,
+    setInventoryMarketFilter,
+  ]);
 
   return (
     <>

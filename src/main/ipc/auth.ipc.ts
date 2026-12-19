@@ -1,8 +1,8 @@
 import { ipcMain } from "electron";
 import {
+  secureDelete,
   secureGet,
   secureSet,
-  secureDelete,
   STORAGE_KEYS,
 } from "../../storage/secure-store";
 import { saasAxios } from "../services/saasAxios";
@@ -11,7 +11,9 @@ import { saasAxios } from "../services/saasAxios";
 ipcMain.handle("auth:register", async (_, email: string) => {
   const cleanEmail = email?.trim() || "";
   if (cleanEmail.includes("+")) {
-    throw new Error("Email aliases using '+' are not permitted. Please use your standard email address.");
+    throw new Error(
+      "Email aliases using '+' are not permitted. Please use your standard email address.",
+    );
   }
   secureDelete(STORAGE_KEYS.JWT);
   const res = await saasAxios.post("/auth/register", { email: cleanEmail });
@@ -22,7 +24,9 @@ ipcMain.handle("auth:register", async (_, email: string) => {
 ipcMain.handle("auth:verify", async (_, email: string, code: string) => {
   const cleanEmail = email?.trim() || "";
   if (cleanEmail.includes("+")) {
-    throw new Error("Email aliases using '+' are not permitted. Please use your standard email address.");
+    throw new Error(
+      "Email aliases using '+' are not permitted. Please use your standard email address.",
+    );
   }
   const res = await saasAxios.post("/auth/verify", { email: cleanEmail, code });
   const { accessToken } = res.data;

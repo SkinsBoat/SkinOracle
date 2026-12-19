@@ -1,12 +1,12 @@
 import React, { useEffect, useId } from "react";
 import {
-  ResponsiveContainer,
-  AreaChart,
   Area,
+  AreaChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
   XAxis,
   YAxis,
-  Tooltip,
-  CartesianGrid,
 } from "recharts";
 import { useTrendStore } from "../store/useTrendStore";
 

@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import { VersionGateState } from "../../../shared/types";
 
 describe("Version Gate & Auto-Updater Integration", () => {

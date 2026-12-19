@@ -1,11 +1,11 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
+import { DEFAULT_CS2CAP_PROVIDERS } from "../../../shared/cs2capProviders";
 import {
-  useOracleStore,
+  DEFAULT_CS2CAP_SNIPE_MARKETS,
   DEFAULT_SELECTED_MARKETS,
   DEFAULT_SKINSNIPE_SNIPE_MARKETS,
-  DEFAULT_CS2CAP_SNIPE_MARKETS,
+  useOracleStore,
 } from "../useOracleStore";
-import { DEFAULT_CS2CAP_PROVIDERS } from "../../../shared/cs2capProviders";
 
 const resetStore = () =>
   useOracleStore.setState({

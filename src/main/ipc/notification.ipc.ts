@@ -38,6 +38,6 @@ export function setupNotificationIPC() {
         console.warn("[NotificationIPC] Error showing notification:", err);
         return { success: false, error: err?.message };
       }
-    }
+    },
   );
 }

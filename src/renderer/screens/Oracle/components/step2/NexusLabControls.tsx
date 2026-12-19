@@ -1,13 +1,13 @@
-import React from "react";
 import {
-  TrendingUp,
-  Shield,
-  Scale,
-  Rocket,
-  Layers,
-  ShieldAlert,
   Activity,
+  Layers,
+  Rocket,
+  Scale,
+  Shield,
+  ShieldAlert,
+  TrendingUp,
 } from "lucide-react";
+import React from "react";
 import { NexusStrategyProfile } from "../../../../store/useOracleStore";
 import { NEXUS_PRESETS } from "../../utils/oracleUtils";
 
@@ -30,8 +30,8 @@ export const NexusLabControls: React.FC<NexusLabControlsProps> = ({
     <div style={styles.panelContainer}>
       <div style={styles.headerRow}>
         <div style={styles.headerTitle}>
-          <TrendingUp size={16} style={styles.trendingIcon} />{" "}
-          Section 3: Nexus Trend Intelligence & Capital Shield
+          <TrendingUp size={16} style={styles.trendingIcon} /> Section 3: Nexus
+          Trend Intelligence & Capital Shield
         </div>
 
         {/* Quick Nexus Presets */}
@@ -73,8 +73,7 @@ export const NexusLabControls: React.FC<NexusLabControlsProps> = ({
         {/* 1. Trend Horizon Window */}
         <div style={styles.card}>
           <div style={styles.cardTitle}>
-            <Layers size={14} style={styles.layersIcon} /> Trend
-            Time Horizon
+            <Layers size={14} style={styles.layersIcon} /> Trend Time Horizon
           </div>
           <div style={styles.cardDesc}>
             Window of historical data for linear regression slope
@@ -100,11 +99,8 @@ export const NexusLabControls: React.FC<NexusLabControlsProps> = ({
         {/* 2. Downside Crash Protection */}
         <div style={styles.card}>
           <div style={styles.cardTitle}>
-            <ShieldAlert
-              size={14}
-              style={styles.shieldAlertIcon}
-            />{" "}
-            Downside Crash Cut
+            <ShieldAlert size={14} style={styles.shieldAlertIcon} /> Downside
+            Crash Cut
           </div>
           <div style={styles.cardDesc}>
             Maximum haircut applied to declining skin prices
@@ -134,11 +130,8 @@ export const NexusLabControls: React.FC<NexusLabControlsProps> = ({
         {/* 3. Volatility Filter Shield */}
         <div style={styles.card}>
           <div style={styles.cardTitle}>
-            <Activity
-              size={14}
-              style={styles.activityIcon}
-            />{" "}
-            Volatility Noise Shield
+            <Activity size={14} style={styles.activityIcon} /> Volatility Noise
+            Shield
           </div>
           <div style={styles.cardDesc}>
             Dampens trend bonus on erratic price spikes

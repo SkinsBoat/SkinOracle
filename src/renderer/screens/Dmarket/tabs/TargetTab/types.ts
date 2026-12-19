@@ -1,7 +1,14 @@
 import React from "react";
 import { DmarketTargetItem, TargetAnalysis } from "../../../../../shared/types";
 
-export type FilterAction = "all" | "action_required" | "drift" | "unmatched" | "safe" | "hold" | "exceeds";
+export type FilterAction =
+  | "all"
+  | "action_required"
+  | "drift"
+  | "unmatched"
+  | "safe"
+  | "hold"
+  | "exceeds";
 
 export interface TargetDriftDetails {
   acceptedPrice: number;
@@ -37,15 +44,20 @@ export interface TargetTabProps {
   setDriftThresholdPercent?: React.Dispatch<React.SetStateAction<number>>;
   userBalance?: number;
   onRegisterLoadOracle?: (fn: () => Promise<void>) => void;
-  onAcceptedPricesLoaded?: (meta: { itemCount: number; storedAt: string | null }) => void;
+  onAcceptedPricesLoaded?: (meta: {
+    itemCount: number;
+    storedAt: string | null;
+  }) => void;
 }
 
-export const isAdvancedTarget = (target?: DmarketTargetItem | null): boolean => {
+export const isAdvancedTarget = (
+  target?: DmarketTargetItem | null,
+): boolean => {
   if (!target) return false;
   return Boolean(
     target.isAdvanced === true ||
     target.attributes?.cs2?.isAdvanced === true ||
-    target.extra?.isAdvanced === true
+    target.extra?.isAdvanced === true,
   );
 };
 
@@ -82,8 +94,8 @@ export const calculateTargetDrift = (
 };
 
 export {
-  TARGET_HOLD_DURATION_SECONDS,
   getTargetHoldInfo,
   parseTargetTimestamp,
+  TARGET_HOLD_DURATION_SECONDS,
   type TargetHoldInfo,
 } from "../../utils/targetHoldUtils";

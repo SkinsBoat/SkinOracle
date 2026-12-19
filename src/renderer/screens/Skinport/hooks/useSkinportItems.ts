@@ -12,7 +12,10 @@ interface UseSkinportItemsOptions {
  * Skins market items scan for Skinport. `GET /v1/items` is a single cached
  * (5 min) response with no paging, so `scan()` fetches the whole market once.
  */
-export function useSkinportItems({ onScanned, tradable = true }: UseSkinportItemsOptions = {}) {
+export function useSkinportItems({
+  onScanned,
+  tradable = true,
+}: UseSkinportItemsOptions = {}) {
   const [items, setItems] = useState<SkinportMarketItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [hasScanned, setHasScanned] = useState(false);

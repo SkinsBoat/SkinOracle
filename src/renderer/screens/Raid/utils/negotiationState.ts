@@ -11,24 +11,19 @@
  * the trader's machine.
  */
 
-import type {
-  RaidAuditRow,
-} from '../../../../shared/types/raid.types';
+import type { RaidAuditRow } from "../../../../shared/types/raid.types";
 import type {
   NegotiationItem,
   NegotiationMarketplace,
   NegotiationState,
-} from '../types/negotiation.types';
-import { NEGOTIATION_LIMITS } from '../types/negotiation.types';
-import {
-  isNegotiationMarketplace,
-  roundUsd,
-} from './negotiationMath';
-import { sanitizeImageUrl } from './negotiationValidation';
+} from "../types/negotiation.types";
+import { NEGOTIATION_LIMITS } from "../types/negotiation.types";
+import { isNegotiationMarketplace, roundUsd } from "./negotiationMath";
+import { sanitizeImageUrl } from "./negotiationValidation";
 
-export * from './negotiationMath';
-export * from './negotiationReducer';
-export * from './negotiationValidation';
+export * from "./negotiationMath";
+export * from "./negotiationReducer";
+export * from "./negotiationValidation";
 
 /**
  * Converts selected RAID audit rows into the public negotiation bundle.
@@ -61,7 +56,7 @@ export function buildNegotiationItems(rows: RaidAuditRow[]): NegotiationItem[] {
         ? buyCeiling
         : rawListingPrice;
 
-    const rawId = String(item.id ?? '')
+    const rawId = String(item.id ?? "")
       .trim()
       .slice(0, NEGOTIATION_LIMITS.maxIdLength);
     if (!rawId) continue;
@@ -76,7 +71,7 @@ export function buildNegotiationItems(rows: RaidAuditRow[]): NegotiationItem[] {
     seen.add(id);
 
     const proposedPrice = roundUsd(Math.min(listingPrice, buyCeiling));
-    const marketHashName = String(item.marketHashName ?? '')
+    const marketHashName = String(item.marketHashName ?? "")
       .trim()
       .slice(0, NEGOTIATION_LIMITS.maxIdLength);
     if (!marketHashName) continue;
@@ -88,14 +83,14 @@ export function buildNegotiationItems(rows: RaidAuditRow[]): NegotiationItem[] {
       ...(item.exterior
         ? { exterior: String(item.exterior).slice(0, 64) }
         : {}),
-      ...(typeof item.floatValue === 'number' &&
+      ...(typeof item.floatValue === "number" &&
       Number.isFinite(item.floatValue)
         ? { floatValue: item.floatValue }
         : {}),
       listingPrice: roundUsd(listingPrice),
       proposedPrice,
       selected: true,
-      status: 'pending',
+      status: "pending",
     });
   }
 
@@ -120,7 +115,7 @@ export function createNegotiationState({
   return {
     roomId,
     marketplace,
-    sellerHandle: String(sellerHandle || 'Seller').slice(
+    sellerHandle: String(sellerHandle || "Seller").slice(
       0,
       NEGOTIATION_LIMITS.maxSenderLength,
     ),
@@ -129,7 +124,7 @@ export function createNegotiationState({
     traderReady: false,
     sellerReady: false,
     dealLocked: false,
-    lastUpdatedBy: 'trader',
+    lastUpdatedBy: "trader",
     updatedAt: now,
   };
 }

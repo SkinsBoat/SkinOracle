@@ -1,22 +1,22 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   getMarketItemUrl,
-  handleCsfloatReferenceLink,
-  handleDmarketReferenceLink,
-  handleWaxpeerReferenceLink,
-  handleTradeitReferenceLink,
-  handleSkinflowReferenceLink,
-  handleWhiteMarketReferenceLink,
-  handleLisSkinsReferenceLink,
-  handleCsgoMarketReferenceLink,
-  handleShadowPayReferenceLink,
-  handleManncoReferenceLink,
-  handleSkinlandReferenceLink,
   handleBuffMarketReferenceLink,
-  handleSkinsComReferenceLink,
+  handleCsfloatReferenceLink,
+  handleCsgoMarketReferenceLink,
+  handleDmarketReferenceLink,
+  handleLisSkinsReferenceLink,
+  handleManncoReferenceLink,
+  handleShadowPayReferenceLink,
   handleSkinBaronReferenceLink,
+  handleSkinflowReferenceLink,
+  handleSkinlandReferenceLink,
   handleSkinportReferenceLink,
+  handleSkinsComReferenceLink,
   handleSkinsMonkeyReferenceLink,
+  handleTradeitReferenceLink,
+  handleWaxpeerReferenceLink,
+  handleWhiteMarketReferenceLink,
 } from "../marketUrls";
 
 describe("Market Link Generators", () => {
@@ -33,13 +33,17 @@ describe("Market Link Generators", () => {
     expect(handleDmarketReferenceLink("MAC-10 | Fade (Minimal Wear)")).toBe(
       "https://dmarket.com/ingame-items/item-list/csgo-skins?title=MAC-10%20%7C%20Fade%20(Minimal%20Wear)&souvenir=false&stattrak=false&orderBy=price&orderDir=asc",
     );
-    expect(handleDmarketReferenceLink("Nova | Hyper Beast (Minimal Wear)")).toBe(
+    expect(
+      handleDmarketReferenceLink("Nova | Hyper Beast (Minimal Wear)"),
+    ).toBe(
       "https://dmarket.com/ingame-items/item-list/csgo-skins?title=Nova%20%7C%20Hyper%20Beast%20(Minimal%20Wear)&souvenir=false&stattrak=false&orderBy=price&orderDir=asc",
     );
     expect(handleDmarketReferenceLink("StatTrak™ AK-47 | Redline (FT)")).toBe(
       "https://dmarket.com/ingame-items/item-list/csgo-skins?title=StatTrak%E2%84%A2%20AK-47%20%7C%20Redline%20(FT)&souvenir=false&orderBy=price&orderDir=asc",
     );
-    expect(handleDmarketReferenceLink("Souvenir MAC-10 | Amber Fade (Minimal Wear)")).toBe(
+    expect(
+      handleDmarketReferenceLink("Souvenir MAC-10 | Amber Fade (Minimal Wear)"),
+    ).toBe(
       "https://dmarket.com/ingame-items/item-list/csgo-skins?title=Souvenir%20MAC-10%20%7C%20Amber%20Fade%20(Minimal%20Wear)&stattrak=false&orderBy=price&orderDir=asc",
     );
     expect(handleDmarketReferenceLink(null)).toBe(
@@ -66,7 +70,9 @@ describe("Market Link Generators", () => {
 
   it("handleLisSkinsReferenceLink encodes the ★ knife/glove prefix as %E2%98%85", () => {
     expect(
-      handleLisSkinsReferenceLink("★ Talon Knife | Safari Mesh (Battle-Scarred)"),
+      handleLisSkinsReferenceLink(
+        "★ Talon Knife | Safari Mesh (Battle-Scarred)",
+      ),
     ).toBe(
       "https://lis-skins.com/market/csgo/%E2%98%85-talon-knife-safari-mesh-battle-scarred/",
     );
@@ -254,9 +260,7 @@ describe("Market Link Generators", () => {
   });
 
   it("handleSkinportReferenceLink searches the market sorted by ascending price", () => {
-    expect(
-      handleSkinportReferenceLink("AK-47 | Redline (Field-Tested)"),
-    ).toBe(
+    expect(handleSkinportReferenceLink("AK-47 | Redline (Field-Tested)")).toBe(
       "https://skinport.com/market?search=AK-47%20%7C%20Redline%20(Field-Tested)&sort=price&order=asc",
     );
     expect(handleSkinportReferenceLink(null)).toBe(
@@ -269,9 +273,7 @@ describe("Market Link Generators", () => {
       "https://skinsmonkey.com/market?appId=730&q=AK-47%20%7C%20Slate%20%28Factory%20New%29",
     );
     expect(
-      handleSkinsMonkeyReferenceLink(
-        "StatTrak™ AK-47 | Slate (Factory New)",
-      ),
+      handleSkinsMonkeyReferenceLink("StatTrak™ AK-47 | Slate (Factory New)"),
     ).toBe(
       "https://skinsmonkey.com/market?appId=730&q=StatTrak%E2%84%A2%20AK-47%20%7C%20Slate%20%28Factory%20New%29",
     );
@@ -290,7 +292,8 @@ describe("Market Link Generators", () => {
     );
   });
 
-  it("getMarketItemUrl dispatches properly and resolves all supported platform aliases", () => {    expect(getMarketItemUrl("dmarket", "AK-47 | Redline")).toContain(
+  it("getMarketItemUrl dispatches properly and resolves all supported platform aliases", () => {
+    expect(getMarketItemUrl("dmarket", "AK-47 | Redline")).toContain(
       "dmarket.com",
     );
     expect(getMarketItemUrl("d_market", "AK-47 | Redline")).toContain(
@@ -321,7 +324,10 @@ describe("Market Link Generators", () => {
       getMarketItemUrl("skinsmonkey", "Glock-18 | Shinobu (Factory New)"),
     ).toContain("skinsmonkey.com");
     expect(
-      getMarketItemUrl("skinsmonkey_market", "Glock-18 | Shinobu (Factory New)"),
+      getMarketItemUrl(
+        "skinsmonkey_market",
+        "Glock-18 | Shinobu (Factory New)",
+      ),
     ).toContain("skinsmonkey.com");
     expect(getMarketItemUrl("whitemarket", "AK-47 | Redline")).toContain(
       "white.market",

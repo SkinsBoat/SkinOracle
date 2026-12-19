@@ -1,5 +1,5 @@
-import { useState } from "react";
 import { AlertCircle, ChevronDown, ChevronUp, X } from "lucide-react";
+import { useState } from "react";
 
 interface InlineErrorBannerProps {
   title: string;
@@ -41,7 +41,11 @@ export default function InlineErrorBanner({
           </button>
         )}
         {onDismiss && (
-          <button onClick={onDismiss} style={styles.dismissButton} title="Dismiss">
+          <button
+            onClick={onDismiss}
+            style={styles.dismissButton}
+            title="Dismiss"
+          >
             <X size={14} />
           </button>
         )}

@@ -1,22 +1,13 @@
+import { ArrowUpRight, Loader2, PlusCircle, Tag, X } from "lucide-react";
 import React, { useState } from "react";
-import {
-  Tag,
-  X,
-  ArrowUpRight,
-  Loader2,
-  PlusCircle,
-} from "lucide-react";
+import toast from "react-hot-toast";
 import {
   DmarketInventoryItem,
   ListingPriceInfo,
 } from "../../../../shared/types";
-import {
-  getTradeTitle,
-  getItemListingPriceWithMap,
-} from "../dmarket-utils";
-import { steamLogo } from "../../../utils/marketLogos";
 import { buildSteamApisImageUrl } from "../../../../shared/utils/itemImageUrl";
-import toast from "react-hot-toast";
+import { steamLogo } from "../../../utils/marketLogos";
+import { getItemListingPriceWithMap, getTradeTitle } from "../dmarket-utils";
 
 interface CreateListingModalProps {
   item: DmarketInventoryItem | null;
@@ -139,9 +130,7 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
           <img
             src={
               item.imageUrl ||
-              (item.title
-                ? buildSteamApisImageUrl(tradeTitle)
-                : "")
+              (item.title ? buildSteamApisImageUrl(tradeTitle) : "")
             }
             alt={item.title}
             onError={(e) => {
@@ -229,7 +218,9 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
                 lineHeight: 1.4,
               }}
             >
-              This skin is in your Steam inventory and will be listed directly via P2P mode (no deposit required). Or if you prefer DMarket bot custody, you can deposit it first.
+              This skin is in your Steam inventory and will be listed directly
+              via P2P mode (no deposit required). Or if you prefer DMarket bot
+              custody, you can deposit it first.
             </div>
             <button
               type="button"
@@ -281,8 +272,6 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
             </button>
           </div>
         )}
-
-
 
         <form
           onSubmit={handleSubmit}

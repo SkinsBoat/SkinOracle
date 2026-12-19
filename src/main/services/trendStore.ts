@@ -1,9 +1,9 @@
-import * as fs from "fs";
-import * as path from "path";
-import * as zlib from "zlib";
 import axios from "axios";
 import { app } from "electron";
+import * as fs from "fs";
+import * as path from "path";
 import initSqlJs, { Database, SqlJsStatic } from "sql.js";
+import * as zlib from "zlib";
 
 /**
  * Rolling retention window for local trend snapshots, measured in calendar
@@ -400,9 +400,7 @@ export class TrendStore {
 
     const today = customDate || this.getEffectiveDate();
     if (!TREND_DATE_RE.test(today)) {
-      throw new Error(
-        `Invalid snapshot date "${today}" (expected YYYY-MM-DD)`,
-      );
+      throw new Error(`Invalid snapshot date "${today}" (expected YYYY-MM-DD)`);
     }
     let inserted = 0;
 
@@ -847,9 +845,9 @@ export class TrendStore {
    * Downloads a presigned R2 trend pack into memory, gunzips and parses it, and
    * returns only the valid, positive-priced snapshot rows.
    */
-  private async downloadTrendPackRows(downloadUrl: string): Promise<
-    { n: string; d: string; p: number; c: number }[]
-  > {
+  private async downloadTrendPackRows(
+    downloadUrl: string,
+  ): Promise<{ n: string; d: string; p: number; c: number }[]> {
     const response = await axios.get(downloadUrl, {
       responseType: "arraybuffer",
       timeout: 45000,

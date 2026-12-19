@@ -1,6 +1,9 @@
+import { Loader2, RotateCw, Tag } from "lucide-react";
 import React from "react";
-import { Tag, RotateCw, Loader2 } from "lucide-react";
-import { DmarketOfferItem, ListingAnalysis } from "../../../../../../shared/types";
+import {
+  DmarketOfferItem,
+  ListingAnalysis,
+} from "../../../../../../shared/types";
 import { ActiveOfferCard } from "./ActiveOfferCard";
 
 export interface ActiveListingsViewProps {
@@ -76,10 +79,7 @@ export const ActiveListingsView: React.FC<ActiveListingsViewProps> = ({
             </div>
           ) : (
             <div>
-              <Tag
-                size={32}
-                style={{ marginBottom: "10px", opacity: 0.5 }}
-              />
+              <Tag size={32} style={{ marginBottom: "10px", opacity: 0.5 }} />
               <div
                 style={{
                   fontWeight: 700,
@@ -91,8 +91,8 @@ export const ActiveListingsView: React.FC<ActiveListingsViewProps> = ({
                 No active sell offers found
               </div>
               <div style={{ fontSize: "12px", marginBottom: "14px" }}>
-                You currently have no items listed for sale on DMarket or
-                they have not been synced yet.
+                You currently have no items listed for sale on DMarket or they
+                have not been synced yet.
               </div>
               <button
                 onClick={onFetchOffers}

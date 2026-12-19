@@ -48,7 +48,8 @@ export function loadSavedIntervalMinutes(): number {
   if (!parsed) return 5;
 
   const selectedMinutes =
-    typeof parsed.selectedMinutes === "number" && Number.isFinite(parsed.selectedMinutes)
+    typeof parsed.selectedMinutes === "number" &&
+    Number.isFinite(parsed.selectedMinutes)
       ? parsed.selectedMinutes
       : null;
 

@@ -1,9 +1,5 @@
-import { describe, it, expect } from "vitest";
-import {
-  buildOfferHtml,
-  maskSteamId,
-  maskSteamIdsInText,
-} from "../offerHtml";
+import { describe, expect, it } from "vitest";
+import { buildOfferHtml, maskSteamId, maskSteamIdsInText } from "../offerHtml";
 import { RaidOfferPayload } from "../types/raid.types";
 
 // Synthetic 17-digit id — never a real account.
@@ -16,9 +12,9 @@ describe("offerHtml", () => {
   });
 
   it("masks a SteamID embedded in a storefront URL", () => {
-    expect(
-      maskSteamIdsInText(`https://csfloat.com/stall/${STEAM_ID}`),
-    ).toBe("https://csfloat.com/stall/************00001");
+    expect(maskSteamIdsInText(`https://csfloat.com/stall/${STEAM_ID}`)).toBe(
+      "https://csfloat.com/stall/************00001",
+    );
   });
 
   it("never emits a full SteamID anywhere in the offer document", () => {

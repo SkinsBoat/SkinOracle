@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   isEngineRestartHoldError,
   isMaintenanceModeError,
@@ -40,9 +40,9 @@ describe("SaaS request hold helpers (maintenance & engine restart hold)", () => 
     expect(
       isRequestHeldError({ code: "ENGINE_RESTART_HOLD", message: "" }),
     ).toBe(true);
-    expect(
-      isRequestHeldError({ code: "MAINTENANCE_MODE", message: "" }),
-    ).toBe(true);
+    expect(isRequestHeldError({ code: "MAINTENANCE_MODE", message: "" })).toBe(
+      true,
+    );
   });
 
   it("does not flag ordinary validation or balance errors as held", () => {

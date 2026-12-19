@@ -1,9 +1,9 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import * as fs from "fs";
-import * as path from "path";
-import * as os from "os";
-import * as zlib from "zlib";
 import axios from "axios";
+import * as fs from "fs";
+import * as os from "os";
+import * as path from "path";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import * as zlib from "zlib";
 import { TrendStore } from "../trendStore";
 
 describe("TrendStore Community Marketplace (Export & Full Replace)", () => {
@@ -11,7 +11,9 @@ describe("TrendStore Community Marketplace (Export & Full Replace)", () => {
   let store: TrendStore;
 
   beforeEach(() => {
-    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "trend-market-test-"));
+    const tempDir = fs.mkdtempSync(
+      path.join(os.tmpdir(), "trend-market-test-"),
+    );
     tempDbPath = path.join(tempDir, "market-analytics.sqlite");
     store = TrendStore.getInstance(tempDbPath);
     // Pin the effective date so windowed reads (getTrendHistoryBatch /
@@ -74,7 +76,9 @@ describe("TrendStore Community Marketplace (Export & Full Replace)", () => {
     expect(sampleKeys.length).toBe(50);
 
     // The skins with 2 days of history should be prioritized in top 50
-    expect(exportResult.sampleItemsJson["Skin Type #1 (Factory New)"]).toBeDefined();
+    expect(
+      exportResult.sampleItemsJson["Skin Type #1 (Factory New)"],
+    ).toBeDefined();
     expect(
       exportResult.sampleItemsJson["Skin Type #1 (Factory New)"].prices.length,
     ).toBe(2);
@@ -173,7 +177,9 @@ describe("TrendStore Community Marketplace (Export & Full Replace)", () => {
       Buffer.from(
         JSON.stringify({
           v: 1,
-          snapshots: [{ n: "AK-47 | Redline (Field-Tested)", d: "2026-09-14", p: 0 }],
+          snapshots: [
+            { n: "AK-47 | Redline (Field-Tested)", d: "2026-09-14", p: 0 },
+          ],
         }),
         "utf-8",
       ),
@@ -181,7 +187,9 @@ describe("TrendStore Community Marketplace (Export & Full Replace)", () => {
     vi.spyOn(axios, "get").mockResolvedValueOnce({ data: gzipped });
 
     await expect(
-      store.replaceWithTrendPackFromUrl("https://cloudflare-r2.mock/bad.json.gz"),
+      store.replaceWithTrendPackFromUrl(
+        "https://cloudflare-r2.mock/bad.json.gz",
+      ),
     ).rejects.toThrow();
 
     const stats = await store.getStats();
@@ -212,7 +220,9 @@ describe("TrendStore Community Marketplace (Export & Full Replace)", () => {
     }
 
     const payload = { v: 1, snapshots };
-    const gzipped = zlib.gzipSync(Buffer.from(JSON.stringify(payload), "utf-8"));
+    const gzipped = zlib.gzipSync(
+      Buffer.from(JSON.stringify(payload), "utf-8"),
+    );
 
     vi.spyOn(axios, "get").mockResolvedValueOnce({
       data: gzipped,

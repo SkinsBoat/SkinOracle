@@ -1,20 +1,20 @@
-import React, { useState } from "react";
-import { formatTrendDateRange } from "../../Oracle/utils/oracleUtils";
 import {
-  Upload,
-  RefreshCw,
-  Trash2,
-  DollarSign,
-  Users,
-  ShieldCheck,
-  Calendar,
-  Layers,
-  Database,
-  Loader2,
   AlertCircle,
+  Calendar,
   CheckCircle2,
+  Database,
+  DollarSign,
+  Layers,
+  Loader2,
+  RefreshCw,
+  ShieldCheck,
+  Trash2,
+  Upload,
+  Users,
 } from "lucide-react";
+import React, { useState } from "react";
 import { TrendMarketMyListingResponse } from "../../../../shared/types/electron-api.types";
+import { formatTrendDateRange } from "../../Oracle/utils/oracleUtils";
 
 interface SellerDashboardTabProps {
   myListing: TrendMarketMyListingResponse | null;
@@ -43,7 +43,9 @@ export const SellerDashboardTab: React.FC<SellerDashboardTabProps> = ({
   isPublishing,
   isHeld = false,
 }) => {
-  const [packTitle, setPackTitle] = useState("Global CS2 Comprehensive History");
+  const [packTitle, setPackTitle] = useState(
+    "Global CS2 Comprehensive History",
+  );
   const [selectedDays, setSelectedDays] = useState(30);
 
   const activeListing = myListing?.listing;
@@ -190,7 +192,9 @@ export const SellerDashboardTab: React.FC<SellerDashboardTabProps> = ({
           <div style={styles.activeNotice}>
             <CheckCircle2 size={14} style={styles.noticeIcon} />
             <span>
-              <strong>Continuity Delta Lock Active:</strong> Daily updates are 100% Free ($0.00 fee) as long as historical overlap with your previous snapshot is &ge; 70%.
+              <strong>Continuity Delta Lock Active:</strong> Daily updates are
+              100% Free ($0.00 fee) as long as historical overlap with your
+              previous snapshot is &ge; 70%.
             </span>
           </div>
 
@@ -307,9 +311,9 @@ export const SellerDashboardTab: React.FC<SellerDashboardTabProps> = ({
             <div style={styles.feeNoticeBox}>
               <AlertCircle size={15} style={styles.feeNoticeIcon} />
               <div style={styles.feeNoticeText}>
-                <strong>First-Time Listing Fee: $2.50 USD.</strong>{" "}
-                Charged once to publish a new dataset and prevent duplicate spam.
-                Future daily updates under Continuity Delta Lock are{" "}
+                <strong>First-Time Listing Fee: $2.50 USD.</strong> Charged once
+                to publish a new dataset and prevent duplicate spam. Future
+                daily updates under Continuity Delta Lock are{" "}
                 <strong>100% Free</strong>.
               </div>
             </div>

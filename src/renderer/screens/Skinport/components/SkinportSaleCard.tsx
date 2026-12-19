@@ -1,12 +1,12 @@
-import React from "react";
 import { CheckCircle2, ExternalLink, Eye } from "lucide-react";
-import TrendSparkline from "../../../components/TrendSparkline";
-import { CopyMarketHashButton } from "../../../components/CopyMarketHashButton";
-import { SkinImage } from "../../../components/SkinImage";
+import React from "react";
 import type {
   SkinportFeedEventType,
   SkinportSale,
 } from "../../../../shared/types/skinport.types";
+import { CopyMarketHashButton } from "../../../components/CopyMarketHashButton";
+import { SkinImage } from "../../../components/SkinImage";
+import TrendSparkline from "../../../components/TrendSparkline";
 import {
   buildSkinportSaleImageUrl,
   computeCloseness,
@@ -56,7 +56,11 @@ export const SkinportSaleCard: React.FC<SkinportSaleCardProps> = ({
       : "var(--so-warning)";
 
   return (
-    <div style={getCardContainerStyle(cardBorderColor)} onClick={() => onOpenMarket(name)} title="Open on Skinport">
+    <div
+      style={getCardContainerStyle(cardBorderColor)}
+      onClick={() => onOpenMarket(name)}
+      title="Open on Skinport"
+    >
       <div style={styles.headerRow}>
         <div style={styles.headerLeft}>
           <button
@@ -110,9 +114,11 @@ export const SkinportSaleCard: React.FC<SkinportSaleCardProps> = ({
       </div>
 
       <div style={styles.badgesStrip}>
-        {supplyStabilityScore !== null &&
-        supplyStabilityScore !== undefined ? (
-          <span className="badge" style={getSssBadgeStyle(supplyStabilityScore)}>
+        {supplyStabilityScore !== null && supplyStabilityScore !== undefined ? (
+          <span
+            className="badge"
+            style={getSssBadgeStyle(supplyStabilityScore)}
+          >
             SSS: {supplyStabilityScore.toFixed(1)}
           </span>
         ) : (

@@ -1,18 +1,18 @@
-import React, { useState, useEffect, useCallback, useMemo } from "react";
-import toast from "react-hot-toast";
 import {
-  ScanSearch,
-  Crosshair,
   Calculator,
-  TrendingUp,
+  Crosshair,
   Loader2,
+  ScanSearch,
+  TrendingUp,
 } from "lucide-react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import toast from "react-hot-toast";
 import { useOracleStore } from "../../../store/useOracleStore";
 import {
   runBuildAcceptedPrices,
   runBuildListingPrices,
-  runScanWide,
   runScanSnipe,
+  runScanWide,
 } from "../utils/oracleActions";
 
 // ─── Keyframes injected once ──────────────────────────────────────────────────
@@ -52,12 +52,12 @@ const cm = (token: string, pct: number) =>
 // ─── Unified theme tokens (Solid Royal Blue & Sky Blue) ───────────────────────
 // Sourced from app design tokens: --so-primary (#2563eb) & --so-cyan (#38bdf8)
 const UNIFIED_ACCENT = {
-  idle:         "var(--so-text-muted)",
-  active:       "var(--so-cyan)",          // #38bdf8 - crisp high-contrast sky blue
-  border:       cm("--so-primary", 45),
-  borderActive: "var(--so-primary)",       // #2563eb - app primary royal blue
-  bg:           cm("--so-primary", 12),
-  glow:         cm("--so-primary", 35),
+  idle: "var(--so-text-muted)",
+  active: "var(--so-cyan)", // #38bdf8 - crisp high-contrast sky blue
+  border: cm("--so-primary", 45),
+  borderActive: "var(--so-primary)", // #2563eb - app primary royal blue
+  bg: cm("--so-primary", 12),
+  glow: cm("--so-primary", 35),
 };
 
 interface ActionMeta {
@@ -93,7 +93,9 @@ export const OracleQuickActions: React.FC<OracleQuickActionsProps> = ({
   which = DEFAULT_WHICH,
   onCalcListing,
 }) => {
-  const [busyActions, setBusyActions] = useState<Set<OracleQuickAction>>(new Set());
+  const [busyActions, setBusyActions] = useState<Set<OracleQuickAction>>(
+    new Set(),
+  );
   const [isSnipeActive, setIsSnipeActive] = useState<boolean>(false);
 
   // When mounting or receiving status updates, detect if Snipe auto-refresh is already active
@@ -127,7 +129,10 @@ export const OracleQuickActions: React.FC<OracleQuickActionsProps> = ({
     };
   }, []);
 
-  const isBusy = useCallback((k: OracleQuickAction) => busyActions.has(k), [busyActions]);
+  const isBusy = useCallback(
+    (k: OracleQuickAction) => busyActions.has(k),
+    [busyActions],
+  );
   const anyBusy = busyActions.size > 0;
 
   const withBusy = useCallback(
@@ -323,7 +328,9 @@ const ActionBtn: React.FC<{
         >
           <Loader2
             size={13}
-            style={{ animation: busy ? "oqa-spin 0.75s linear infinite" : "none" }}
+            style={{
+              animation: busy ? "oqa-spin 0.75s linear infinite" : "none",
+            }}
           />
         </span>
       )}

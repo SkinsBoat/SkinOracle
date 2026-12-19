@@ -1,13 +1,22 @@
-import React, { useState, useEffect } from "react";
-import toast from "react-hot-toast";
-import { confirmModal } from "../../../store/useConfirmStore";
-import { KeyRound, ShieldCheck, Lock, Zap, Save, Trash2, Globe, ShoppingBag } from "lucide-react";
 import {
-  skinSnipeLogo,
+  Globe,
+  KeyRound,
+  Lock,
+  Save,
+  ShieldCheck,
+  ShoppingBag,
+  Trash2,
+  Zap,
+} from "lucide-react";
+import React, { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import {
   cs2capLogo,
   csfloatLogo,
   dmarketLogo,
+  skinSnipeLogo,
 } from "../../../../../assets/images";
+import { confirmModal } from "../../../store/useConfirmStore";
 
 export const ApiKeysSection: React.FC = () => {
   const [keysStatus, setKeysStatus] = useState({
@@ -135,7 +144,8 @@ export const ApiKeysSection: React.FC = () => {
           API Keys & Exchange Integrations
         </h2>
         <p style={styles.sectionSubtitle}>
-          Manage local price provider feeds and marketplace credentials. All keys are encrypted natively on your machine.
+          Manage local price provider feeds and marketplace credentials. All
+          keys are encrypted natively on your machine.
         </p>
       </div>
 
@@ -149,8 +159,10 @@ export const ApiKeysSection: React.FC = () => {
               <span style={styles.securityBadge}>100% LOCAL & PRIVATE</span>
             </div>
             <div style={styles.securityBannerDesc}>
-              Your API keys and session tokens are stored exclusively on your device using native OS cryptographic storage (
-              <strong>macOS Keychain</strong>, <strong>Windows DPAPI</strong>, or <strong>Linux Secret Service</strong>).
+              Your API keys and session tokens are stored exclusively on your
+              device using native OS cryptographic storage (
+              <strong>macOS Keychain</strong>, <strong>Windows DPAPI</strong>,
+              or <strong>Linux Secret Service</strong>).
             </div>
           </div>
         </div>
@@ -159,19 +171,22 @@ export const ApiKeysSection: React.FC = () => {
           <div style={styles.securityFeatureItem}>
             <Lock size={13} style={{ color: "#38bdf8" }} />
             <span>
-              <strong>Zero Cloud Storage:</strong> Keys are never uploaded to our servers.
+              <strong>Zero Cloud Storage:</strong> Keys are never uploaded to
+              our servers.
             </span>
           </div>
           <div style={styles.securityFeatureItem}>
             <Zap size={13} style={{ color: "var(--so-primary)" }} />
             <span>
-              <strong>Direct Calls:</strong> Requests go straight from your desktop to CSFloat & Skinsnipe.
+              <strong>Direct Calls:</strong> Requests go straight from your
+              desktop to CSFloat & Skinsnipe.
             </span>
           </div>
           <div style={styles.securityFeatureItem}>
             <ShieldCheck size={13} style={{ color: "#6366f1" }} />
             <span>
-              <strong>Protected Binary:</strong> Production app code is hardened to prevent extraction.
+              <strong>Protected Binary:</strong> Production app code is hardened
+              to prevent extraction.
             </span>
           </div>
         </div>
@@ -197,20 +212,29 @@ export const ApiKeysSection: React.FC = () => {
                 <span>Skinsnipe API Key</span>
               </div>
               <span
-                style={keysStatus.hasSkinsnipeKey ? styles.badgeSuccess : styles.badgeWarning}
+                style={
+                  keysStatus.hasSkinsnipeKey
+                    ? styles.badgeSuccess
+                    : styles.badgeWarning
+                }
               >
                 {keysStatus.hasSkinsnipeKey ? "CONFIGURED" : "NOT SET"}
               </span>
             </div>
             <p style={styles.cardDesc}>
-              Used to query market pricing databases and cache live skin listings for Oracle evaluation.
+              Used to query market pricing databases and cache live skin
+              listings for Oracle evaluation.
             </p>
             <div style={styles.inputRow}>
               <input
                 type="password"
                 value={skinsnipeKey}
                 onChange={(e) => setSkinsnipeKey(e.target.value)}
-                placeholder={keysStatus.hasSkinsnipeKey ? "••••••••••••••••••••••••" : "sk-..."}
+                placeholder={
+                  keysStatus.hasSkinsnipeKey
+                    ? "••••••••••••••••••••••••"
+                    : "sk-..."
+                }
                 style={styles.keyInput}
                 autoComplete="off"
               />
@@ -250,20 +274,30 @@ export const ApiKeysSection: React.FC = () => {
                 <span style={styles.quantBadge}>PRO / QUANT STREAMING</span>
               </div>
               <span
-                style={keysStatus.hasCs2capKey ? styles.badgeSuccess : styles.badgeWarning}
+                style={
+                  keysStatus.hasCs2capKey
+                    ? styles.badgeSuccess
+                    : styles.badgeWarning
+                }
               >
                 {keysStatus.hasCs2capKey ? "CONFIGURED" : "NOT SET"}
               </span>
             </div>
             <p style={styles.cardDesc}>
-              Enables high-speed live NDJSON streaming of full CS2 market catalogs across 40+ providers (Buff163, C5, CSFloat, AvanMarket, etc.).
+              Enables high-speed live NDJSON streaming of full CS2 market
+              catalogs across 40+ providers (Buff163, C5, CSFloat, AvanMarket,
+              etc.).
             </p>
             <div style={styles.inputRow}>
               <input
                 type="password"
                 value={cs2capKey}
                 onChange={(e) => setCs2capKey(e.target.value)}
-                placeholder={keysStatus.hasCs2capKey ? "••••••••••••••••••••••••" : "sk_live_..."}
+                placeholder={
+                  keysStatus.hasCs2capKey
+                    ? "••••••••••••••••••••••••"
+                    : "sk_live_..."
+                }
                 style={styles.keyInput}
                 autoComplete="off"
               />
@@ -312,20 +346,29 @@ export const ApiKeysSection: React.FC = () => {
                 <span>CSFloat API Key</span>
               </div>
               <span
-                style={keysStatus.hasCsfloatKey ? styles.badgeSuccess : styles.badgeWarning}
+                style={
+                  keysStatus.hasCsfloatKey
+                    ? styles.badgeSuccess
+                    : styles.badgeWarning
+                }
               >
                 {keysStatus.hasCsfloatKey ? "CONFIGURED" : "NOT SET"}
               </span>
             </div>
             <p style={styles.cardDesc}>
-              Allows the CSFloat Workstation to fetch buy orders, execute single order updates, and run automated batch price adjustments.
+              Allows the CSFloat Workstation to fetch buy orders, execute single
+              order updates, and run automated batch price adjustments.
             </p>
             <div style={styles.inputRow}>
               <input
                 type="password"
                 value={csfloatKey}
                 onChange={(e) => setCsfloatKey(e.target.value)}
-                placeholder={keysStatus.hasCsfloatKey ? "••••••••••••••••••••••••" : "Your CSFloat API Key"}
+                placeholder={
+                  keysStatus.hasCsfloatKey
+                    ? "••••••••••••••••••••••••"
+                    : "Your CSFloat API Key"
+                }
                 style={styles.keyInput}
                 autoComplete="off"
               />
@@ -364,27 +407,41 @@ export const ApiKeysSection: React.FC = () => {
                 <span>DMarket API Keypair</span>
               </div>
               <span
-                style={keysStatus.hasDmarketKeys ? styles.badgeSuccess : styles.badgeWarning}
+                style={
+                  keysStatus.hasDmarketKeys
+                    ? styles.badgeSuccess
+                    : styles.badgeWarning
+                }
               >
                 {keysStatus.hasDmarketKeys ? "CONFIGURED" : "NOT SET"}
               </span>
             </div>
             <p style={styles.cardDesc}>
-              Allows the DMarket Workstation to query your personal inventory, manage buy targets, and execute trade orders via Ed25519 signatures.
+              Allows the DMarket Workstation to query your personal inventory,
+              manage buy targets, and execute trade orders via Ed25519
+              signatures.
             </p>
             <div style={styles.dmarketInputCol}>
               <input
                 type="password"
                 value={dmarketPublicKey}
                 onChange={(e) => setDmarketPublicKey(e.target.value)}
-                placeholder={keysStatus.hasDmarketKeys ? "•••••••••••••••••••••••• (Public Key)" : "DMarket Public Key (hex string)"}
+                placeholder={
+                  keysStatus.hasDmarketKeys
+                    ? "•••••••••••••••••••••••• (Public Key)"
+                    : "DMarket Public Key (hex string)"
+                }
                 style={styles.keyInput}
               />
               <input
                 type="password"
                 value={dmarketSecretKey}
                 onChange={(e) => setDmarketSecretKey(e.target.value)}
-                placeholder={keysStatus.hasDmarketKeys ? "•••••••••••••••••••••••• (Secret Key)" : "DMarket Secret / Private Key (hex string)"}
+                placeholder={
+                  keysStatus.hasDmarketKeys
+                    ? "•••••••••••••••••••••••• (Secret Key)"
+                    : "DMarket Secret / Private Key (hex string)"
+                }
                 style={styles.keyInput}
               />
               <div style={styles.dmarketActionRow}>
@@ -392,7 +449,11 @@ export const ApiKeysSection: React.FC = () => {
                   type="button"
                   style={styles.saveBtn}
                   onClick={() => saveKey("dmarket")}
-                  disabled={saving === "dmarket" || !dmarketPublicKey || !dmarketSecretKey}
+                  disabled={
+                    saving === "dmarket" ||
+                    !dmarketPublicKey ||
+                    !dmarketSecretKey
+                  }
                 >
                   <Save size={14} />
                   {saving === "dmarket" ? "Saving..." : "Save DMarket Keypair"}
@@ -405,7 +466,9 @@ export const ApiKeysSection: React.FC = () => {
                     disabled={saving === "revoke_dmarket"}
                   >
                     <Trash2 size={14} />
-                    {saving === "revoke_dmarket" ? "Removing..." : "Remove Keys"}
+                    {saving === "revoke_dmarket"
+                      ? "Removing..."
+                      : "Remove Keys"}
                   </button>
                 )}
               </div>

@@ -1,13 +1,13 @@
 import React, { useMemo, useState } from "react";
 import { OrderDriftDetails } from "../../components/CSFloatOrderCard";
+import { BuyOrdersGrid } from "./BuyOrdersGrid";
+import { BuyOrdersSelectionBar } from "./BuyOrdersSelectionBar";
 import {
   BuyOrderSortDir,
   BuyOrderSortKey,
   BuyOrderStatusFilter,
   BuyOrdersToolbar,
 } from "./BuyOrdersToolbar";
-import { BuyOrdersSelectionBar } from "./BuyOrdersSelectionBar";
-import { BuyOrdersGrid } from "./BuyOrdersGrid";
 
 export interface BuyOrdersTabProps {
   orders: any[];
@@ -77,8 +77,7 @@ export const BuyOrdersTab: React.FC<BuyOrdersTabProps> = ({
   userBalance,
 }) => {
   const [deleteUnmatched, setDeleteUnmatched] = useState(false);
-  const [statusFilter, setStatusFilter] =
-    useState<BuyOrderStatusFilter>("all");
+  const [statusFilter, setStatusFilter] = useState<BuyOrderStatusFilter>("all");
   const [sortKey, setSortKey] = useState<BuyOrderSortKey>("price");
   const [sortDir, setSortDir] = useState<BuyOrderSortDir>("desc");
 
@@ -92,8 +91,8 @@ export const BuyOrdersTab: React.FC<BuyOrdersTabProps> = ({
   const isOrderAdvanced = (o: any) =>
     Boolean(
       o?.hybrid_properties &&
-        typeof o.hybrid_properties === "object" &&
-        Object.keys(o.hybrid_properties).length > 0,
+      typeof o.hybrid_properties === "object" &&
+      Object.keys(o.hybrid_properties).length > 0,
     );
 
   const advancedOrders = useMemo(
@@ -173,12 +172,8 @@ export const BuyOrdersTab: React.FC<BuyOrdersTabProps> = ({
             (Number(b.qty) || Number(b.quantity) || 0);
           break;
         case "drift": {
-          const aDrift = Math.abs(
-            getOrderDriftDetails(a)?.driftPercent ?? 0,
-          );
-          const bDrift = Math.abs(
-            getOrderDriftDetails(b)?.driftPercent ?? 0,
-          );
+          const aDrift = Math.abs(getOrderDriftDetails(a)?.driftPercent ?? 0);
+          const bDrift = Math.abs(getOrderDriftDetails(b)?.driftPercent ?? 0);
           comparison = aDrift - bDrift;
           break;
         }
@@ -252,10 +247,7 @@ export const BuyOrdersTab: React.FC<BuyOrdersTabProps> = ({
 
   const handleDeselectAll = () => setSelectedItems({});
 
-  const toggleSelectionSet = (
-    targets: any[],
-    allSelected: boolean,
-  ) => {
+  const toggleSelectionSet = (targets: any[], allSelected: boolean) => {
     const next = { ...selectedItems };
     if (allSelected) {
       targets.forEach((o) => delete next[o.id]);

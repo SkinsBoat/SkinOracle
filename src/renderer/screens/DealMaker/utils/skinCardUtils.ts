@@ -25,11 +25,26 @@ export interface WearColors {
 export function getWearShort(wear?: string | null): string | null {
   if (!wear) return null;
   const upper = wear.trim().toUpperCase();
-  if (upper.includes('FACTORY NEW') || upper === 'FN') return 'FN';
-  if (upper.includes('MINIMAL WEAR') || upper === 'MW') return 'MW';
-  if (upper.includes('FIELD-TESTED') || upper.includes('FIELD TESTED') || upper === 'FT') return 'FT';
-  if (upper.includes('WELL-WORN') || upper.includes('WELL WORN') || upper === 'WW') return 'WW';
-  if (upper.includes('BATTLE-SCARRED') || upper.includes('BATTLE SCARRED') || upper === 'BS') return 'BS';
+  if (upper.includes("FACTORY NEW") || upper === "FN") return "FN";
+  if (upper.includes("MINIMAL WEAR") || upper === "MW") return "MW";
+  if (
+    upper.includes("FIELD-TESTED") ||
+    upper.includes("FIELD TESTED") ||
+    upper === "FT"
+  )
+    return "FT";
+  if (
+    upper.includes("WELL-WORN") ||
+    upper.includes("WELL WORN") ||
+    upper === "WW"
+  )
+    return "WW";
+  if (
+    upper.includes("BATTLE-SCARRED") ||
+    upper.includes("BATTLE SCARRED") ||
+    upper === "BS"
+  )
+    return "BS";
   return wear.trim();
 }
 
@@ -38,41 +53,41 @@ export function getWearShort(wear?: string | null): string | null {
  */
 export function getWearColors(wearCode?: string | null): WearColors {
   switch (wearCode) {
-    case 'FN':
+    case "FN":
       return {
-        bg: 'rgba(34, 197, 94, 0.14)',
-        text: '#4ade80',
-        border: 'rgba(34, 197, 94, 0.35)',
+        bg: "rgba(34, 197, 94, 0.14)",
+        text: "#4ade80",
+        border: "rgba(34, 197, 94, 0.35)",
       };
-    case 'MW':
+    case "MW":
       return {
-        bg: 'rgba(56, 189, 248, 0.14)',
-        text: '#38bdf8',
-        border: 'rgba(56, 189, 248, 0.35)',
+        bg: "rgba(56, 189, 248, 0.14)",
+        text: "#38bdf8",
+        border: "rgba(56, 189, 248, 0.35)",
       };
-    case 'FT':
+    case "FT":
       return {
-        bg: 'rgba(245, 158, 11, 0.14)',
-        text: '#fbbf24',
-        border: 'rgba(245, 158, 11, 0.35)',
+        bg: "rgba(245, 158, 11, 0.14)",
+        text: "#fbbf24",
+        border: "rgba(245, 158, 11, 0.35)",
       };
-    case 'WW':
+    case "WW":
       return {
-        bg: 'rgba(249, 115, 22, 0.14)',
-        text: '#fb923c',
-        border: 'rgba(249, 115, 22, 0.35)',
+        bg: "rgba(249, 115, 22, 0.14)",
+        text: "#fb923c",
+        border: "rgba(249, 115, 22, 0.35)",
       };
-    case 'BS':
+    case "BS":
       return {
-        bg: 'rgba(239, 68, 68, 0.14)',
-        text: '#f87171',
-        border: 'rgba(239, 68, 68, 0.35)',
+        bg: "rgba(239, 68, 68, 0.14)",
+        text: "#f87171",
+        border: "rgba(239, 68, 68, 0.35)",
       };
     default:
       return {
-        bg: 'rgba(148, 163, 184, 0.12)',
-        text: '#cbd5e1',
-        border: 'rgba(148, 163, 184, 0.25)',
+        bg: "rgba(148, 163, 184, 0.12)",
+        text: "#cbd5e1",
+        border: "rgba(148, 163, 184, 0.25)",
       };
   }
 }
@@ -84,24 +99,24 @@ export function parseSkinHashName(
   marketHashName: string,
   rawWear?: string | null,
 ): ParsedSkinName {
-  let name = (marketHashName || '').trim();
+  let name = (marketHashName || "").trim();
   let isStatTrak = false;
   let isSouvenir = false;
   let isKnifeOrGloves = false;
 
-  if (name.startsWith('StatTrak™ ')) {
+  if (name.startsWith("StatTrak™ ")) {
     isStatTrak = true;
-    name = name.slice('StatTrak™ '.length).trim();
+    name = name.slice("StatTrak™ ".length).trim();
   }
 
-  if (name.startsWith('Souvenir ')) {
+  if (name.startsWith("Souvenir ")) {
     isSouvenir = true;
-    name = name.slice('Souvenir '.length).trim();
+    name = name.slice("Souvenir ".length).trim();
   }
 
-  if (name.startsWith('★ ')) {
+  if (name.startsWith("★ ")) {
     isKnifeOrGloves = true;
-    name = name.slice('★ '.length).trim();
+    name = name.slice("★ ".length).trim();
   }
 
   let extractedWear = rawWear || null;
@@ -112,15 +127,15 @@ export function parseSkinHashName(
     if (!extractedWear) {
       extractedWear = wearMatch[1];
     }
-    name = name.replace(wearMatch[0], '').trim();
+    name = name.replace(wearMatch[0], "").trim();
   }
 
   const shortWear = getWearShort(extractedWear);
 
-  if (name.includes(' | ')) {
-    const parts = name.split(' | ');
+  if (name.includes(" | ")) {
+    const parts = name.split(" | ");
     const weapon = parts[0].trim();
-    const pattern = parts.slice(1).join(' | ').trim();
+    const pattern = parts.slice(1).join(" | ").trim();
     return {
       isStatTrak,
       isSouvenir,
@@ -137,7 +152,7 @@ export function parseSkinHashName(
     isSouvenir,
     isKnifeOrGloves,
     weapon: name,
-    pattern: '',
+    pattern: "",
     wear: extractedWear,
     shortWear,
   };

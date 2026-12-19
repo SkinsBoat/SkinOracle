@@ -1,13 +1,13 @@
-import React from "react";
 import { ExternalLink, Layers, Tag, X } from "lucide-react";
+import React from "react";
 import { getMarketDisplayName } from "../../shared/canonicalMarkets";
 import {
   buildSteamApisImageUrl,
   resolveItemImageUrl,
 } from "../../shared/utils/itemImageUrl";
 import { isSteamApisImage } from "../../shared/utils/urlSecurity";
-import { MarketBreakdownGrid } from "../screens/Oracle/components/step4/MarketBreakdownGrid";
 import type { MarketBreakdownListing } from "../screens/Oracle/components/step4/MarketBreakdownGrid";
+import { MarketBreakdownGrid } from "../screens/Oracle/components/step4/MarketBreakdownGrid";
 import { MarketLogo } from "./MarketLogo";
 import { Skeleton } from "./Skeleton";
 import { TrendDetailedChart } from "./TrendDetailedChart";
@@ -121,9 +121,7 @@ export const ItemPreviewModal: React.FC<ItemPreviewModalProps> = ({
   const cleanTitle = nameMatch?.[1] || item.name;
   const wear = nameMatch?.[2] || "";
 
-  const rawListings: any[] = Array.isArray(cacheItem?.l)
-    ? cacheItem.l
-    : [];
+  const rawListings: any[] = Array.isArray(cacheItem?.l) ? cacheItem.l : [];
 
   const marketListings: MarketBreakdownListing[] = rawListings
     .map((listing: any) => ({
@@ -140,8 +138,7 @@ export const ItemPreviewModal: React.FC<ItemPreviewModalProps> = ({
     .sort((a, b) => a.price - b.price);
 
   const validPrices = marketListings.map((listing) => listing.price);
-  const lowestPrice =
-    validPrices.length > 0 ? Math.min(...validPrices) : null;
+  const lowestPrice = validPrices.length > 0 ? Math.min(...validPrices) : null;
   const averagePrice =
     validPrices.length > 0
       ? validPrices.reduce((sum, price) => sum + price, 0) / validPrices.length
@@ -159,9 +156,7 @@ export const ItemPreviewModal: React.FC<ItemPreviewModalProps> = ({
   );
 
   const acceptedPrice =
-    item.acceptedPrice && item.acceptedPrice > 0
-      ? item.acceptedPrice
-      : null;
+    item.acceptedPrice && item.acceptedPrice > 0 ? item.acceptedPrice : null;
   const ceilingHeadroom =
     acceptedPrice !== null && lowestPrice !== null
       ? acceptedPrice - lowestPrice

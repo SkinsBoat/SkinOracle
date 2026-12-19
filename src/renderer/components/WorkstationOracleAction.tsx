@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
 import { Loader2, RotateCw, Zap } from "lucide-react";
-import { WorkstationDataStatusCards } from "./WorkstationDataStatusCards";
+import React, { useEffect, useState } from "react";
 import { OracleQuickActions } from "../screens/Oracle/components/OracleQuickActions";
+import { WorkstationDataStatusCards } from "./WorkstationDataStatusCards";
 
 export interface WorkstationOracleActionProps {
   meta: {
@@ -80,9 +80,7 @@ export const WorkstationOracleAction: React.FC<
         showCacheStatus={showCacheStatus}
       />
 
-      {which && which.length > 0 && (
-        <OracleQuickActions which={which} />
-      )}
+      {which && which.length > 0 && <OracleQuickActions which={which} />}
 
       {/* Unified Action Button */}
       <button

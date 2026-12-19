@@ -1,5 +1,5 @@
+import { Check, RefreshCw, Sliders, Tag } from "lucide-react";
 import React from "react";
-import { Sliders, RefreshCw, Check, Tag } from "lucide-react";
 import { BuildPreFilters } from "../../../../store/useOracleStore";
 
 interface PreFiltersPanelProps {
@@ -23,7 +23,8 @@ export const PreFiltersPanel: React.FC<PreFiltersPanelProps> = ({
     <div style={styles.panelContainer}>
       <div style={styles.headerRow}>
         <div style={styles.headerTitle}>
-          <Sliders size={16} style={styles.sliderIcon} /> Section 1: Pre-Evaluation Filters
+          <Sliders size={16} style={styles.sliderIcon} /> Section 1:
+          Pre-Evaluation Filters
         </div>
 
         <div style={styles.headerRight}>
@@ -92,9 +93,7 @@ export const PreFiltersPanel: React.FC<PreFiltersPanelProps> = ({
             <div style={getExclusionTitleStyle(preFilters.excludeStatTrak)}>
               Exclude StatTrak™ Items
             </div>
-            <div style={styles.exclusionDesc}>
-              Removes kill-tracker weapons
-            </div>
+            <div style={styles.exclusionDesc}>Removes kill-tracker weapons</div>
           </div>
         </div>
 
@@ -117,9 +116,7 @@ export const PreFiltersPanel: React.FC<PreFiltersPanelProps> = ({
             <div style={getExclusionTitleStyle(preFilters.excludeStickers)}>
               Exclude Stickers
             </div>
-            <div style={styles.exclusionDesc}>
-              Removes standalone stickers
-            </div>
+            <div style={styles.exclusionDesc}>Removes standalone stickers</div>
           </div>
         </div>
 
@@ -183,9 +180,7 @@ export const PreFiltersPanel: React.FC<PreFiltersPanelProps> = ({
 
         {/* Compact Inline Price Filters */}
         <div>
-          <div style={styles.priceSectionTitle}>
-            Price Range ($):
-          </div>
+          <div style={styles.priceSectionTitle}>Price Range ($):</div>
           <div style={styles.priceInputsRow}>
             <input
               type="number"
@@ -203,9 +198,7 @@ export const PreFiltersPanel: React.FC<PreFiltersPanelProps> = ({
               }}
               style={styles.priceInput}
             />
-            <span style={styles.priceSeparator}>
-              —
-            </span>
+            <span style={styles.priceSeparator}>—</span>
             <input
               type="number"
               min="0"
@@ -431,4 +424,3 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: "12px",
   },
 };
-

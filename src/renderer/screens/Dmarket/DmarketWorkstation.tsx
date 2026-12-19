@@ -1,9 +1,7 @@
-import React, { useState, useEffect, useRef } from "react";
+import { Tag, Target, Zap } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
-import { Target, Zap, Tag } from "lucide-react";
-import {
-  DmarketTargetItem,
-} from "../../../shared/types";
+import { DmarketTargetItem } from "../../../shared/types";
 import {
   getPersistedThreshold,
   setPersistedThreshold,
@@ -12,25 +10,25 @@ import {
 import { useLayoutStore } from "../../store/useLayoutStore";
 import { useTrendStore } from "../../store/useTrendStore";
 import {
-  TargetAnalysis,
-  MARKET_NAME_MAP,
   getHumanMarketName,
-  getWearShortcut,
-  getTradeTitle,
   getItemListingPriceWithMap,
-  getTradePrice,
   getTradeAmount,
   getTradeDate,
+  getTradePrice,
+  getTradeTitle,
+  getWearShortcut,
+  MARKET_NAME_MAP,
+  TargetAnalysis,
 } from "./dmarket-utils";
 
-import { DmarketHeader } from "./components/DmarketHeader";
-import { TargetTab } from "./tabs/TargetTab/TargetTab";
-import { SoCloseTab } from "./tabs/SoCloseTab/SoCloseTab";
-import { ListingsTab } from "./tabs/ListingsTab/ListingsTab";
-import { ItemLookupModal } from "./modals/ItemLookupModal";
-import { EditTargetModal } from "./modals/EditTargetModal";
-import { handleDmarketReferenceLink } from "../../utils/marketUrls";
 import { WorkstationOracleAction } from "../../components/WorkstationOracleAction";
+import { handleDmarketReferenceLink } from "../../utils/marketUrls";
+import { DmarketHeader } from "./components/DmarketHeader";
+import { EditTargetModal } from "./modals/EditTargetModal";
+import { ItemLookupModal } from "./modals/ItemLookupModal";
+import { ListingsTab } from "./tabs/ListingsTab/ListingsTab";
+import { SoCloseTab } from "./tabs/SoCloseTab/SoCloseTab";
+import { TargetTab } from "./tabs/TargetTab/TargetTab";
 
 // Re-export utility functions for unit tests & backward compatibility
 export {
@@ -77,9 +75,9 @@ export default function DmarketWorkstation() {
   const listingsLoadOracleRef = useRef<(() => Promise<void>) | null>(null);
 
   // Main Tab Navigation ('target' | 'soclose' | 'gap' | 'listings')
-  const [mainTab, setMainTab] = useState<
-    "target" | "soclose" | "listings"
-  >("target");
+  const [mainTab, setMainTab] = useState<"target" | "soclose" | "listings">(
+    "target",
+  );
 
   // Drift Action Threshold (default 2% difference, persisted across app restarts)
   const [driftThresholdPercent, setDriftThresholdPercent] = useState<number>(
@@ -205,8 +203,9 @@ export default function DmarketWorkstation() {
     // Fast initial check for in-memory Oracle prices (zero network fetch)
     const checkInitialOracleMeta = async () => {
       try {
-        const acceptedRes: any =
-          await (window.electronAPI.oracle as any).getAcceptedPrices();
+        const acceptedRes: any = await (
+          window.electronAPI.oracle as any
+        ).getAcceptedPrices();
         if (acceptedRes && acceptedRes.itemCount > 0) {
           setAcceptedPricesMeta({
             itemCount: acceptedRes.itemCount,
@@ -214,7 +213,10 @@ export default function DmarketWorkstation() {
           });
         }
       } catch (err) {
-        console.warn("[DMarket Workstation] Initial accepted prices check:", err);
+        console.warn(
+          "[DMarket Workstation] Initial accepted prices check:",
+          err,
+        );
       }
       try {
         const listingRes = await window.electronAPI.oracle.getListingPrices();
@@ -225,7 +227,10 @@ export default function DmarketWorkstation() {
           });
         }
       } catch (err) {
-        console.warn("[DMarket Workstation] Initial listing prices check:", err);
+        console.warn(
+          "[DMarket Workstation] Initial listing prices check:",
+          err,
+        );
       }
     };
     checkInitialOracleMeta();
@@ -261,8 +266,9 @@ export default function DmarketWorkstation() {
           await targetLoadOracleRef.current();
         } else {
           const toastId = toast.loading("Matching Oracle accepted prices...");
-          const result: any =
-            await (window.electronAPI.oracle as any).getAcceptedPrices();
+          const result: any = await (
+            window.electronAPI.oracle as any
+          ).getAcceptedPrices();
           if (!result || result.itemCount === 0) {
             toast.error(
               "No accepted prices found in memory. Please calculate accepted prices in Oracle Dashboard first.",
@@ -275,8 +281,9 @@ export default function DmarketWorkstation() {
             );
           }
         }
-        const acceptedRes: any =
-          await (window.electronAPI.oracle as any).getAcceptedPrices();
+        const acceptedRes: any = await (
+          window.electronAPI.oracle as any
+        ).getAcceptedPrices();
         if (acceptedRes && acceptedRes.itemCount > 0) {
           setAcceptedPricesMeta({
             itemCount: acceptedRes.itemCount,
@@ -353,16 +360,16 @@ export default function DmarketWorkstation() {
         prev.map((t) =>
           t.targetId === target.targetId
             ? {
-              ...t,
-              targetId: newTargetId,
-              amount: String(newAmount || 1),
-              priceCents: updatedPriceCents,
-              updatedAt: nowIso,
-              updatedAtMs: nowMs,
-              isHoldActive: true,
-              holdExpiresAt: nowMs + 660 * 1000,
-              holdRemainingSeconds: 660,
-            }
+                ...t,
+                targetId: newTargetId,
+                amount: String(newAmount || 1),
+                priceCents: updatedPriceCents,
+                updatedAt: nowIso,
+                updatedAtMs: nowMs,
+                isHoldActive: true,
+                holdExpiresAt: nowMs + 660 * 1000,
+                holdRemainingSeconds: 660,
+              }
             : t,
         ),
       );
@@ -423,9 +430,13 @@ export default function DmarketWorkstation() {
 
         <div style={styles.tabsRightGroup}>
           <WorkstationOracleAction
-            meta={mainTab === "listings" ? listingPricesMeta : acceptedPricesMeta}
+            meta={
+              mainTab === "listings" ? listingPricesMeta : acceptedPricesMeta
+            }
             datasetKind={mainTab === "listings" ? "listing" : "accepted"}
-            loading={mainTab === "listings" ? loadingListingPrices : loadingPrices}
+            loading={
+              mainTab === "listings" ? loadingListingPrices : loadingPrices
+            }
             onLoad={handleLoadOracle}
             which={["wide", "calc", "snipe", "calcListing"]}
           />

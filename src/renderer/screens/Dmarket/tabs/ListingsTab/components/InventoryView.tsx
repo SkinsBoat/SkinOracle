@@ -1,5 +1,5 @@
+import { Loader2, Package, RefreshCw } from "lucide-react";
 import React from "react";
-import { Package, Loader2, RefreshCw } from "lucide-react";
 import {
   DmarketInventoryItem,
   ListingPriceInfo,
@@ -108,9 +108,9 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                   lineHeight: "1.4",
                 }}
               >
-                No unlisted items currently cached by DMarket. If you
-                recently traded or bought items on Steam, trigger a Steam
-                Re-sync so DMarket can index them.
+                No unlisted items currently cached by DMarket. If you recently
+                traded or bought items on Steam, trigger a Steam Re-sync so
+                DMarket can index them.
               </div>
               <div
                 style={{
@@ -178,7 +178,11 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               isSelected={!!selectedInventory[item.assetId]}
               isProcessing={listingProcessingId === item.assetId}
               isDepositing={depositingAssetId === item.assetId}
-              cooldown={getItemCooldown ? getItemCooldown(item.assetId || item.id) : null}
+              cooldown={
+                getItemCooldown
+                  ? getItemCooldown(item.assetId || item.id)
+                  : null
+              }
               onToggleSelect={onToggleSelect}
               onOpenMarket={onOpenMarket}
               onOpenLookupModal={onOpenLookupModal}

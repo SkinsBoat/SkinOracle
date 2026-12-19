@@ -1,5 +1,5 @@
+import { Calculator, Check, Database, Lock, Search, Tag } from "lucide-react";
 import React from "react";
-import { Check, Database, Calculator, Tag, Search, Lock } from "lucide-react";
 
 export interface OracleStepperProps {
   cacheCount: number;
@@ -159,9 +159,7 @@ const getStepStyle = (
   padding: "8px 10px",
   borderRadius: "var(--so-radius-sm)",
   border: `1px solid ${
-    complete && !locked
-      ? "rgba(56, 189, 248, 0.35)"
-      : "var(--so-border-subtle)"
+    complete && !locked ? "rgba(56, 189, 248, 0.35)" : "var(--so-border-subtle)"
   }`,
   backgroundColor:
     complete && !locked ? "rgba(56, 189, 248, 0.08)" : "transparent",
@@ -187,9 +185,7 @@ const getStepIndexStyle = (
   justifyContent: "center",
   flexShrink: 0,
   border: `1px solid ${
-    complete && !locked
-      ? "rgba(56, 189, 248, 0.5)"
-      : "var(--so-border-2)"
+    complete && !locked ? "rgba(56, 189, 248, 0.5)" : "var(--so-border-2)"
   }`,
   backgroundColor:
     complete && !locked ? "rgba(56, 189, 248, 0.15)" : "var(--so-surface-3)",

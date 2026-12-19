@@ -1,5 +1,5 @@
+import { AlertTriangle, Loader2, Lock, RotateCw, Zap } from "lucide-react";
 import React from "react";
-import { Zap, RotateCw, Loader2, AlertTriangle, Lock } from "lucide-react";
 import { formatTimeAgo, TrendHealthStatus } from "../../utils/oracleUtils";
 
 interface CostLedgerSummaryProps {
@@ -53,10 +53,7 @@ export const CostLedgerSummary: React.FC<CostLedgerSummaryProps> = ({
     <div style={getContainerStyle(isNexus)}>
       <div style={styles.contentWrapper}>
         <div style={styles.titleRow}>
-          <Zap
-            size={16}
-            style={getTitleZapIconStyle(isNexus)}
-          />
+          <Zap size={16} style={getTitleZapIconStyle(isNexus)} />
           Calculate Accepted Prices (Buy Ceilings) (
           {isNexus ? "Nexus Pro Dynamic" : "Standard Baseline"})
         </div>
@@ -97,9 +94,7 @@ export const CostLedgerSummary: React.FC<CostLedgerSummaryProps> = ({
           <div style={styles.costPillDivider} />
           <div style={styles.costPillValue}>
             {formattedCost}
-            <span style={styles.unitCostText}>
-              ({activeUnitCost}¢ / item)
-            </span>
+            <span style={styles.unitCostText}>({activeUnitCost}¢ / item)</span>
           </div>
         </div>
       )}
@@ -124,10 +119,15 @@ export const CostLedgerSummary: React.FC<CostLedgerSummaryProps> = ({
           evaluatedSummary.batchProgress && (
             <>
               <div
-                style={getProgressBarFillStyle(evaluatedSummary.batchProgress.percent)}
+                style={getProgressBarFillStyle(
+                  evaluatedSummary.batchProgress.percent,
+                )}
               />
               <div
-                style={getProgressBarTrackStyle(evaluatedSummary.batchProgress.percent, isNexus)}
+                style={getProgressBarTrackStyle(
+                  evaluatedSummary.batchProgress.percent,
+                  isNexus,
+                )}
               />
             </>
           )}
@@ -267,7 +267,10 @@ function getProgressBarFillStyle(percent: number): React.CSSProperties {
   };
 }
 
-function getProgressBarTrackStyle(percent: number, isNexus: boolean): React.CSSProperties {
+function getProgressBarTrackStyle(
+  percent: number,
+  isNexus: boolean,
+): React.CSSProperties {
   return {
     position: "absolute",
     left: 0,

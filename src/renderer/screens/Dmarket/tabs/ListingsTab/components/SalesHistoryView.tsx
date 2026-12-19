@@ -1,5 +1,5 @@
+import { History, Loader2, RotateCw } from "lucide-react";
 import React from "react";
-import { History, RotateCw, Loader2 } from "lucide-react";
 import { buildSteamApisImageUrl } from "../../../../../../shared/utils/itemImageUrl";
 
 export interface SalesHistoryViewProps {
@@ -99,11 +99,15 @@ export const SalesHistoryView: React.FC<SalesHistoryViewProps> = ({
                 <th style={{ padding: "10px 14px", textAlign: "right" }}>
                   Sold Price
                 </th>
-                <th style={{ padding: "10px 14px", textAlign: "right" }}>Fee</th>
+                <th style={{ padding: "10px 14px", textAlign: "right" }}>
+                  Fee
+                </th>
                 <th style={{ padding: "10px 14px", textAlign: "center" }}>
                   Status
                 </th>
-                <th style={{ padding: "10px 14px", textAlign: "right" }}>Date</th>
+                <th style={{ padding: "10px 14px", textAlign: "right" }}>
+                  Date
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -131,7 +135,9 @@ export const SalesHistoryView: React.FC<SalesHistoryViewProps> = ({
                       }}
                     >
                       <img
-                        src={trade.imageUrl || buildSteamApisImageUrl(trade.title)}
+                        src={
+                          trade.imageUrl || buildSteamApisImageUrl(trade.title)
+                        }
                         alt={trade.title}
                         style={{
                           width: "32px",
@@ -176,9 +182,7 @@ export const SalesHistoryView: React.FC<SalesHistoryViewProps> = ({
                     >
                       {trade.feeFormatted || "—"}
                     </td>
-                    <td
-                      style={{ padding: "10px 14px", textAlign: "center" }}
-                    >
+                    <td style={{ padding: "10px 14px", textAlign: "center" }}>
                       <span
                         style={{
                           fontSize: "10px",

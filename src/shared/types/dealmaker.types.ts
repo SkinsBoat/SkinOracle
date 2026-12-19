@@ -24,12 +24,12 @@ export const AUCTION_CONSTANTS = {
 } as const;
 
 export type DealMakerStatus =
-  | 'ACTIVE'
-  | 'PENDING_LINK'
-  | 'LISTING_POSTED'
-  | 'COMPLETED'
-  | 'EXPIRED'
-  | 'CANCELLED';
+  | "ACTIVE"
+  | "PENDING_LINK"
+  | "LISTING_POSTED"
+  | "COMPLETED"
+  | "EXPIRED"
+  | "CANCELLED";
 
 export type AuctionStatus = DealMakerStatus;
 

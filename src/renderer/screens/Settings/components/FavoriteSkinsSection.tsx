@@ -1,20 +1,19 @@
-import React from "react";
 import {
-  Star,
-  Clipboard,
-  Trash2,
-  Download,
-  Upload,
-  Search,
-  X,
   AlertTriangle,
+  Clipboard,
+  Download,
   Plus,
-  Info,
+  Search,
   Sliders,
+  Star,
+  Trash2,
+  Upload,
+  X,
 } from "lucide-react";
-import { useOracleStore } from "../../../store/useOracleStore";
-import { confirmModal } from "../../../store/useConfirmStore";
+import React from "react";
 import toast from "react-hot-toast";
+import { confirmModal } from "../../../store/useConfirmStore";
+import { useOracleStore } from "../../../store/useOracleStore";
 
 // Dark-theme safe accent colors for favorite highlight
 export const COLOR_PRESETS: { label: string; value: string }[] = [
@@ -25,8 +24,14 @@ export const COLOR_PRESETS: { label: string; value: string }[] = [
 ];
 
 export const FavoriteSkinsSection: React.FC = () => {
-  const { favoriteSkins, favoriteSkin, unfavoriteSkin, clearFavoriteSkins, favoriteColor, setFavoriteColor } =
-    useOracleStore();
+  const {
+    favoriteSkins,
+    favoriteSkin,
+    unfavoriteSkin,
+    clearFavoriteSkins,
+    favoriteColor,
+    setFavoriteColor,
+  } = useOracleStore();
 
   const [inputValue, setInputValue] = React.useState("");
   const [searchQuery, setSearchQuery] = React.useState("");
@@ -62,7 +67,9 @@ export const FavoriteSkinsSection: React.FC = () => {
         toast("Clipboard is empty", { icon: "📋" });
       }
     } catch (err: any) {
-      toast.error("Failed to read clipboard: " + (err?.message || "Permission denied"));
+      toast.error(
+        "Failed to read clipboard: " + (err?.message || "Permission denied"),
+      );
     }
   };
 
@@ -160,9 +167,9 @@ export const FavoriteSkinsSection: React.FC = () => {
           <h2 style={styles.title}>Favorite Skins</h2>
           <p style={styles.subtitle}>
             Your personal watchlist of skins to track across scans. Each entry
-            is stored as the full hash name including wear condition (e.g.
-            "AWP | Atheris (Factory New)"), so a favorite matches exactly one
-            wear variant. Accessible from anywhere in the app via the store.
+            is stored as the full hash name including wear condition (e.g. "AWP
+            | Atheris (Factory New)"), so a favorite matches exactly one wear
+            variant. Accessible from anywhere in the app via the store.
           </p>
         </div>
       </div>
@@ -198,7 +205,9 @@ export const FavoriteSkinsSection: React.FC = () => {
           <button
             type="button"
             onClick={handleAdd}
-            disabled={!inputValue.trim() || favoriteSkins.includes(inputValue.trim())}
+            disabled={
+              !inputValue.trim() || favoriteSkins.includes(inputValue.trim())
+            }
             style={getAddBtnStyle()}
           >
             <Star size={13} />
@@ -209,8 +218,8 @@ export const FavoriteSkinsSection: React.FC = () => {
         <p style={styles.inputHelp}>
           Store the full hash name including wear (e.g.
           <code style={styles.code}>AWP | Atheris (Factory New)</code>). Wear
-          and StatTrak™ / Souvenir prefixes are kept as-is so each entry
-          matches exactly one variant.
+          and StatTrak™ / Souvenir prefixes are kept as-is so each entry matches
+          exactly one variant.
         </p>
       </div>
 
@@ -230,7 +239,10 @@ export const FavoriteSkinsSection: React.FC = () => {
               key={preset.label}
               type="button"
               onClick={() => setFavoriteColor(preset.value)}
-              style={getColorChipStyle(preset.value, favoriteColor === preset.value)}
+              style={getColorChipStyle(
+                preset.value,
+                favoriteColor === preset.value,
+              )}
               title={preset.label}
             />
           ))}
@@ -310,7 +322,10 @@ export const FavoriteSkinsSection: React.FC = () => {
         <div style={styles.errorBanner}>
           <AlertTriangle size={14} style={{ flexShrink: 0 }} />
           <span style={{ flex: 1 }}>{importError}</span>
-          <button onClick={() => setImportError(null)} style={styles.errorClose}>
+          <button
+            onClick={() => setImportError(null)}
+            style={styles.errorClose}
+          >
             <X size={12} />
           </button>
         </div>
@@ -331,7 +346,10 @@ export const FavoriteSkinsSection: React.FC = () => {
               spellCheck={false}
             />
             {searchQuery && (
-              <button onClick={() => setSearchQuery("")} style={styles.clearSearchBtn}>
+              <button
+                onClick={() => setSearchQuery("")}
+                style={styles.clearSearchBtn}
+              >
                 <X size={12} />
               </button>
             )}
@@ -447,14 +465,15 @@ function getClearBtnStyle(disabled: boolean): React.CSSProperties {
   };
 }
 
-function getColorChipStyle(color: string, active: boolean): React.CSSProperties {
+function getColorChipStyle(
+  color: string,
+  active: boolean,
+): React.CSSProperties {
   return {
     width: "26px",
     height: "26px",
     borderRadius: "50%",
-    border: active
-      ? "2px solid #ffffff"
-      : "1px solid var(--so-border-medium)",
+    border: active ? "2px solid #ffffff" : "1px solid var(--so-border-medium)",
     backgroundColor: color,
     cursor: "pointer",
     flexShrink: 0,

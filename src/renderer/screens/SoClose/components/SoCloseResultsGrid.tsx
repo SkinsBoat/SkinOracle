@@ -1,9 +1,9 @@
-import React from "react";
-import { SoCloseResultItem } from "../../../../shared/types";
-import { getMarketDisplayName } from "../../../../shared/canonicalMarkets";
 import { Lock } from "lucide-react";
-import { SoCloseResultRow } from "./SoCloseResultRow";
+import React from "react";
+import { getMarketDisplayName } from "../../../../shared/canonicalMarkets";
+import { SoCloseResultItem } from "../../../../shared/types";
 import { SoCloseEmptyState } from "./SoCloseEmptyState";
+import { SoCloseResultRow } from "./SoCloseResultRow";
 
 export interface SoCloseResultsGridProps {
   results: SoCloseResultItem[];
@@ -88,10 +88,7 @@ export const SoCloseResultsGrid: React.FC<SoCloseResultsGridProps> = ({
               <div style={styles.lockedHeaderLeft}>
                 <Lock size={13} style={styles.lockedHeaderIcon} />
                 <span style={styles.lockedHeaderTitle}>Locked</span>
-                <span
-                  className="tabular-nums"
-                  style={styles.lockedCountBadge}
-                >
+                <span className="tabular-nums" style={styles.lockedCountBadge}>
                   {lockedResultItems.length} / {results.length}
                 </span>
               </div>
@@ -122,9 +119,7 @@ export const SoCloseResultsGrid: React.FC<SoCloseResultsGridProps> = ({
                     <span style={styles.lockedMarketName}>
                       {getMarketDisplayName(marketId)}
                     </span>
-                    <span style={styles.lockedMarketCount}>
-                      {items.length}
-                    </span>
+                    <span style={styles.lockedMarketCount}>{items.length}</span>
                     <span
                       className="tabular-nums"
                       style={styles.lockedMarketTotal}

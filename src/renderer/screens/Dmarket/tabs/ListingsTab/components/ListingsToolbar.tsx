@@ -1,19 +1,19 @@
+import {
+  Bot,
+  HelpCircle,
+  History,
+  Loader2,
+  Package,
+  RefreshCw,
+  RotateCw,
+  Search,
+  Tag,
+  X,
+} from "lucide-react";
 import React from "react";
 import {
-  Tag,
-  Package,
-  History,
-  RotateCw,
-  RefreshCw,
-  Search,
-  X,
-  HelpCircle,
-  Bot,
-  Loader2,
-} from "lucide-react";
-import {
-  DmarketOfferItem,
   DmarketInventoryItem,
+  DmarketOfferItem,
 } from "../../../../../../shared/types";
 import { steamLogo } from "../../../../../utils/marketLogos";
 
@@ -38,8 +38,11 @@ export interface ListingsToolbarProps {
   setInventoryMarketFilter: (filter: "all" | "dmarket" | "steam") => void;
   dmarketInventoryCount: number;
   steamInventoryCount: number;
-  listingFilterAction: "all" | "action_required" | "overpriced" | "underpriced" | "safe";
-  setListingFilterAction: (action: "all" | "action_required" | "overpriced" | "underpriced" | "safe") => void;
+  listingFilterAction:
+    "all" | "action_required" | "overpriced" | "underpriced" | "safe";
+  setListingFilterAction: (
+    action: "all" | "action_required" | "overpriced" | "underpriced" | "safe",
+  ) => void;
   matchedListingCount: number;
   actionReqListingCount: number;
   overpricedListingCount: number;
@@ -456,7 +459,11 @@ export const ListingsToolbar: React.FC<ListingsToolbarProps> = ({
                 <img
                   src={steamLogo}
                   alt="Steam"
-                  style={{ width: "11px", height: "11px", objectFit: "contain" }}
+                  style={{
+                    width: "11px",
+                    height: "11px",
+                    objectFit: "contain",
+                  }}
                 />
                 <span>P2P ({p2pCount})</span>
               </button>
@@ -580,7 +587,11 @@ export const ListingsToolbar: React.FC<ListingsToolbarProps> = ({
                 <img
                   src={steamLogo}
                   alt="Steam"
-                  style={{ width: "11px", height: "11px", objectFit: "contain" }}
+                  style={{
+                    width: "11px",
+                    height: "11px",
+                    objectFit: "contain",
+                  }}
                 />
                 <span>In Steam (P2P) ({steamInventoryCount})</span>
               </button>
@@ -600,7 +611,12 @@ export const ListingsToolbar: React.FC<ListingsToolbarProps> = ({
               <button
                 onClick={() => setListingFilterAction("all")}
                 className={`btn ${listingFilterAction === "all" ? "btn-primary" : "btn-outline"} btn-sm`}
-                style={{ height: "30px", fontSize: "11px", padding: "0 10px", fontWeight: 700 }}
+                style={{
+                  height: "30px",
+                  fontSize: "11px",
+                  padding: "0 10px",
+                  fontWeight: 700,
+                }}
               >
                 All Status
               </button>
@@ -665,7 +681,12 @@ export const ListingsToolbar: React.FC<ListingsToolbarProps> = ({
                 <button
                   onClick={() => setListingFilterAction("safe")}
                   className={`btn ${listingFilterAction === "safe" ? "btn-success" : "btn-outline"} btn-sm`}
-                  style={{ height: "30px", fontSize: "11px", padding: "0 10px", fontWeight: 700 }}
+                  style={{
+                    height: "30px",
+                    fontSize: "11px",
+                    padding: "0 10px",
+                    fontWeight: 700,
+                  }}
                 >
                   Safe ({safeListingCount})
                 </button>
@@ -678,7 +699,12 @@ export const ListingsToolbar: React.FC<ListingsToolbarProps> = ({
             <button
               onClick={onClearSelectedOffers}
               className="btn btn-outline btn-sm"
-              style={{ height: "30px", fontSize: "11px", padding: "0 10px", fontWeight: 700 }}
+              style={{
+                height: "30px",
+                fontSize: "11px",
+                padding: "0 10px",
+                fontWeight: 700,
+              }}
             >
               Clear Selection ({selectedOfferCount})
             </button>
@@ -688,7 +714,12 @@ export const ListingsToolbar: React.FC<ListingsToolbarProps> = ({
             <button
               onClick={onClearSelectedInventory}
               className="btn btn-outline btn-sm"
-              style={{ height: "30px", fontSize: "11px", padding: "0 10px", fontWeight: 700 }}
+              style={{
+                height: "30px",
+                fontSize: "11px",
+                padding: "0 10px",
+                fontWeight: 700,
+              }}
             >
               Clear Selection ({selectedInventoryCount})
             </button>
@@ -740,7 +771,10 @@ export const ListingsToolbar: React.FC<ListingsToolbarProps> = ({
             minWidth: "220px",
           }}
         >
-          <Search size={14} style={{ color: "var(--so-text-muted)", flexShrink: 0 }} />
+          <Search
+            size={14}
+            style={{ color: "var(--so-text-muted)", flexShrink: 0 }}
+          />
           <input
             type="text"
             placeholder="Search skins by name..."

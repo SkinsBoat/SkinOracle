@@ -1,1 +1,1 @@
-export * from './dealmaker.ipc';
+export * from "./dealmaker.ipc";

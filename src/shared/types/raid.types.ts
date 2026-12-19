@@ -14,11 +14,7 @@
 
 /** Marketplaces RAID recognizes as seller storefront sources. */
 export type RaidMarketplaceId =
-  | "skinport"
-  | "csfloat"
-  | "dmarket"
-  | "csmoney"
-  | "steam";
+  "skinport" | "csfloat" | "dmarket" | "csmoney" | "steam";
 
 export interface RaidProviderInfo {
   id: RaidMarketplaceId;
@@ -109,10 +105,7 @@ export interface RaidStockItem {
 }
 
 export type RaidAuditStatus =
-  | "raid"
-  | "over-ceiling"
-  | "inventory"
-  | "no-ceiling";
+  "raid" | "over-ceiling" | "inventory" | "no-ceiling";
 
 export interface RaidAuditRow {
   item: RaidStockItem;
@@ -162,7 +155,7 @@ export interface RaidFilters {
 export const DEFAULT_RAID_FILTERS: RaidFilters = {
   onlyRaids: false,
   onlyCeiling: true,
-  searchQuery: '',
+  searchQuery: "",
 };
 
 /** A saved seller for quick re-scanning. Non-secret, device-local. */

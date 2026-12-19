@@ -1,21 +1,21 @@
-import React from "react";
 import {
-  Tag,
-  RotateCw,
-  Lock,
+  CheckSquare,
+  Edit3,
   Globe,
   Loader2,
-  CheckSquare,
-  Square,
-  X,
+  Lock,
   PlusCircle,
-  Edit3,
+  RotateCw,
+  Square,
+  Tag,
   Trash2,
+  X,
 } from "lucide-react";
+import React from "react";
 import {
+  CsFloatInventoryItem,
   CSFloatListingCard,
   ListingAnalysis,
-  CsFloatInventoryItem,
 } from "../components/CSFloatListingCard";
 
 interface ListingsTabProps {
@@ -84,8 +84,12 @@ export const ListingsTab: React.FC<ListingsTabProps> = ({
   const selectedListingCount =
     Object.values(selectedListingItems).filter(Boolean).length;
   const soldCount = inventory.filter((i) => i.is_sold).length;
-  const listedCount = inventory.filter((i) => !!i.listing_id && !i.is_sold).length;
-  const unlistedCount = inventory.filter((i) => !i.listing_id && !i.is_sold).length;
+  const listedCount = inventory.filter(
+    (i) => !!i.listing_id && !i.is_sold,
+  ).length;
+  const unlistedCount = inventory.filter(
+    (i) => !i.listing_id && !i.is_sold,
+  ).length;
   const overpricedCount = inventory.filter(
     (i) => !i.is_sold && listingAnalysis[i.asset_id]?.isOverpriced,
   ).length;
@@ -165,21 +169,15 @@ export const ListingsTab: React.FC<ListingsTabProps> = ({
             <div style={styles.statsRow}>
               <span style={styles.statLabelMuted}>
                 Items:{" "}
-                <strong style={styles.statPrimary}>
-                  {inventory.length}
-                </strong>
+                <strong style={styles.statPrimary}>{inventory.length}</strong>
               </span>
               <span style={styles.statLabelMuted}>
                 Listed:{" "}
-                <strong style={styles.statSuccess}>
-                  {listedCount}
-                </strong>
+                <strong style={styles.statSuccess}>{listedCount}</strong>
               </span>
               <span style={styles.statLabelMuted}>
                 Unlisted:{" "}
-                <strong style={styles.statCyan}>
-                  {unlistedCount}
-                </strong>
+                <strong style={styles.statCyan}>{unlistedCount}</strong>
               </span>
               {soldCount > 0 && (
                 <span style={styles.statSold}>
@@ -379,9 +377,7 @@ export const ListingsTab: React.FC<ListingsTabProps> = ({
             ) : (
               <div>
                 <Tag size={32} style={styles.emptyIcon} />
-                <div style={styles.emptyTitle}>
-                  No inventory items loaded
-                </div>
+                <div style={styles.emptyTitle}>No inventory items loaded</div>
                 <div style={styles.emptySubtitle}>
                   Click "Sync Inventory" above to sync your items from CSFloat
                 </div>
@@ -432,13 +428,13 @@ export const ListingsTab: React.FC<ListingsTabProps> = ({
 
 // ── EXTRACTED STYLES & DYNAMIC STYLE HELPERS ─────────────────────────
 
-const getPrivateModeButtonStyle = (isPrivateMode: boolean): React.CSSProperties => ({
+const getPrivateModeButtonStyle = (
+  isPrivateMode: boolean,
+): React.CSSProperties => ({
   backgroundColor: isPrivateMode
     ? "rgba(59, 130, 246, 0.15)"
     : "rgba(56, 189, 248, 0.15)",
-  color: isPrivateMode
-    ? "var(--so-primary)"
-    : "var(--so-success-text)",
+  color: isPrivateMode ? "var(--so-primary)" : "var(--so-success-text)",
   border: `1px solid ${isPrivateMode ? "var(--so-primary)" : "var(--so-success)"}`,
   padding: "3px 8px",
   display: "flex",
@@ -451,7 +447,9 @@ const getPrivateModeButtonStyle = (isPrivateMode: boolean): React.CSSProperties 
   transition: "all 0.2s ease",
 });
 
-const getFloatingToolbarStyle = (isSidebarExpanded: boolean): React.CSSProperties => ({
+const getFloatingToolbarStyle = (
+  isSidebarExpanded: boolean,
+): React.CSSProperties => ({
   position: "fixed",
   bottom: "24px",
   left: isSidebarExpanded ? "246px" : "84px",
@@ -461,8 +459,7 @@ const getFloatingToolbarStyle = (isSidebarExpanded: boolean): React.CSSPropertie
   backdropFilter: "blur(12px)",
   border: "1px solid var(--so-primary)",
   borderRadius: "var(--so-radius-md)",
-  boxShadow:
-    "0 8px 32px rgba(0, 0, 0, 0.6), 0 0 16px rgba(99, 102, 241, 0.25)",
+  boxShadow: "0 8px 32px rgba(0, 0, 0, 0.6), 0 0 16px rgba(99, 102, 241, 0.25)",
   padding: "12px 20px",
   display: "flex",
   justifyContent: "space-between",

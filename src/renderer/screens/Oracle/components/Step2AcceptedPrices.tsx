@@ -1,36 +1,36 @@
+import {
+  Ban,
+  ChevronDown,
+  Clock,
+  Cpu,
+  Loader2,
+  RotateCw,
+  TrendingUp,
+  Wand2,
+  Zap,
+} from "lucide-react";
 import React from "react";
 import toast from "react-hot-toast";
 import { confirmModal } from "../../../store/useConfirmStore";
-import {
-  Zap,
-  ChevronDown,
-  TrendingUp,
-  Cpu,
-  RotateCw,
-  Loader2,
-  Clock,
-  Ban,
-  Wand2,
-} from "lucide-react";
+import { useDataFreshnessStore } from "../../../store/useDataFreshnessStore";
 import {
   BuildPreFilters,
-  OracleStrategyProfile,
   NexusStrategyProfile,
+  OracleStrategyProfile,
   ProfitOverridePolicy,
 } from "../../../store/useOracleStore";
-import { useDataFreshnessStore } from "../../../store/useDataFreshnessStore";
 import { isExpiredNow } from "../../../utils/dataFreshness";
 
-import { PreFiltersPanel } from "./step2/PreFiltersPanel";
+import { evaluateTrendHealth, formatTimeAgo } from "../utils/oracleUtils";
+import { CostLedgerSummary } from "./step2/CostLedgerSummary";
+import { DevSimulatorPanel } from "./step2/DevSimulatorPanel";
 import { EngineStrategyPanel } from "./step2/EngineStrategyPanel";
 import { NexusLabControls } from "./step2/NexusLabControls";
-import { DevSimulatorPanel } from "./step2/DevSimulatorPanel";
-import { CostLedgerSummary } from "./step2/CostLedgerSummary";
+import { PreFiltersPanel } from "./step2/PreFiltersPanel";
 import {
   ProfitOverridePanel,
   ProfitOverridePreviewItem,
 } from "./step2/ProfitOverridePanel";
-import { evaluateTrendHealth, formatTimeAgo } from "../utils/oracleUtils";
 
 interface Step2AcceptedPricesProps {
   isOpen: boolean;
@@ -260,9 +260,7 @@ export const Step2AcceptedPrices: React.FC<Step2AcceptedPricesProps> = ({
   const trendDaysCount = trendStats?.daysCount ?? 0;
   const isNexusTrendBlocked =
     selectedEngine === "nexus" &&
-    (trendStats === null ||
-      trendDaysCount < 3 ||
-      trendHealth.hasContinuityGap);
+    (trendStats === null || trendDaysCount < 3 || trendHealth.hasContinuityGap);
   const effectiveCanBuild = canBuild && !isNexusTrendBlocked;
 
   const [profitPreviewItems, setProfitPreviewItems] = React.useState<

@@ -1,20 +1,16 @@
-import React, { useState, useEffect } from "react";
+import { Check, Copy, Cpu, ExternalLink, RefreshCw } from "lucide-react";
+import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import {
-  Cpu,
-  Copy,
-  Check,
-  RefreshCw,
-  ExternalLink,
-} from "lucide-react";
-import { APP_RELEASES_URL } from "../../../constants/brandUrls";
 import { UpdateStatusState } from "../../../../shared/types";
+import { APP_RELEASES_URL } from "../../../constants/brandUrls";
 
 export const SystemDiagnosticsSection: React.FC = () => {
   const [appVersion, setAppVersion] = useState<string>("0.1.22");
   const [dbPath, setDbPath] = useState<string>("");
   const [isCheckingUpdate, setIsCheckingUpdate] = useState<boolean>(false);
-  const [updateState, setUpdateState] = useState<UpdateStatusState | null>(null);
+  const [updateState, setUpdateState] = useState<UpdateStatusState | null>(
+    null,
+  );
   const [copied, setCopied] = useState<boolean>(false);
 
   useEffect(() => {
@@ -103,7 +99,8 @@ export const SystemDiagnosticsSection: React.FC = () => {
           System Health & Environment Diagnostics
         </h2>
         <p style={styles.sectionSubtitle}>
-          View technical specifications, copy system diagnostics for customer support, and inspect update channels.
+          View technical specifications, copy system diagnostics for customer
+          support, and inspect update channels.
         </p>
       </div>
 
@@ -117,7 +114,8 @@ export const SystemDiagnosticsSection: React.FC = () => {
               <span style={styles.channelBadge}>Production Channel</span>
             </div>
             <p style={styles.cardDesc}>
-              Electron desktop client with local SQLite WASM engine, hardware OS key store, and direct websocket marketplace streaming.
+              Electron desktop client with local SQLite WASM engine, hardware OS
+              key store, and direct websocket marketplace streaming.
             </p>
           </div>
 
@@ -138,7 +136,11 @@ export const SystemDiagnosticsSection: React.FC = () => {
               style={styles.actionBtn}
               title="Copy JSON diagnostics to clipboard"
             >
-              {copied ? <Check size={13} style={{ color: "#10b981" }} /> : <Copy size={13} />}
+              {copied ? (
+                <Check size={13} style={{ color: "#10b981" }} />
+              ) : (
+                <Copy size={13} />
+              )}
               {copied ? "Diagnostics Copied!" : "Copy Diagnostics"}
             </button>
           </div>
@@ -150,7 +152,8 @@ export const SystemDiagnosticsSection: React.FC = () => {
             <span
               style={{
                 ...styles.statusDot,
-                backgroundColor: updateState?.status === "available" ? "#f59e0b" : "#10b981",
+                backgroundColor:
+                  updateState?.status === "available" ? "#f59e0b" : "#10b981",
               }}
             />
             <span style={styles.statusText}>

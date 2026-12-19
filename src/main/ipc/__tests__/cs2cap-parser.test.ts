@@ -1,13 +1,13 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
+import { CS2CAP_PRICES_STREAM } from "../../constants/apiUrls";
 import {
-  parseCs2CapLine,
-  getMarketCounts,
   buildCs2CapStreamUrl,
-  PriceCache,
   CS2CAP_PROVIDERS,
   DEFAULT_CS2CAP_PROVIDERS,
+  getMarketCounts,
+  parseCs2CapLine,
+  PriceCache,
 } from "../../services/cs2capParser";
-import { CS2CAP_PRICES_STREAM } from "../../constants/apiUrls";
 
 describe("CS2Cap NDJSON Line Parser", () => {
   it("should parse a valid CS2Cap line with cents converted to dollars", () => {
@@ -262,16 +262,18 @@ describe("CS2Cap NDJSON Line Parser", () => {
       const url = buildCs2CapStreamUrl({
         providers: ["csfloat", "csgoempire", "empire", "not_a_market"],
       });
-      expect(new URL(url).searchParams.getAll("providers")).toEqual(["csfloat"]);
+      expect(new URL(url).searchParams.getAll("providers")).toEqual([
+        "csfloat",
+      ]);
     });
 
     it("should refuse to build a URL that would fall back to the full catalog", () => {
       expect(() => buildCs2CapStreamUrl({ providers: [] })).toThrow(
         /No valid CS2Cap providers/,
       );
-      expect(() =>
-        buildCs2CapStreamUrl({ providers: ["csgoempire"] }),
-      ).toThrow(/No valid CS2Cap providers/);
+      expect(() => buildCs2CapStreamUrl({ providers: ["csgoempire"] })).toThrow(
+        /No valid CS2Cap providers/,
+      );
     });
 
     it("should default to the vetted allow-list when no provider list is supplied", () => {

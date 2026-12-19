@@ -1,34 +1,34 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Plus,
-  Trash2,
-  Pencil,
   Check,
-  X,
-  Star,
-  Store,
   ExternalLink,
   Link as LinkIcon,
-  ShieldCheck,
+  Pencil,
+  Plus,
   RotateCcw,
-} from 'lucide-react';
-import toast from 'react-hot-toast';
-import { MarketLogo } from '../../../components/MarketLogo';
-import { getMarketDisplayName } from '../../../../shared/canonicalMarkets';
+  ShieldCheck,
+  Star,
+  Store,
+  Trash2,
+  X,
+} from "lucide-react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import toast from "react-hot-toast";
+import { getMarketDisplayName } from "../../../../shared/canonicalMarkets";
 import {
   DEALMAKER_STORE_LINK_MARKETS,
   getDealMakerMarket,
   validateDealMakerLink,
-} from '../../../../shared/dealmakerMarkets';
-import { confirmModal } from '../../../store/useConfirmStore';
+} from "../../../../shared/dealmakerMarkets";
+import { MarketLogo } from "../../../components/MarketLogo";
+import { confirmModal } from "../../../store/useConfirmStore";
 import {
-  StoreLink,
-  getStoreLinks,
   addStoreLink,
-  updateStoreLink,
+  getStoreLinks,
   removeStoreLink,
   setDefaultStoreLink,
-} from '../../../utils/storage';
+  StoreLink,
+  updateStoreLink,
+} from "../../../utils/storage";
 
 /**
  * Marketplaces where a DealMaker seller can host a store / stall and share a
@@ -47,8 +47,8 @@ interface StoreLinkDraft {
 
 const EMPTY_DRAFT: StoreLinkDraft = {
   marketplace: MARKET_OPTIONS[0].id,
-  label: '',
-  url: '',
+  label: "",
+  url: "",
 };
 
 export const DealMakerConfigTab: React.FC = () => {
@@ -83,9 +83,9 @@ export const DealMakerConfigTab: React.FC = () => {
   const handleAdd = (e: React.FormEvent) => {
     e.preventDefault();
     const url = draft.url.trim();
-    const check = validateDealMakerLink(draft.marketplace, 'store', url);
+    const check = validateDealMakerLink(draft.marketplace, "store", url);
     if (!check.valid) {
-      toast.error(check.message || 'Enter a valid store link');
+      toast.error(check.message || "Enter a valid store link");
       return;
     }
 
@@ -96,7 +96,7 @@ export const DealMakerConfigTab: React.FC = () => {
     });
     refresh();
     setDraft({ ...EMPTY_DRAFT, marketplace: draft.marketplace });
-    toast.success('Store link added');
+    toast.success("Store link added");
   };
 
   const startEdit = (link: StoreLink) => {
@@ -117,9 +117,9 @@ export const DealMakerConfigTab: React.FC = () => {
     e.preventDefault();
     if (!editingId) return;
     const url = editDraft.url.trim();
-    const check = validateDealMakerLink(editDraft.marketplace, 'store', url);
+    const check = validateDealMakerLink(editDraft.marketplace, "store", url);
     if (!check.valid) {
-      toast.error(check.message || 'Enter a valid store link');
+      toast.error(check.message || "Enter a valid store link");
       return;
     }
     updateStoreLink(editingId, {
@@ -129,21 +129,21 @@ export const DealMakerConfigTab: React.FC = () => {
     });
     refresh();
     cancelEdit();
-    toast.success('Store link updated');
+    toast.success("Store link updated");
   };
 
   const handleDelete = async (link: StoreLink) => {
     const label = link.label || getMarketDisplayName(link.marketplace);
     const confirmed = await confirmModal({
-      title: 'Remove Store Link?',
+      title: "Remove Store Link?",
       message: `Remove "${label}" from your saved store links? Deals you already shared are not affected.`,
-      confirmText: 'Remove Link',
-      variant: 'danger',
+      confirmText: "Remove Link",
+      variant: "danger",
     });
     if (!confirmed) return;
     removeStoreLink(link.id);
     refresh();
-    toast.success('Store link removed');
+    toast.success("Store link removed");
   };
 
   const handleSetDefault = (link: StoreLink) => {
@@ -179,11 +179,10 @@ export const DealMakerConfigTab: React.FC = () => {
         </div>
         <div style={styles.summaryBadges}>
           <span style={styles.summaryBadge}>
-            {links.length} {links.length === 1 ? 'Link' : 'Links'}
+            {links.length} {links.length === 1 ? "Link" : "Links"}
           </span>
           <span style={styles.summaryBadge}>
-            {marketplaceCount}{' '}
-            {marketplaceCount === 1 ? 'Market' : 'Markets'}
+            {marketplaceCount} {marketplaceCount === 1 ? "Market" : "Markets"}
           </span>
         </div>
       </div>
@@ -229,7 +228,7 @@ export const DealMakerConfigTab: React.FC = () => {
                 type="url"
                 placeholder={
                   getDealMakerMarket(draft.marketplace)?.storeUrlPlaceholder ||
-                  'https://...'
+                  "https://..."
                 }
                 value={draft.url}
                 onChange={(e) =>
@@ -307,7 +306,10 @@ export const DealMakerConfigTab: React.FC = () => {
                       type="url"
                       value={editDraft.url}
                       onChange={(e) =>
-                        setEditDraft((prev) => ({ ...prev, url: e.target.value }))
+                        setEditDraft((prev) => ({
+                          ...prev,
+                          url: e.target.value,
+                        }))
                       }
                       style={styles.urlInput}
                     />
@@ -319,7 +321,7 @@ export const DealMakerConfigTab: React.FC = () => {
                       style={styles.iconActionBtn}
                       title="Save changes"
                     >
-                      <Check size={15} style={{ color: '#22c55e' }} />
+                      <Check size={15} style={{ color: "#22c55e" }} />
                     </button>
                     <button
                       type="button"
@@ -421,322 +423,322 @@ export const DealMakerConfigTab: React.FC = () => {
 // ─────────────────────────────────────────────────────────────────
 const styles: Record<string, React.CSSProperties> = {
   container: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '16px',
+    display: "flex",
+    flexDirection: "column",
+    gap: "16px",
   },
   introCard: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '14px',
-    padding: '14px 16px',
-    borderRadius: '12px',
-    backgroundColor: 'var(--so-surface-card, #131720)',
-    border: '1px solid var(--so-border-subtle, #1e2430)',
-    flexWrap: 'wrap',
+    display: "flex",
+    alignItems: "center",
+    gap: "14px",
+    padding: "14px 16px",
+    borderRadius: "12px",
+    backgroundColor: "var(--so-surface-card, #131720)",
+    border: "1px solid var(--so-border-subtle, #1e2430)",
+    flexWrap: "wrap",
   },
   introIconBox: {
-    width: '38px',
-    height: '38px',
-    borderRadius: '10px',
-    backgroundColor: 'rgba(56, 189, 248, 0.12)',
-    border: '1px solid rgba(56, 189, 248, 0.28)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
+    width: "38px",
+    height: "38px",
+    borderRadius: "10px",
+    backgroundColor: "rgba(56, 189, 248, 0.12)",
+    border: "1px solid rgba(56, 189, 248, 0.28)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
     flexShrink: 0,
   },
   introIcon: {
-    color: '#38bdf8',
+    color: "#38bdf8",
   },
   introText: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '3px',
+    display: "flex",
+    flexDirection: "column",
+    gap: "3px",
     flex: 1,
-    minWidth: '240px',
+    minWidth: "240px",
   },
   introTitle: {
     margin: 0,
-    fontSize: '15px',
+    fontSize: "15px",
     fontWeight: 800,
-    color: 'var(--so-text-primary, #f8fafc)',
+    color: "var(--so-text-primary, #f8fafc)",
   },
   introSubtitle: {
     margin: 0,
-    fontSize: '12.5px',
-    color: 'var(--so-text-muted, #94a3b8)',
+    fontSize: "12.5px",
+    color: "var(--so-text-muted, #94a3b8)",
     lineHeight: 1.45,
   },
   summaryBadges: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
   },
   summaryBadge: {
-    fontSize: '11.5px',
+    fontSize: "11.5px",
     fontWeight: 800,
-    padding: '4px 10px',
-    borderRadius: '20px',
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    border: '1px solid var(--so-border-subtle, #1e2430)',
-    color: 'var(--so-text-secondary, #94a3b8)',
-    whiteSpace: 'nowrap',
+    padding: "4px 10px",
+    borderRadius: "20px",
+    backgroundColor: "rgba(255, 255, 255, 0.05)",
+    border: "1px solid var(--so-border-subtle, #1e2430)",
+    color: "var(--so-text-secondary, #94a3b8)",
+    whiteSpace: "nowrap",
   },
   addForm: {
-    padding: '14px 16px',
-    borderRadius: '12px',
-    backgroundColor: 'var(--so-surface-card, #131720)',
-    border: '1px solid var(--so-border-subtle, #1e2430)',
+    padding: "14px 16px",
+    borderRadius: "12px",
+    backgroundColor: "var(--so-surface-card, #131720)",
+    border: "1px solid var(--so-border-subtle, #1e2430)",
   },
   formRow: {
-    display: 'flex',
-    alignItems: 'flex-end',
-    gap: '10px',
-    flexWrap: 'wrap',
+    display: "flex",
+    alignItems: "flex-end",
+    gap: "10px",
+    flexWrap: "wrap",
   },
   field: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '5px',
-    minWidth: '150px',
-    flex: '0 1 180px',
+    display: "flex",
+    flexDirection: "column",
+    gap: "5px",
+    minWidth: "150px",
+    flex: "0 1 180px",
   },
   fieldWide: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '5px',
-    flex: '1 1 280px',
-    minWidth: '240px',
+    display: "flex",
+    flexDirection: "column",
+    gap: "5px",
+    flex: "1 1 280px",
+    minWidth: "240px",
   },
   fieldLabel: {
-    fontSize: '10.5px',
+    fontSize: "10.5px",
     fontWeight: 800,
-    letterSpacing: '0.4px',
-    textTransform: 'uppercase',
-    color: 'var(--so-text-muted, #64748b)',
+    letterSpacing: "0.4px",
+    textTransform: "uppercase",
+    color: "var(--so-text-muted, #64748b)",
   },
   select: {
-    height: '36px',
-    padding: '0 10px',
-    borderRadius: '6px',
-    backgroundColor: 'var(--so-bg, #090d14)',
-    border: '1px solid var(--so-border-subtle, #1e2430)',
-    color: 'var(--so-text-primary, #f8fafc)',
-    fontSize: '13px',
-    outline: 'none',
-    cursor: 'pointer',
+    height: "36px",
+    padding: "0 10px",
+    borderRadius: "6px",
+    backgroundColor: "var(--so-bg, #090d14)",
+    border: "1px solid var(--so-border-subtle, #1e2430)",
+    color: "var(--so-text-primary, #f8fafc)",
+    fontSize: "13px",
+    outline: "none",
+    cursor: "pointer",
   },
   textInput: {
-    height: '36px',
-    padding: '0 10px',
-    borderRadius: '6px',
-    backgroundColor: 'var(--so-bg, #090d14)',
-    border: '1px solid var(--so-border-subtle, #1e2430)',
-    color: 'var(--so-text-primary, #f8fafc)',
-    fontSize: '13px',
-    outline: 'none',
+    height: "36px",
+    padding: "0 10px",
+    borderRadius: "6px",
+    backgroundColor: "var(--so-bg, #090d14)",
+    border: "1px solid var(--so-border-subtle, #1e2430)",
+    color: "var(--so-text-primary, #f8fafc)",
+    fontSize: "13px",
+    outline: "none",
   },
   inputWrapper: {
-    position: 'relative',
-    display: 'flex',
-    alignItems: 'center',
+    position: "relative",
+    display: "flex",
+    alignItems: "center",
   },
   inputWrapperWide: {
-    position: 'relative',
-    display: 'flex',
-    alignItems: 'center',
-    flex: '1 1 260px',
-    minWidth: '220px',
+    position: "relative",
+    display: "flex",
+    alignItems: "center",
+    flex: "1 1 260px",
+    minWidth: "220px",
   },
   inputIcon: {
-    position: 'absolute',
-    left: '10px',
-    color: 'var(--so-text-muted, #64748b)',
-    pointerEvents: 'none',
+    position: "absolute",
+    left: "10px",
+    color: "var(--so-text-muted, #64748b)",
+    pointerEvents: "none",
   },
   urlInput: {
-    width: '100%',
-    height: '36px',
-    padding: '0 10px 0 30px',
-    borderRadius: '6px',
-    backgroundColor: 'var(--so-bg, #090d14)',
-    border: '1px solid var(--so-border-subtle, #1e2430)',
-    color: 'var(--so-text-primary, #f8fafc)',
-    fontSize: '13px',
-    outline: 'none',
+    width: "100%",
+    height: "36px",
+    padding: "0 10px 0 30px",
+    borderRadius: "6px",
+    backgroundColor: "var(--so-bg, #090d14)",
+    border: "1px solid var(--so-border-subtle, #1e2430)",
+    color: "var(--so-text-primary, #f8fafc)",
+    fontSize: "13px",
+    outline: "none",
   },
   addBtn: {
-    height: '36px',
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '6px',
-    padding: '0 16px',
-    borderRadius: '6px',
-    backgroundColor: 'var(--so-primary, #2563eb)',
-    border: 'none',
-    color: '#ffffff',
-    fontSize: '12.5px',
+    height: "36px",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    padding: "0 16px",
+    borderRadius: "6px",
+    backgroundColor: "var(--so-primary, #2563eb)",
+    border: "none",
+    color: "#ffffff",
+    fontSize: "12.5px",
     fontWeight: 800,
-    cursor: 'pointer',
-    whiteSpace: 'nowrap',
+    cursor: "pointer",
+    whiteSpace: "nowrap",
   },
   linkList: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '8px',
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
   },
   linkRow: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '14px',
-    padding: '12px 16px',
-    borderRadius: '10px',
-    backgroundColor: 'var(--so-surface-card, #131720)',
-    border: '1px solid var(--so-border-subtle, #1e2430)',
-    flexWrap: 'wrap',
+    display: "flex",
+    alignItems: "center",
+    gap: "14px",
+    padding: "12px 16px",
+    borderRadius: "10px",
+    backgroundColor: "var(--so-surface-card, #131720)",
+    border: "1px solid var(--so-border-subtle, #1e2430)",
+    flexWrap: "wrap",
   },
   linkRowEditing: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-    padding: '12px 16px',
-    borderRadius: '10px',
-    backgroundColor: 'rgba(56, 189, 248, 0.06)',
-    border: '1px solid rgba(56, 189, 248, 0.3)',
-    flexWrap: 'wrap',
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    padding: "12px 16px",
+    borderRadius: "10px",
+    backgroundColor: "rgba(56, 189, 248, 0.06)",
+    border: "1px solid rgba(56, 189, 248, 0.3)",
+    flexWrap: "wrap",
   },
   editLabelInput: {
-    height: '36px',
-    padding: '0 10px',
-    borderRadius: '6px',
-    backgroundColor: 'var(--so-bg, #090d14)',
-    border: '1px solid var(--so-border-subtle, #1e2430)',
-    color: 'var(--so-text-primary, #f8fafc)',
-    fontSize: '13px',
-    outline: 'none',
-    flex: '0 1 160px',
+    height: "36px",
+    padding: "0 10px",
+    borderRadius: "6px",
+    backgroundColor: "var(--so-bg, #090d14)",
+    border: "1px solid var(--so-border-subtle, #1e2430)",
+    color: "var(--so-text-primary, #f8fafc)",
+    fontSize: "13px",
+    outline: "none",
+    flex: "0 1 160px",
   },
   linkMarket: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '7px',
-    width: '130px',
+    display: "flex",
+    alignItems: "center",
+    gap: "7px",
+    width: "130px",
     flexShrink: 0,
   },
   linkMarketName: {
-    fontSize: '12.5px',
+    fontSize: "12.5px",
     fontWeight: 800,
-    color: 'var(--so-text-primary, #f8fafc)',
+    color: "var(--so-text-primary, #f8fafc)",
   },
   linkDetails: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '3px',
+    display: "flex",
+    flexDirection: "column",
+    gap: "3px",
     flex: 1,
-    minWidth: '200px',
-    overflow: 'hidden',
+    minWidth: "200px",
+    overflow: "hidden",
   },
   linkLabelRow: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
   },
   linkLabel: {
-    fontSize: '13px',
+    fontSize: "13px",
     fontWeight: 700,
-    color: 'var(--so-text-primary, #f8fafc)',
+    color: "var(--so-text-primary, #f8fafc)",
   },
   defaultBadge: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '4px',
-    fontSize: '10px',
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "4px",
+    fontSize: "10px",
     fontWeight: 800,
-    letterSpacing: '0.3px',
-    padding: '2px 7px',
-    borderRadius: '20px',
-    backgroundColor: 'rgba(234, 179, 8, 0.12)',
-    border: '1px solid rgba(234, 179, 8, 0.3)',
-    color: '#eab308',
+    letterSpacing: "0.3px",
+    padding: "2px 7px",
+    borderRadius: "20px",
+    backgroundColor: "rgba(234, 179, 8, 0.12)",
+    border: "1px solid rgba(234, 179, 8, 0.3)",
+    color: "#eab308",
   },
   linkUrl: {
-    fontSize: '11.5px',
-    color: 'var(--so-text-muted, #94a3b8)',
-    overflow: 'hidden',
-    textOverflow: 'ellipsis',
-    whiteSpace: 'nowrap',
-    fontFamily: 'monospace',
+    fontSize: "11.5px",
+    color: "var(--so-text-muted, #94a3b8)",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+    fontFamily: "monospace",
   },
   rowActions: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '6px',
+    display: "flex",
+    alignItems: "center",
+    gap: "6px",
     flexShrink: 0,
   },
   iconActionBtn: {
-    width: '30px',
-    height: '30px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: '6px',
-    backgroundColor: 'var(--so-surface-panel, #181d27)',
-    border: '1px solid var(--so-border-subtle, #1e2430)',
-    color: 'var(--so-text-secondary, #94a3b8)',
-    cursor: 'pointer',
-    transition: 'all 0.15s ease',
+    width: "30px",
+    height: "30px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: "6px",
+    backgroundColor: "var(--so-surface-panel, #181d27)",
+    border: "1px solid var(--so-border-subtle, #1e2430)",
+    color: "var(--so-text-secondary, #94a3b8)",
+    cursor: "pointer",
+    transition: "all 0.15s ease",
   },
   iconActionBtnDanger: {
-    width: '30px',
-    height: '30px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: '6px',
-    backgroundColor: 'rgba(239, 68, 68, 0.08)',
-    border: '1px solid rgba(239, 68, 68, 0.28)',
-    color: '#f87171',
-    cursor: 'pointer',
-    transition: 'all 0.15s ease',
+    width: "30px",
+    height: "30px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: "6px",
+    backgroundColor: "rgba(239, 68, 68, 0.08)",
+    border: "1px solid rgba(239, 68, 68, 0.28)",
+    color: "#f87171",
+    cursor: "pointer",
+    transition: "all 0.15s ease",
   },
   emptyState: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '50px 20px',
-    borderRadius: '12px',
-    backgroundColor: 'var(--so-surface-card, #131720)',
-    border: '1px dashed var(--so-border-subtle, #1e2430)',
-    textAlign: 'center',
-    gap: '10px',
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: "50px 20px",
+    borderRadius: "12px",
+    backgroundColor: "var(--so-surface-card, #131720)",
+    border: "1px dashed var(--so-border-subtle, #1e2430)",
+    textAlign: "center",
+    gap: "10px",
   },
   emptyIcon: {
-    color: 'var(--so-text-muted, #475569)',
+    color: "var(--so-text-muted, #475569)",
   },
   emptyTitle: {
     margin: 0,
-    fontSize: '15px',
+    fontSize: "15px",
     fontWeight: 800,
-    color: 'var(--so-text-primary, #f8fafc)',
+    color: "var(--so-text-primary, #f8fafc)",
   },
   emptySubtitle: {
     margin: 0,
-    maxWidth: '420px',
-    fontSize: '12.5px',
-    color: 'var(--so-text-muted, #64748b)',
+    maxWidth: "420px",
+    fontSize: "12.5px",
+    color: "var(--so-text-muted, #64748b)",
     lineHeight: 1.45,
   },
   footerNote: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '7px',
-    fontSize: '11.5px',
-    color: 'var(--so-text-muted, #64748b)',
+    display: "flex",
+    alignItems: "center",
+    gap: "7px",
+    fontSize: "11.5px",
+    color: "var(--so-text-muted, #64748b)",
   },
   footerIcon: {
-    color: '#64748b',
+    color: "#64748b",
     flexShrink: 0,
   },
 };

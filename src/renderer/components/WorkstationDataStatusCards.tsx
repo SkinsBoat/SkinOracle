@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
 import { Clock, Database } from "lucide-react";
-import { formatTimeAgo } from "../utils/timeAgo";
+import React, { useEffect, useState } from "react";
 import { useDataFreshnessStore } from "../store/useDataFreshnessStore";
-import { getFreshness, formatRemainingLabel } from "../utils/dataFreshness";
+import { formatRemainingLabel, getFreshness } from "../utils/dataFreshness";
+import { formatTimeAgo } from "../utils/timeAgo";
 
 export interface WorkstationDataStatusCardsProps {
   /** Market price cache snapshot (shared in-memory cache). */
@@ -83,18 +83,26 @@ export const WorkstationDataStatusCards: React.FC<
     cacheExpiryMinutes,
     now,
   );
-  const datasetFreshness = getFreshness(oracle?.storedAt, datasetTtlMinutes, now);
+  const datasetFreshness = getFreshness(
+    oracle?.storedAt,
+    datasetTtlMinutes,
+    now,
+  );
 
   const cacheIsStale =
     warningsEnabled && cacheHasData && cacheFreshness.isExpired;
-  const datasetIsStale = warningsEnabled && hasData && datasetFreshness.isExpired;
+  const datasetIsStale =
+    warningsEnabled && hasData && datasetFreshness.isExpired;
 
   const datasetNoun =
-    oracleNoun || (oracleKind === "listing" ? "Listing prices" : "Accepted prices");
+    oracleNoun ||
+    (oracleKind === "listing" ? "Listing prices" : "Accepted prices");
 
   const tooltipText = hasData
     ? `Oracle dataset: ${oracle!.itemCount.toLocaleString()} items in memory. Calculated ${
-        oracle!.storedAt ? new Date(oracle!.storedAt).toLocaleString() : "recently"
+        oracle!.storedAt
+          ? new Date(oracle!.storedAt).toLocaleString()
+          : "recently"
       }${
         datasetIsStale
           ? ` — ⚠ ${datasetNoun} expired (${formatRemainingLabel(
@@ -132,7 +140,9 @@ export const WorkstationDataStatusCards: React.FC<
         >
           <Database
             size={11}
-            style={cacheHasData ? styles.cacheIconActive : styles.cacheIconMuted}
+            style={
+              cacheHasData ? styles.cacheIconActive : styles.cacheIconMuted
+            }
           />
           {cacheHasData ? (
             <span style={styles.indicatorText}>
@@ -153,7 +163,10 @@ export const WorkstationDataStatusCards: React.FC<
       )}
 
       {/* Calculated Oracle Dataset Card: expiry cue is the amber border only */}
-      <div style={getIndicatorStyle(hasData, datasetIsStale)} title={tooltipText}>
+      <div
+        style={getIndicatorStyle(hasData, datasetIsStale)}
+        title={tooltipText}
+      >
         <span style={getDotStyle(hasData)} />
         {hasData ? (
           <span style={styles.indicatorText}>

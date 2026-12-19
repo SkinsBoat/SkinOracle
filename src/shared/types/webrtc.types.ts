@@ -25,5 +25,4 @@ export interface WebRtcSessionInitFailure {
 }
 
 export type WebRtcSessionInitResult =
-  | WebRtcSessionInitSuccess
-  | WebRtcSessionInitFailure;
+  WebRtcSessionInitSuccess | WebRtcSessionInitFailure;

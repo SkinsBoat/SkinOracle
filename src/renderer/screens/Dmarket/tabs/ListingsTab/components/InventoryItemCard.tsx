@@ -1,29 +1,29 @@
-import React from "react";
 import {
+  ArrowUpRight,
+  Clock,
+  Edit3,
   ExternalLink,
   Eye,
-  Edit3,
-  PlusCircle,
-  ArrowUpRight,
   Loader2,
+  PlusCircle,
   Tag,
-  Clock,
 } from "lucide-react";
+import React from "react";
 import {
   DmarketInventoryItem,
   ListingPriceInfo,
 } from "../../../../../../shared/types";
-import {
-  getWearShortcut,
-  getTradeTitle,
-  getItemListingPriceWithMap,
-  formatItemFloat,
-} from "../../../dmarket-utils";
-import { CopyMarketHashButton } from "../../../../../components/CopyMarketHashButton";
-import TrendSparkline from "../../../../../components/TrendSparkline";
-import { SkinImage } from "../../../../../components/SkinImage";
 import { buildSteamApisImageUrl } from "../../../../../../shared/utils/itemImageUrl";
-import { steamLogo, dmarketLogo } from "../../../../../utils/marketLogos";
+import { CopyMarketHashButton } from "../../../../../components/CopyMarketHashButton";
+import { SkinImage } from "../../../../../components/SkinImage";
+import TrendSparkline from "../../../../../components/TrendSparkline";
+import { dmarketLogo, steamLogo } from "../../../../../utils/marketLogos";
+import {
+  formatItemFloat,
+  getItemListingPriceWithMap,
+  getTradeTitle,
+  getWearShortcut,
+} from "../../../dmarket-utils";
 
 export interface InventoryItemCardProps {
   item: DmarketInventoryItem;
@@ -85,9 +85,7 @@ export const InventoryItemCard: React.FC<InventoryItemCardProps> = ({
 
   const itemImageUrl =
     item.imageUrl ||
-    (title && title !== "CS2 Item"
-      ? buildSteamApisImageUrl(title)
-      : "");
+    (title && title !== "CS2 Item" ? buildSteamApisImageUrl(title) : "");
 
   const cardBorderColor = isSelected
     ? "var(--so-primary)"
@@ -390,9 +388,7 @@ export const InventoryItemCard: React.FC<InventoryItemCardProps> = ({
           <span
             style={{
               fontWeight: 700,
-              color: item.tradable
-                ? "var(--so-success-text)"
-                : "#f59e0b",
+              color: item.tradable ? "var(--so-success-text)" : "#f59e0b",
             }}
           >
             {item.tradable ? "Tradable" : "Trade Locked"}
@@ -428,9 +424,7 @@ export const InventoryItemCard: React.FC<InventoryItemCardProps> = ({
               fontSize: "9.5px",
             }}
           >
-            <span style={{ color: "var(--so-text-muted)" }}>
-              Lowest / Avg
-            </span>
+            <span style={{ color: "var(--so-text-muted)" }}>Lowest / Avg</span>
             <span
               className="tabular-nums"
               style={{
@@ -446,67 +440,152 @@ export const InventoryItemCard: React.FC<InventoryItemCardProps> = ({
       </div>
 
       {/* Action Container */}
-      <div
-        style={styles.actionContainer}
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div style={styles.actionContainer} onClick={(e) => e.stopPropagation()}>
         <div style={styles.actionRow}>
-        {!item.inMarket ? (
-          <>
-            {/* List P2P Primary Button */}
-            <button
-              onClick={() => !isLocked && (targetPrice ? onCreateOffer(item, targetPrice) : onOpenCreateModal(item))}
-              disabled={isProcessing || isLocked}
-              className="btn btn-primary btn-sm"
-              style={{
-                flex: 1,
-                fontWeight: 700,
-                fontSize: "10.5px",
-                padding: "5px 6px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "4px",
-                backgroundColor: isLocked ? "rgba(220, 38, 38, 0.6)" : "#2563eb",
-                borderColor: isLocked ? "rgba(220, 38, 38, 0.6)" : "#1d4ed8",
-                color: "#ffffff",
-                opacity: isLocked ? 0.65 : 1,
-                cursor: isLocked ? "not-allowed" : "pointer",
-              }}
-              title={
-                isLocked
-                  ? `Locked on DMarket cooldown: ${cooldown?.formatted} remaining`
-                  : targetPrice
-                    ? `List directly via Steam P2P at Oracle price ($${targetPrice.toFixed(2)})`
-                    : "List directly via Steam P2P mode (no deposit required)"
-              }
-            >
-              {isProcessing ? (
-                <Loader2 size={11} className="spin" />
-              ) : isLocked ? (
-                <Clock size={11} />
-              ) : (
-                <img
-                  src={steamLogo}
-                  alt="Steam"
-                  style={{
-                    width: "11px",
-                    height: "11px",
-                    objectFit: "contain",
-                  }}
-                />
-              )}
-              <span>
-                {isLocked
-                  ? cooldown?.formatted
-                  : targetPrice
-                    ? `List P2P $${targetPrice.toFixed(2)}`
-                    : "List via P2P"}
-              </span>
-            </button>
+          {!item.inMarket ? (
+            <>
+              {/* List P2P Primary Button */}
+              <button
+                onClick={() =>
+                  !isLocked &&
+                  (targetPrice
+                    ? onCreateOffer(item, targetPrice)
+                    : onOpenCreateModal(item))
+                }
+                disabled={isProcessing || isLocked}
+                className="btn btn-primary btn-sm"
+                style={{
+                  flex: 1,
+                  fontWeight: 700,
+                  fontSize: "10.5px",
+                  padding: "5px 6px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "4px",
+                  backgroundColor: isLocked
+                    ? "rgba(220, 38, 38, 0.6)"
+                    : "#2563eb",
+                  borderColor: isLocked ? "rgba(220, 38, 38, 0.6)" : "#1d4ed8",
+                  color: "#ffffff",
+                  opacity: isLocked ? 0.65 : 1,
+                  cursor: isLocked ? "not-allowed" : "pointer",
+                }}
+                title={
+                  isLocked
+                    ? `Locked on DMarket cooldown: ${cooldown?.formatted} remaining`
+                    : targetPrice
+                      ? `List directly via Steam P2P at Oracle price ($${targetPrice.toFixed(2)})`
+                      : "List directly via Steam P2P mode (no deposit required)"
+                }
+              >
+                {isProcessing ? (
+                  <Loader2 size={11} className="spin" />
+                ) : isLocked ? (
+                  <Clock size={11} />
+                ) : (
+                  <img
+                    src={steamLogo}
+                    alt="Steam"
+                    style={{
+                      width: "11px",
+                      height: "11px",
+                      objectFit: "contain",
+                    }}
+                  />
+                )}
+                <span>
+                  {isLocked
+                    ? cooldown?.formatted
+                    : targetPrice
+                      ? `List P2P $${targetPrice.toFixed(2)}`
+                      : "List via P2P"}
+                </span>
+              </button>
 
-            {/* Custom manual price modal trigger */}
-            {targetPrice ? (
+              {/* Custom manual price modal trigger */}
+              {targetPrice ? (
+                <button
+                  onClick={() => !isLocked && onOpenCreateModal(item)}
+                  disabled={isProcessing || isLocked}
+                  className="btn btn-secondary btn-sm"
+                  style={{
+                    padding: "5px 6px",
+                    fontSize: "11px",
+                    fontWeight: 700,
+                    opacity: isLocked ? 0.65 : 1,
+                    cursor: isLocked ? "not-allowed" : "pointer",
+                  }}
+                  title={
+                    isLocked
+                      ? `Locked on DMarket cooldown: ${cooldown?.formatted} remaining`
+                      : "Set custom P2P listing price manually"
+                  }
+                >
+                  <Edit3 size={11} />
+                </button>
+              ) : null}
+
+              {/* Optional deposit to DMarket bot storage */}
+              <button
+                onClick={() => onDepositItem(item)}
+                disabled={isProcessing || isDepositing}
+                className="btn btn-secondary btn-sm"
+                style={{
+                  padding: "5px 6px",
+                  fontSize: "11px",
+                  fontWeight: 700,
+                  backgroundColor: "var(--so-surface-panel)",
+                  borderColor: "var(--so-border-subtle)",
+                  color: "var(--so-text-muted)",
+                }}
+                title="Deposit to DMarket bot custody (instead of P2P)"
+              >
+                {isDepositing ? (
+                  <Loader2 size={11} className="spin" />
+                ) : (
+                  <ArrowUpRight size={12} />
+                )}
+              </button>
+            </>
+          ) : targetPrice ? (
+            <>
+              <button
+                onClick={() => !isLocked && onCreateOffer(item, targetPrice)}
+                disabled={isProcessing || isLocked}
+                className="btn btn-primary btn-sm"
+                style={{
+                  flex: 1,
+                  fontWeight: 700,
+                  fontSize: "10.5px",
+                  padding: "5px 6px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "4px",
+                  opacity: isLocked ? 0.65 : 1,
+                  cursor: isLocked ? "not-allowed" : "pointer",
+                }}
+                title={
+                  isLocked
+                    ? `Locked on DMarket cooldown: ${cooldown?.formatted} remaining`
+                    : `List on DMarket at Oracle price ($${targetPrice.toFixed(2)})`
+                }
+              >
+                {isProcessing ? (
+                  <Loader2 size={11} className="spin" />
+                ) : isLocked ? (
+                  <Clock size={11} />
+                ) : (
+                  <PlusCircle size={12} />
+                )}
+                <span>
+                  {isLocked
+                    ? cooldown?.formatted
+                    : `List for $${targetPrice.toFixed(2)}`}
+                </span>
+              </button>
+
               <button
                 onClick={() => !isLocked && onOpenCreateModal(item)}
                 disabled={isProcessing || isLocked}
@@ -521,46 +600,22 @@ export const InventoryItemCard: React.FC<InventoryItemCardProps> = ({
                 title={
                   isLocked
                     ? `Locked on DMarket cooldown: ${cooldown?.formatted} remaining`
-                    : "Set custom P2P listing price manually"
+                    : "Set custom listing price manually"
                 }
               >
                 <Edit3 size={11} />
               </button>
-            ) : null}
-
-            {/* Optional deposit to DMarket bot storage */}
+            </>
+          ) : (
             <button
-              onClick={() => onDepositItem(item)}
-              disabled={isProcessing || isDepositing}
-              className="btn btn-secondary btn-sm"
-              style={{
-                padding: "5px 6px",
-                fontSize: "11px",
-                fontWeight: 700,
-                backgroundColor: "var(--so-surface-panel)",
-                borderColor: "var(--so-border-subtle)",
-                color: "var(--so-text-muted)",
-              }}
-              title="Deposit to DMarket bot custody (instead of P2P)"
-            >
-              {isDepositing ? (
-                <Loader2 size={11} className="spin" />
-              ) : (
-                <ArrowUpRight size={12} />
-              )}
-            </button>
-          </>
-        ) : targetPrice ? (
-          <>
-            <button
-              onClick={() => !isLocked && onCreateOffer(item, targetPrice)}
+              onClick={() => !isLocked && onOpenCreateModal(item)}
               disabled={isProcessing || isLocked}
-              className="btn btn-primary btn-sm"
+              className="btn btn-secondary btn-sm"
               style={{
                 flex: 1,
                 fontWeight: 700,
-                fontSize: "10.5px",
-                padding: "5px 6px",
+                fontSize: "11px",
+                padding: "4px 6px",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -571,68 +626,13 @@ export const InventoryItemCard: React.FC<InventoryItemCardProps> = ({
               title={
                 isLocked
                   ? `Locked on DMarket cooldown: ${cooldown?.formatted} remaining`
-                  : `List on DMarket at Oracle price ($${targetPrice.toFixed(2)})`
+                  : undefined
               }
             >
-              {isProcessing ? (
-                <Loader2 size={11} className="spin" />
-              ) : isLocked ? (
-                <Clock size={11} />
-              ) : (
-                <PlusCircle size={12} />
-              )}
-              <span>
-                {isLocked ? cooldown?.formatted : `List for $${targetPrice.toFixed(2)}`}
-              </span>
+              {isLocked ? <Clock size={12} /> : <Tag size={12} />}
+              <span>{isLocked ? cooldown?.formatted : "Set Price & List"}</span>
             </button>
-
-            <button
-              onClick={() => !isLocked && onOpenCreateModal(item)}
-              disabled={isProcessing || isLocked}
-              className="btn btn-secondary btn-sm"
-              style={{
-                padding: "5px 6px",
-                fontSize: "11px",
-                fontWeight: 700,
-                opacity: isLocked ? 0.65 : 1,
-                cursor: isLocked ? "not-allowed" : "pointer",
-              }}
-              title={
-                isLocked
-                  ? `Locked on DMarket cooldown: ${cooldown?.formatted} remaining`
-                  : "Set custom listing price manually"
-              }
-            >
-              <Edit3 size={11} />
-            </button>
-          </>
-        ) : (
-          <button
-            onClick={() => !isLocked && onOpenCreateModal(item)}
-            disabled={isProcessing || isLocked}
-            className="btn btn-secondary btn-sm"
-            style={{
-              flex: 1,
-              fontWeight: 700,
-              fontSize: "11px",
-              padding: "4px 6px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "4px",
-              opacity: isLocked ? 0.65 : 1,
-              cursor: isLocked ? "not-allowed" : "pointer",
-            }}
-            title={
-              isLocked
-                ? `Locked on DMarket cooldown: ${cooldown?.formatted} remaining`
-                : undefined
-            }
-          >
-            {isLocked ? <Clock size={12} /> : <Tag size={12} />}
-            <span>{isLocked ? cooldown?.formatted : "Set Price & List"}</span>
-          </button>
-        )}
+          )}
         </div>
       </div>
     </div>

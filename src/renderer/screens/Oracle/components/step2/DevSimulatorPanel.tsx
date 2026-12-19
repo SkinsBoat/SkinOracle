@@ -1,22 +1,22 @@
-import React from "react";
-import { Link } from "react-router-dom";
 import {
-  Database,
-  RotateCw,
   AlertTriangle,
   Check,
-  Sparkles,
-  Loader2,
-  Zap,
+  Database,
   Globe,
+  Loader2,
+  RotateCw,
+  Sparkles,
+  Zap,
 } from "lucide-react";
+import React from "react";
+import { Link } from "react-router-dom";
+import { FEATURE_FLAGS } from "../../../../../shared/featureFlags";
 import {
   evaluateTrendHealth,
   formatTrendDate,
   formatTrendDateRange,
   TrendHealthStatus,
 } from "../../utils/oracleUtils";
-import { FEATURE_FLAGS } from "../../../../../shared/featureFlags";
 
 interface DevSimulatorPanelProps {
   trendStats: {
@@ -131,7 +131,10 @@ export const DevSimulatorPanel: React.FC<DevSimulatorPanelProps> = ({
               <span
                 style={{
                   ...styles.dateLagText,
-                  ...getDateLagStyle(trendHealth.isStale, trendHealth.isDecaying),
+                  ...getDateLagStyle(
+                    trendHealth.isStale,
+                    trendHealth.isDecaying,
+                  ),
                 }}
               >
                 (
@@ -156,10 +159,10 @@ export const DevSimulatorPanel: React.FC<DevSimulatorPanelProps> = ({
           <AlertTriangle size={14} />
           <div style={styles.insufficientContent}>
             <span>
-              Baseline building: Minimum 3 days of trend required for Nexus engine
-              (Recommended: 7 days). Items without 3 days of trend lock to $0.00
-              for capital safety. Build price cache in Step 1 daily to accumulate
-              history, or ingest verified community datasets.
+              Baseline building: Minimum 3 days of trend required for Nexus
+              engine (Recommended: 7 days). Items without 3 days of trend lock
+              to $0.00 for capital safety. Build price cache in Step 1 daily to
+              accumulate history, or ingest verified community datasets.
             </span>
             {FEATURE_FLAGS.TREND_MARKET && (
               <Link to="/trend-market" style={styles.marketLink}>
@@ -173,10 +176,7 @@ export const DevSimulatorPanel: React.FC<DevSimulatorPanelProps> = ({
 
       {trendHealth.isStale && trendStats && (
         <div style={styles.criticalStaleAlert}>
-          <AlertTriangle
-            size={16}
-            style={styles.alertIcon}
-          />
+          <AlertTriangle size={16} style={styles.alertIcon} />
           <div>
             <div style={styles.alertHeading}>
               CRITICAL STALENESS WARNING ({trendHealth.daysSinceLatest} Days
@@ -199,10 +199,7 @@ export const DevSimulatorPanel: React.FC<DevSimulatorPanelProps> = ({
 
       {trendHealth.isDecaying && trendStats && (
         <div style={styles.decayingAlert}>
-          <AlertTriangle
-            size={16}
-            style={styles.alertIcon}
-          />
+          <AlertTriangle size={16} style={styles.alertIcon} />
           <div>
             <div style={styles.alertHeading}>
               DECAYING TREND CAUTION ({trendHealth.daysSinceLatest} Days Old)
@@ -221,10 +218,7 @@ export const DevSimulatorPanel: React.FC<DevSimulatorPanelProps> = ({
 
       {trendHealth.hasContinuityGap && !trendHealth.isStale && trendStats && (
         <div style={styles.decayingAlert}>
-          <AlertTriangle
-            size={16}
-            style={styles.alertIcon}
-          />
+          <AlertTriangle size={16} style={styles.alertIcon} />
           <div>
             <div style={styles.alertHeading}>
               DATA CONTINUITY GAP ({trendHealth.missingDaysInRange} Missing
@@ -234,10 +228,9 @@ export const DevSimulatorPanel: React.FC<DevSimulatorPanelProps> = ({
               There are{" "}
               <strong>{trendHealth.missingDaysInRange} missing days</strong>{" "}
               between {formatTrendDate(trendStats.oldestDate)} and{" "}
-              {formatTrendDate(trendStats.latestDate)} (
-              {trendStats.daysCount} of {trendHealth.spanDays} days captured).
-              More than 3 missing days blocks Nexus Pro until continuity is
-              restored.
+              {formatTrendDate(trendStats.latestDate)} ({trendStats.daysCount}{" "}
+              of {trendHealth.spanDays} days captured). More than 3 missing days
+              blocks Nexus Pro until continuity is restored.
             </span>
           </div>
         </div>
@@ -325,9 +318,7 @@ export const DevSimulatorPanel: React.FC<DevSimulatorPanelProps> = ({
 
             {/* Action 2: Simulate Date Override Selector */}
             <div style={styles.simDateGroup}>
-              <span style={styles.simDateLabel}>
-                Simulate Date:
-              </span>
+              <span style={styles.simDateLabel}>Simulate Date:</span>
               <select
                 value={simulatedDate || ""}
                 onChange={(e) => handleSetSimulatedDate(e.target.value || null)}
@@ -380,7 +371,10 @@ function getTrendBadgeStyle(isStale?: boolean): React.CSSProperties {
   };
 }
 
-function getDateLagStyle(isStale?: boolean, isDecaying?: boolean): React.CSSProperties {
+function getDateLagStyle(
+  isStale?: boolean,
+  isDecaying?: boolean,
+): React.CSSProperties {
   let color = "var(--so-text-muted)";
   if (isStale) color = "var(--so-danger-text, #ef4444)";
   else if (isDecaying) color = "var(--so-warning-text, #f59e0b)";

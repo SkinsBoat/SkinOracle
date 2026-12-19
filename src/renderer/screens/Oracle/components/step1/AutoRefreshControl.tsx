@@ -1,4 +1,3 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ChevronDown,
   Loader2,
@@ -7,19 +6,19 @@ import {
   Square,
   Timer,
 } from "lucide-react";
-import { useOracleStore } from "../../../../store/useOracleStore";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import type { AutoRefreshStatus } from "../../../../../shared/types/autoRefresh.types";
 import { useAutoRefreshStore } from "../../../../store/useAutoRefreshStore";
+import { useOracleStore } from "../../../../store/useOracleStore";
 import {
-  loadIntervalPreference,
-  saveIntervalPreference,
-  loadSavedIntervalMinutes,
   formatInterval,
+  loadIntervalPreference,
   PRESET_MINUTES,
+  saveIntervalPreference,
   type CustomUnit,
 } from "../../../../utils/autoRefreshUtils";
 
 export { formatInterval };
-import type { AutoRefreshStatus } from "../../../../../shared/types/autoRefresh.types";
 
 export const AutoRefreshControl: React.FC = () => {
   const pricingProvider = useOracleStore((s) => s.pricingProvider);

@@ -1,23 +1,32 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import toast from 'react-hot-toast';
-import type { RaidAuditRow, RaidSeller } from '../../../../shared/types/raid.types';
-import type { WebRtcSessionInitResult } from '../../../../shared/types/webrtc.types';
-import type { DealExportPayload } from '../../../../shared/types/dealExport.types';
-import { useRaidPeerHost } from '../hooks/useRaidPeerHost';
-import type { NegotiationItemGroup } from '../utils/negotiationMath';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import toast from "react-hot-toast";
+import type { DealExportPayload } from "../../../../shared/types/dealExport.types";
+import type {
+  RaidAuditRow,
+  RaidSeller,
+} from "../../../../shared/types/raid.types";
+import type { WebRtcSessionInitResult } from "../../../../shared/types/webrtc.types";
+import { useRaidPeerHost } from "../hooks/useRaidPeerHost";
+import type { NegotiationItemGroup } from "../utils/negotiationMath";
 import {
   getNegotiationTotals,
   groupNegotiationItems,
   sortNegotiationItemsByAction,
-} from '../utils/negotiationMath';
-import { NegotiationBanners } from './negotiation/NegotiationBanners';
-import { NegotiationBundleSection } from './negotiation/NegotiationBundleSection';
-import { BundleEconomicsCard } from './negotiation/BundleEconomicsCard';
-import { BundleAdjustmentCard } from './negotiation/BundleAdjustmentCard';
-import { AgreementCard } from './negotiation/AgreementCard';
-import { ActivityFeedCard } from './negotiation/ActivityFeedCard';
-import { NegotiationFooter } from './negotiation/NegotiationFooter';
-import { NegotiationModalHeader } from './negotiation/NegotiationModalHeader';
+} from "../utils/negotiationMath";
+import { ActivityFeedCard } from "./negotiation/ActivityFeedCard";
+import { AgreementCard } from "./negotiation/AgreementCard";
+import { BundleAdjustmentCard } from "./negotiation/BundleAdjustmentCard";
+import { BundleEconomicsCard } from "./negotiation/BundleEconomicsCard";
+import { NegotiationBanners } from "./negotiation/NegotiationBanners";
+import { NegotiationBundleSection } from "./negotiation/NegotiationBundleSection";
+import { NegotiationFooter } from "./negotiation/NegotiationFooter";
+import { NegotiationModalHeader } from "./negotiation/NegotiationModalHeader";
 
 interface RaidNegotiationModalProps {
   seller: RaidSeller | null;
@@ -60,12 +69,12 @@ export const RaidNegotiationModal: React.FC<RaidNegotiationModalProps> = ({
   const initSession = useCallback(
     (itemCount: number): Promise<WebRtcSessionInitResult> => {
       const api = (window as any).electronAPI?.webrtc?.createSession;
-      if (typeof api !== 'function') {
+      if (typeof api !== "function") {
         return Promise.resolve({
           success: false,
-          code: 'IPC_UNAVAILABLE',
+          code: "IPC_UNAVAILABLE",
           message:
-            'Live billing bridge is not loaded. Restart the desktop app and try again.',
+            "Live billing bridge is not loaded. Restart the desktop app and try again.",
         });
       }
 
@@ -91,9 +100,7 @@ export const RaidNegotiationModal: React.FC<RaidNegotiationModalProps> = ({
 
   const [isExportingDeal, setIsExportingDeal] = useState(false);
   const [stackDuplicates, setStackDuplicates] = useState(true);
-  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(
-    new Set(),
-  );
+  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set());
   const autoCopiedRef = useRef(false);
 
   const state = session.state;
@@ -111,15 +118,12 @@ export const RaidNegotiationModal: React.FC<RaidNegotiationModalProps> = ({
   );
 
   const actionableCount = state
-    ? state.items.filter(
-        (item) => typeof item.counterPrice === 'number',
-      ).length
+    ? state.items.filter((item) => typeof item.counterPrice === "number").length
     : 0;
   const hasDuplicates = groups.some((group) => group.count > 1);
   const stacked = stackDuplicates && hasDuplicates;
   const locked = state?.dealLocked === true;
-  const chatEnabled =
-    session.transportMode === 'p2p' && session.guestConnected;
+  const chatEnabled = session.transportMode === "p2p" && session.guestConnected;
 
   const toggleGroupExpanded = (key: string) => {
     setExpandedGroups((previous) => {
@@ -133,15 +137,15 @@ export const RaidNegotiationModal: React.FC<RaidNegotiationModalProps> = ({
   const copyShareLink = useCallback(
     async (silent = false) => {
       if (!session.shareUrl) {
-        if (!silent) toast.error('Deal link is not ready yet.');
+        if (!silent) toast.error("Deal link is not ready yet.");
         return;
       }
       try {
         await navigator.clipboard.writeText(session.shareUrl);
-        toast.success('Live deal link copied to clipboard.');
+        toast.success("Live deal link copied to clipboard.");
       } catch {
         toast.error(
-          'Clipboard unavailable — select the link field below to copy it.',
+          "Clipboard unavailable — select the link field below to copy it.",
         );
       }
     },
@@ -178,11 +182,11 @@ export const RaidNegotiationModal: React.FC<RaidNegotiationModalProps> = ({
       toast.success(
         result?.filePath
           ? `Deal exported to ${result.filePath}`
-          : 'Deal PDF exported.',
+          : "Deal PDF exported.",
       );
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : 'Deal PDF export failed.',
+        error instanceof Error ? error.message : "Deal PDF export failed.",
       );
     } finally {
       setIsExportingDeal(false);
@@ -205,7 +209,7 @@ export const RaidNegotiationModal: React.FC<RaidNegotiationModalProps> = ({
   const handleAcceptCounter = useCallback(
     (itemId: string) => {
       session.acceptCounter(itemId);
-      toast.success('Counter-offer accepted.');
+      toast.success("Counter-offer accepted.");
     },
     [session],
   );
@@ -213,7 +217,7 @@ export const RaidNegotiationModal: React.FC<RaidNegotiationModalProps> = ({
   const handleDeclineCounter = useCallback(
     (itemId: string) => {
       session.declineCounter(itemId);
-      toast('Counter-offer declined.');
+      toast("Counter-offer declined.");
     },
     [session],
   );
@@ -231,7 +235,7 @@ export const RaidNegotiationModal: React.FC<RaidNegotiationModalProps> = ({
   const handleAcceptGroupCounters = useCallback(
     (group: NegotiationItemGroup) => {
       session.acceptCounters(group.items.map((item) => item.id));
-      toast.success('Stack counter-offers accepted.');
+      toast.success("Stack counter-offers accepted.");
     },
     [session],
   );
@@ -239,7 +243,7 @@ export const RaidNegotiationModal: React.FC<RaidNegotiationModalProps> = ({
   const handleDeclineGroupCounters = useCallback(
     (group: NegotiationItemGroup) => {
       session.declineCounters(group.items.map((item) => item.id));
-      toast('Stack counter-offers declined.');
+      toast("Stack counter-offers declined.");
     },
     [session],
   );
@@ -257,10 +261,10 @@ export const RaidNegotiationModal: React.FC<RaidNegotiationModalProps> = ({
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === "Escape") onClose();
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -358,40 +362,40 @@ export const RaidNegotiationModal: React.FC<RaidNegotiationModalProps> = ({
 
 const styles: Record<string, React.CSSProperties> = {
   overlay: {
-    position: 'fixed',
+    position: "fixed",
     inset: 0,
     zIndex: 1000,
-    backgroundColor: 'rgba(2, 6, 23, 0.78)',
-    backdropFilter: 'blur(6px)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '24px',
+    backgroundColor: "rgba(2, 6, 23, 0.78)",
+    backdropFilter: "blur(6px)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: "24px",
   },
   panel: {
-    width: 'min(1120px, 100%)',
-    maxHeight: '92vh',
-    overflowY: 'auto',
-    backgroundColor: '#0b0f14',
-    border: '1px solid #1e2430',
-    borderRadius: '16px',
-    boxShadow: '0 30px 80px rgba(0, 0, 0, 0.55)',
-    display: 'flex',
-    flexDirection: 'column',
+    width: "min(1120px, 100%)",
+    maxHeight: "92vh",
+    overflowY: "auto",
+    backgroundColor: "#0b0f14",
+    border: "1px solid #1e2430",
+    borderRadius: "16px",
+    boxShadow: "0 30px 80px rgba(0, 0, 0, 0.55)",
+    display: "flex",
+    flexDirection: "column",
   },
   body: {
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: '16px',
-    flexWrap: 'wrap',
-    padding: '16px 20px 0 20px',
+    display: "flex",
+    alignItems: "flex-start",
+    gap: "16px",
+    flexWrap: "wrap",
+    padding: "16px 20px 0 20px",
   },
   rightColumn: {
-    flex: '1 1 320px',
+    flex: "1 1 320px",
     minWidth: 0,
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '12px',
+    display: "flex",
+    flexDirection: "column",
+    gap: "12px",
   },
 };
 

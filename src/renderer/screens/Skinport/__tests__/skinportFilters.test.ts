@@ -1,4 +1,9 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
+import type {
+  SkinportMarketItem,
+  SkinportSale,
+} from "../../../../shared/types/skinport.types";
+import type { AcceptedPriceEntry } from "../../../hooks/useAcceptedPrices";
 import {
   buildCeilingMap,
   sortMarketItems,
@@ -6,11 +11,6 @@ import {
   type SkinportFeedEntry,
 } from "../utils/skinportFilters";
 import { calculateEventVelocity } from "../utils/skinportUtils";
-import type {
-  SkinportMarketItem,
-  SkinportSale,
-} from "../../../../shared/types/skinport.types";
-import type { AcceptedPriceEntry } from "../../../hooks/useAcceptedPrices";
 
 const accepted = (price: number, sss = 1.0): AcceptedPriceEntry => ({
   acceptedPrice: price,
@@ -36,11 +36,7 @@ const item = (
   updated_at: updatedAt,
 });
 
-const sale = (
-  name: string,
-  priceCents: number,
-  wear = 0.2,
-): SkinportSale =>
+const sale = (name: string, priceCents: number, wear = 0.2): SkinportSale =>
   ({
     marketHashName: name,
     salePrice: priceCents,
@@ -69,7 +65,9 @@ describe("sortSales", () => {
   ];
 
   it("orders newest-first by default", () => {
-    expect(sortSales(entries).map((e) => e.receivedAt)).toEqual([300, 200, 100]);
+    expect(sortSales(entries).map((e) => e.receivedAt)).toEqual([
+      300, 200, 100,
+    ]);
   });
 });
 
@@ -78,10 +76,7 @@ describe("sortMarketItems", () => {
     A: accepted(1000, 0.5),
     B: accepted(1000, 1.3),
   });
-  const items = [
-    item("A", 12, 100),
-    item("B", 9, 300),
-  ];
+  const items = [item("A", 12, 100), item("B", 9, 300)];
 
   it("orders by closeness ascending by default", () => {
     expect(

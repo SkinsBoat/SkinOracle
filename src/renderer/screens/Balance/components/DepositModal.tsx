@@ -1,14 +1,14 @@
-import React, { useState, useEffect, useCallback } from "react";
 import {
-  X,
-  ExternalLink,
-  ShieldCheck,
-  Coins,
-  RefreshCw,
-  CheckCircle2,
   AlertCircle,
+  CheckCircle2,
   Clock,
+  Coins,
+  ExternalLink,
+  RefreshCw,
+  ShieldCheck,
+  X,
 } from "lucide-react";
+import React, { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
 interface DepositModalProps {
@@ -18,12 +18,7 @@ interface DepositModalProps {
 }
 
 type DepositPhase =
-  | "input"
-  | "creating"
-  | "awaiting"
-  | "success"
-  | "failed"
-  | "timeout";
+  "input" | "creating" | "awaiting" | "success" | "failed" | "timeout";
 
 const MIN_DEPOSIT_USD = 11.0;
 const MAX_DEPOSIT_USD = 50.0;
@@ -42,9 +37,9 @@ export default function DepositModal({
   const [activeDepositId, setActiveDepositId] = useState<string | null>(null);
   const [activeInvoiceUrl, setActiveInvoiceUrl] = useState<string | null>(null);
   const [depositStatus, setDepositStatus] = useState<string>("waiting");
-const [countdown, setCountdown] = useState<number>(POLL_INTERVAL_SECONDS);
-const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
-const [isCheckingNow, setIsCheckingNow] = useState<boolean>(false);
+  const [countdown, setCountdown] = useState<number>(POLL_INTERVAL_SECONDS);
+  const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
+  const [isCheckingNow, setIsCheckingNow] = useState<boolean>(false);
 
   // Check deposit status with gateway
   const checkDepositStatus = useCallback(
@@ -335,17 +330,17 @@ const [isCheckingNow, setIsCheckingNow] = useState<boolean>(false);
               <button
                 type="button"
                 onClick={() => {
-                  if (activeDepositId) checkDepositStatus(activeDepositId, true);
+                  if (activeDepositId)
+                    checkDepositStatus(activeDepositId, true);
                 }}
                 disabled={isCheckingNow}
                 style={styles.manualCheckBtn}
                 title="Query NOWPayments directly for live confirmation"
               >
-                <RefreshCw
-                  size={14}
-                  className={isCheckingNow ? "spin" : ""}
-                />
-                <span>{isCheckingNow ? "Checking..." : "Check Status Now"}</span>
+                <RefreshCw size={14} className={isCheckingNow ? "spin" : ""} />
+                <span>
+                  {isCheckingNow ? "Checking..." : "Check Status Now"}
+                </span>
               </button>
 
               {activeInvoiceUrl && (
@@ -389,12 +384,15 @@ const [isCheckingNow, setIsCheckingNow] = useState<boolean>(false);
         {phase === "timeout" && (
           <div>
             <div style={styles.centerState}>
-              <Clock size={42} style={{ color: "#3b82f6", marginBottom: "12px" }} />
+              <Clock
+                size={42}
+                style={{ color: "#3b82f6", marginBottom: "12px" }}
+              />
               <h3 style={styles.stateTitle}>Monitoring Window Closed</h3>
               <p style={styles.stateSubtitle}>
-                The 20-minute live monitoring session has ended. Your transaction
-                continues to process on the blockchain and will be credited to
-                your balance as soon as it confirms.
+                The 20-minute live monitoring session has ended. Your
+                transaction continues to process on the blockchain and will be
+                credited to your balance as soon as it confirms.
               </p>
             </div>
             <div style={styles.actionsRow}>

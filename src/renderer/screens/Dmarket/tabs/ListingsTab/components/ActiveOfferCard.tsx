@@ -1,26 +1,29 @@
-import React from "react";
 import {
   AlertTriangle,
   CheckCircle2,
+  Clock,
+  Edit3,
   ExternalLink,
   Eye,
-  Edit3,
-  Trash2,
   Loader2,
-  Clock,
+  Trash2,
 } from "lucide-react";
-import { DmarketOfferItem, ListingAnalysis } from "../../../../../../shared/types";
+import React from "react";
 import {
-  getWearShortcut,
-  getTradeTitle,
+  DmarketOfferItem,
+  ListingAnalysis,
+} from "../../../../../../shared/types";
+import { buildSteamApisImageUrl } from "../../../../../../shared/utils/itemImageUrl";
+import { CopyMarketHashButton } from "../../../../../components/CopyMarketHashButton";
+import { SkinImage } from "../../../../../components/SkinImage";
+import TrendSparkline from "../../../../../components/TrendSparkline";
+import { dmarketLogo, steamLogo } from "../../../../../utils/marketLogos";
+import {
   formatItemFloat,
+  getTradeTitle,
+  getWearShortcut,
   isDmarketP2POffer,
 } from "../../../dmarket-utils";
-import { CopyMarketHashButton } from "../../../../../components/CopyMarketHashButton";
-import TrendSparkline from "../../../../../components/TrendSparkline";
-import { SkinImage } from "../../../../../components/SkinImage";
-import { buildSteamApisImageUrl } from "../../../../../../shared/utils/itemImageUrl";
-import { steamLogo, dmarketLogo } from "../../../../../utils/marketLogos";
 
 export interface ActiveOfferCardProps {
   offer: DmarketOfferItem;
@@ -59,9 +62,7 @@ export const ActiveOfferCard: React.FC<ActiveOfferCardProps> = ({
   const cleanTitle = match ? match[1] : fullTitle;
   const wearText = match
     ? match[2]
-    : offer.attributes?.exterior ||
-      offer.attributes?.cs2?.exterior ||
-      "";
+    : offer.attributes?.exterior || offer.attributes?.cs2?.exterior || "";
   const wearShortcut = getWearShortcut(wearText);
   const floatVal = formatItemFloat(offer);
 
@@ -510,81 +511,78 @@ export const ActiveOfferCard: React.FC<ActiveOfferCardProps> = ({
       </div>
 
       {/* Actions Container */}
-      <div
-        style={styles.actionContainer}
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div style={styles.actionContainer} onClick={(e) => e.stopPropagation()}>
         <div style={styles.actionRow}>
-        {analysis?.targetListingPrice && analysis.targetListingPrice > 0 ? (
+          {analysis?.targetListingPrice && analysis.targetListingPrice > 0 ? (
+            <button
+              onClick={() =>
+                !isLocked && onQuickUpdate(offer, analysis.targetListingPrice!)
+              }
+              disabled={isProcessing || isLocked}
+              className="btn btn-warning btn-sm"
+              style={{
+                flex: 1,
+                fontWeight: 700,
+                fontSize: "10.5px",
+                padding: "4px 6px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "3px",
+                opacity: isLocked ? 0.65 : 1,
+                cursor: isLocked ? "not-allowed" : "pointer",
+              }}
+              title={
+                isLocked
+                  ? `Locked on DMarket cooldown: ${cooldown?.formatted} remaining`
+                  : `Update to Oracle price ($${analysis.targetListingPrice.toFixed(2)})`
+              }
+            >
+              {isProcessing ? (
+                <Loader2 size={11} className="spin" />
+              ) : isLocked ? (
+                <Clock size={11} />
+              ) : (
+                <Edit3 size={11} />
+              )}
+              <span>{isLocked ? cooldown?.formatted : "Quick Match"}</span>
+            </button>
+          ) : null}
+
           <button
-            onClick={() =>
-              !isLocked && onQuickUpdate(offer, analysis.targetListingPrice!)
-            }
+            onClick={() => !isLocked && onEdit(offer)}
             disabled={isProcessing || isLocked}
-            className="btn btn-warning btn-sm"
+            className="btn btn-secondary btn-sm"
             style={{
-              flex: 1,
+              flex: analysis?.targetListingPrice ? 0.8 : 1,
               fontWeight: 700,
               fontSize: "10.5px",
               padding: "4px 6px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "3px",
               opacity: isLocked ? 0.65 : 1,
               cursor: isLocked ? "not-allowed" : "pointer",
             }}
             title={
               isLocked
                 ? `Locked on DMarket cooldown: ${cooldown?.formatted} remaining`
-                : `Update to Oracle price ($${analysis.targetListingPrice.toFixed(2)})`
+                : "Edit Price Manually"
             }
+          >
+            {isLocked ? <Clock size={11} /> : "Edit"}
+          </button>
+
+          <button
+            onClick={() => onDelete(offer)}
+            disabled={isProcessing}
+            className="btn btn-danger btn-sm"
+            style={{ padding: "4px 6px" }}
+            title="Delist from sale"
           >
             {isProcessing ? (
               <Loader2 size={11} className="spin" />
-            ) : isLocked ? (
-              <Clock size={11} />
             ) : (
-              <Edit3 size={11} />
+              <Trash2 size={12} />
             )}
-            <span>{isLocked ? cooldown?.formatted : "Quick Match"}</span>
           </button>
-        ) : null}
-
-        <button
-          onClick={() => !isLocked && onEdit(offer)}
-          disabled={isProcessing || isLocked}
-          className="btn btn-secondary btn-sm"
-          style={{
-            flex: analysis?.targetListingPrice ? 0.8 : 1,
-            fontWeight: 700,
-            fontSize: "10.5px",
-            padding: "4px 6px",
-            opacity: isLocked ? 0.65 : 1,
-            cursor: isLocked ? "not-allowed" : "pointer",
-          }}
-          title={
-            isLocked
-              ? `Locked on DMarket cooldown: ${cooldown?.formatted} remaining`
-              : "Edit Price Manually"
-          }
-        >
-          {isLocked ? <Clock size={11} /> : "Edit"}
-        </button>
-
-        <button
-          onClick={() => onDelete(offer)}
-          disabled={isProcessing}
-          className="btn btn-danger btn-sm"
-          style={{ padding: "4px 6px" }}
-          title="Delist from sale"
-        >
-          {isProcessing ? (
-            <Loader2 size={11} className="spin" />
-          ) : (
-            <Trash2 size={12} />
-          )}
-        </button>
         </div>
       </div>
     </div>

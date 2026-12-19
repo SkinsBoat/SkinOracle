@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import { formatCsfloatItemName, getCsfloatSearchUrl } from "../csfloatUrls";
 
 describe("formatCsfloatItemName", () => {
@@ -51,19 +51,13 @@ describe("formatCsfloatItemName", () => {
     );
 
     // Non-StatTrak with (Vanilla)
-    expect(formatCsfloatItemName("★ Gut Knife (Vanilla)")).toBe(
-      "★ Gut Knife",
-    );
+    expect(formatCsfloatItemName("★ Gut Knife (Vanilla)")).toBe("★ Gut Knife");
 
     // Vanilla knife without star
-    expect(formatCsfloatItemName("Gut Knife (Vanilla)")).toBe(
-      "★ Gut Knife",
-    );
+    expect(formatCsfloatItemName("Gut Knife (Vanilla)")).toBe("★ Gut Knife");
 
     // StatTrak vanilla without (Vanilla) tag
-    expect(formatCsfloatItemName("★ StatTrak™ Gut Knife")).toBe(
-      "★ Gut Knife",
-    );
+    expect(formatCsfloatItemName("★ StatTrak™ Gut Knife")).toBe("★ Gut Knife");
 
     // StatTrak without star
     expect(formatCsfloatItemName("StatTrak™ Gut Knife (Vanilla)")).toBe(

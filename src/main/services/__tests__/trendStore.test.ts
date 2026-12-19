@@ -1,7 +1,7 @@
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import * as fs from "fs";
-import * as path from "path";
 import * as os from "os";
+import * as path from "path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { TrendStore } from "../trendStore";
 
 describe("TrendStore SQLite Service", () => {
@@ -176,9 +176,7 @@ describe("TrendStore SQLite Service", () => {
     const stats = await store.getStats();
     expect(stats.daysCount).toBe(30);
 
-    const cutoff = new Date(
-      `${store.getEffectiveDate()}T00:00:00.000Z`,
-    );
+    const cutoff = new Date(`${store.getEffectiveDate()}T00:00:00.000Z`);
     cutoff.setUTCDate(cutoff.getUTCDate() - 29);
     expect(stats.oldestDate).toBe(cutoff.toISOString().slice(0, 10));
     expect(stats.latestDate).toBe(store.getEffectiveDate());
@@ -244,9 +242,9 @@ describe("TrendStore SQLite Service", () => {
       "Item A": { l: [{ m: "csfloat", p: 10.0 }] },
     };
 
-    await expect(
-      store.saveDailySnapshots(cache, "2026-10)13"),
-    ).rejects.toThrow("Invalid snapshot date");
+    await expect(store.saveDailySnapshots(cache, "2026-10)13")).rejects.toThrow(
+      "Invalid snapshot date",
+    );
 
     store.setSimulatedDate("2026-10)13");
     expect(store.getSimulatedDate()).toBeNull();

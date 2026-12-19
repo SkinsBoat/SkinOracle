@@ -48,4 +48,3 @@ export function setupBalanceIPC() {
     return res.data;
   });
 }
-

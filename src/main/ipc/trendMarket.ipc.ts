@@ -1,14 +1,16 @@
-import { ipcMain } from 'electron';
-import axios from 'axios';
-import { saasAxios } from '../services/saasAxios';
-import { trendStore } from '../services/trendStore';
-import { broadcastTrendStoreUpdated } from './trendEvents';
+import axios from "axios";
+import { ipcMain } from "electron";
+import {
+  featureDisabledResponse,
+  FEATURE_FLAGS,
+  TREND_MARKET_FEATURE_NAME,
+} from "../../shared/featureFlags";
 import {
   isRequestHeldError,
   isStorageUnavailableError,
   REQUEST_HOLD_MESSAGE,
   STORAGE_UNAVAILABLE_MESSAGE,
-} from '../../shared/utils/apiErrors';
+} from "../../shared/utils/apiErrors";
 import {
   clampInt,
   isTrendPackId,
@@ -16,21 +18,19 @@ import {
   sanitizeSkinName,
   sanitizeTitle,
   TREND_EXPORT_MAX_DAYS,
-} from '../../shared/utils/trendMarketParams';
+} from "../../shared/utils/trendMarketParams";
 import {
+  TREND_MARKET_CONFIRM_UPLOAD,
+  TREND_MARKET_DELETE_LISTING,
   TREND_MARKET_LISTINGS,
+  TREND_MARKET_MY_LISTING,
   TREND_MARKET_PREVIEW,
   TREND_MARKET_PURCHASE,
   TREND_MARKET_UPLOAD_URL,
-  TREND_MARKET_CONFIRM_UPLOAD,
-  TREND_MARKET_MY_LISTING,
-  TREND_MARKET_DELETE_LISTING,
-} from '../constants/apiUrls';
-import {
-  FEATURE_FLAGS,
-  TREND_MARKET_FEATURE_NAME,
-  featureDisabledResponse,
-} from '../../shared/featureFlags';
+} from "../constants/apiUrls";
+import { saasAxios } from "../services/saasAxios";
+import { trendStore } from "../services/trendStore";
+import { broadcastTrendStoreUpdated } from "./trendEvents";
 
 export interface TrendMarketHeldResult {
   success: false;
@@ -50,21 +50,23 @@ function toHeldResult(err: any): TrendMarketHeldResult | null {
   if (isStorageUnavailableError(err)) {
     return {
       success: false,
-      code: 'STORAGE_UNAVAILABLE',
+      code: "STORAGE_UNAVAILABLE",
       message: STORAGE_UNAVAILABLE_MESSAGE,
     };
   }
   if (isRequestHeldError(err)) {
     return {
       success: false,
-      code: err?.code || 'ENGINE_RESTART_HOLD',
+      code: err?.code || "ENGINE_RESTART_HOLD",
       message: REQUEST_HOLD_MESSAGE,
     };
   }
   return null;
 }
 
-async function guarded<T>(fn: () => Promise<T>): Promise<T | TrendMarketHeldResult> {
+async function guarded<T>(
+  fn: () => Promise<T>,
+): Promise<T | TrendMarketHeldResult> {
   try {
     return await fn();
   } catch (err: any) {
@@ -94,7 +96,7 @@ export function setupTrendMarketIPC() {
     };
     const disabledPreview = {
       ...disabled,
-      packId: '',
+      packId: "",
       availableSkins: [],
       chartData: null,
     };
@@ -103,27 +105,38 @@ export function setupTrendMarketIPC() {
       listing: null,
       totalSales: 0,
       totalEarnedCredits: 0,
-      formattedEarned: '$0.00',
+      formattedEarned: "$0.00",
     };
 
-    ipcMain.handle('trend-market:get-listings', async () => disabledListings);
-    ipcMain.handle('trend-market:preview-skin', async () => disabledPreview);
-    ipcMain.handle('trend-market:purchase-pack', async () => disabled);
-    ipcMain.handle('trend-market:upload-pack', async () => disabled);
-    ipcMain.handle('trend-market:get-my-listing', async () => disabledMyListing);
-    ipcMain.handle('trend-market:delete-listing', async () => disabled);
-    ipcMain.handle('trend-market:get-export-preview', async () => disabled);
+    ipcMain.handle("trend-market:get-listings", async () => disabledListings);
+    ipcMain.handle("trend-market:preview-skin", async () => disabledPreview);
+    ipcMain.handle("trend-market:purchase-pack", async () => disabled);
+    ipcMain.handle("trend-market:upload-pack", async () => disabled);
+    ipcMain.handle(
+      "trend-market:get-my-listing",
+      async () => disabledMyListing,
+    );
+    ipcMain.handle("trend-market:delete-listing", async () => disabled);
+    ipcMain.handle("trend-market:get-export-preview", async () => disabled);
 
     console.warn(
-      '[TrendMarket] Feature disabled (FEATURE_FLAGS.TREND_MARKET=false); IPC endpoints return a disabled response.',
+      "[TrendMarket] Feature disabled (FEATURE_FLAGS.TREND_MARKET=false); IPC endpoints return a disabled response.",
     );
     return;
   }
 
   // 1. Get paginated marketplace listings
   ipcMain.handle(
-    'trend-market:get-listings',
-    async (_, params?: { page?: number; limit?: number; sort?: string; search?: string }) => {
+    "trend-market:get-listings",
+    async (
+      _,
+      params?: {
+        page?: number;
+        limit?: number;
+        sort?: string;
+        search?: string;
+      },
+    ) => {
       const res = await saasAxios.get(TREND_MARKET_LISTINGS, {
         params: sanitizeListingParams(params),
       });
@@ -133,10 +146,10 @@ export function setupTrendMarketIPC() {
 
   // 2. Query preview chart data for a specific skin
   ipcMain.handle(
-    'trend-market:preview-skin',
+    "trend-market:preview-skin",
     async (_, packId: string, skinName?: string) => {
       if (!isTrendPackId(packId)) {
-        throw new Error('Invalid trend pack id.');
+        throw new Error("Invalid trend pack id.");
       }
       const safeSkinName = sanitizeSkinName(skinName);
       const res = await saasAxios.get(TREND_MARKET_PREVIEW(packId), {
@@ -147,14 +160,16 @@ export function setupTrendMarketIPC() {
   );
 
   // 3. Purchase pack & full-replace local SQLite trend history
-  ipcMain.handle('trend-market:purchase-pack', (_, packId: string) =>
+  ipcMain.handle("trend-market:purchase-pack", (_, packId: string) =>
     guarded(async () => {
       // Step A: Authoritative purchase & debit via saas-api
       const res = await saasAxios.post(TREND_MARKET_PURCHASE(packId));
       const downloadUrl = res.data?.downloadUrl;
 
       if (!downloadUrl) {
-        throw new Error('Purchase succeeded but no download URL was returned from SaaS backend.');
+        throw new Error(
+          "Purchase succeeded but no download URL was returned from SaaS backend.",
+        );
       }
 
       // Step B: Direct in-memory stream download from Cloudflare R2 and full
@@ -173,7 +188,7 @@ export function setupTrendMarketIPC() {
 
   // 4. Export local SQLite trend history and upload to Cloudflare R2
   ipcMain.handle(
-    'trend-market:upload-pack',
+    "trend-market:upload-pack",
     (_, options: { title: string; days?: number }) =>
       guarded(async () => {
         const title = sanitizeTitle(options?.title);
@@ -192,13 +207,15 @@ export function setupTrendMarketIPC() {
           uploadUrlRes.data;
 
         if (!uploadUrl || !uploadId) {
-          throw new Error('SaaS backend did not return a Cloudflare R2 upload URL.');
+          throw new Error(
+            "SaaS backend did not return a Cloudflare R2 upload URL.",
+          );
         }
 
         // Step C: Direct PUT of the gzipped buffer to the real Cloudflare R2 presigned URL
         await axios.put(uploadUrl, exportResult.payloadBuffer, {
           headers: {
-            'Content-Type': 'application/gzip',
+            "Content-Type": "application/gzip",
           },
           maxContentLength: 100 * 1024 * 1024,
           maxBodyLength: 100 * 1024 * 1024,
@@ -226,13 +243,13 @@ export function setupTrendMarketIPC() {
   );
 
   // 5. Get seller's active listing + earnings summary
-  ipcMain.handle('trend-market:get-my-listing', async () => {
+  ipcMain.handle("trend-market:get-my-listing", async () => {
     const res = await saasAxios.get(TREND_MARKET_MY_LISTING);
     return res.data;
   });
 
   // 6. Delete seller's active listing
-  ipcMain.handle('trend-market:delete-listing', () =>
+  ipcMain.handle("trend-market:delete-listing", () =>
     guarded(async () => {
       const res = await saasAxios.delete(TREND_MARKET_DELETE_LISTING);
       return { ...res.data, success: true as const };
@@ -240,9 +257,12 @@ export function setupTrendMarketIPC() {
   );
 
   // 7. Preview local export stats without uploading
-  ipcMain.handle('trend-market:get-export-preview', async (_, days?: number) => {
-    return trendStore.exportTrendPackPayload(
-      clampInt(days, 1, TREND_EXPORT_MAX_DAYS, 30),
-    );
-  });
+  ipcMain.handle(
+    "trend-market:get-export-preview",
+    async (_, days?: number) => {
+      return trendStore.exportTrendPackPayload(
+        clampInt(days, 1, TREND_EXPORT_MAX_DAYS, 30),
+      );
+    },
+  );
 }

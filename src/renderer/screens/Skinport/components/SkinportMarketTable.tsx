@@ -1,7 +1,7 @@
-import React from "react";
 import { CheckSquare, ExternalLink, Eye, Square } from "lucide-react";
-import { CopyMarketHashButton } from "../../../components/CopyMarketHashButton";
+import React from "react";
 import type { SkinportMarketItem } from "../../../../shared/types/skinport.types";
+import { CopyMarketHashButton } from "../../../components/CopyMarketHashButton";
 import type { CeilingMap } from "../utils/skinportFilters";
 import {
   computeCloseness,
@@ -36,7 +36,8 @@ export const SkinportMarketTable: React.FC<SkinportMarketTableProps> = ({
 }) => {
   const rows = items.slice(0, MAX_ROWS);
   const overflow = items.length - rows.length;
-  const allSelected = rows.length > 0 && rows.every((i) => selected[i.market_hash_name]);
+  const allSelected =
+    rows.length > 0 && rows.every((i) => selected[i.market_hash_name]);
 
   return (
     <div style={styles.wrapper}>
@@ -48,7 +49,9 @@ export const SkinportMarketTable: React.FC<SkinportMarketTableProps> = ({
                 type="button"
                 onClick={() => onToggleSelectAll(!allSelected)}
                 style={styles.checkBtn}
-                title={allSelected ? "Deselect all visible" : "Select all visible"}
+                title={
+                  allSelected ? "Deselect all visible" : "Select all visible"
+                }
               >
                 {allSelected ? <CheckSquare size={14} /> : <Square size={14} />}
               </button>

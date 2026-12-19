@@ -1,13 +1,13 @@
-import { ipcMain } from "electron";
 import axios from "axios";
-import { STEAM_COMMUNITY_SITE, STEAM_INVENTORY } from "../constants/apiUrls";
-import { getAppUserAgent } from "../constants/userAgent";
+import { ipcMain } from "electron";
 import type {
   SteamInventoryAsset,
   SteamInventoryAssetProperties,
   SteamInventoryDescription,
   SteamInventoryResponse,
 } from "../../shared/types/steam.types";
+import { STEAM_COMMUNITY_SITE, STEAM_INVENTORY } from "../constants/apiUrls";
+import { getAppUserAgent } from "../constants/userAgent";
 
 // ─────────────────────────────────────────────────────────────────
 // RAID — Steam Community CS2 inventory
@@ -76,8 +76,7 @@ ipcMain.handle(
         const data = res.data as SteamInventoryResponse;
         if (!data || data.success !== 1) {
           throw new Error(
-            data?.Error ||
-              "Steam inventory is private, unavailable, or empty.",
+            data?.Error || "Steam inventory is private, unavailable, or empty.",
           );
         }
 

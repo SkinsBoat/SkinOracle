@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { isSteamApisImage } from "../../shared/utils/urlSecurity";
 import { buildSteamApisImageUrl } from "../../shared/utils/itemImageUrl";
+import { isSteamApisImage } from "../../shared/utils/urlSecurity";
 
 export interface SkinImageProps {
   src?: string;

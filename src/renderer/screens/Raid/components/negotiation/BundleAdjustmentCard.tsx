@@ -1,5 +1,5 @@
-import React from 'react';
-import { formatAdjustmentPct } from './negotiationUi';
+import React from "react";
+import { formatAdjustmentPct } from "./negotiationUi";
 
 interface BundleAdjustmentCardProps {
   discountPct: number;
@@ -8,9 +8,11 @@ interface BundleAdjustmentCardProps {
 }
 
 /** Sidebar card: seller discount / neutral / buyer premium slider. */
-export const BundleAdjustmentCard: React.FC<
-  BundleAdjustmentCardProps
-> = ({ discountPct, disabled, onChange }) => (
+export const BundleAdjustmentCard: React.FC<BundleAdjustmentCardProps> = ({
+  discountPct,
+  disabled,
+  onChange,
+}) => (
   <section style={styles.card}>
     <div style={styles.cardHeader}>
       <span style={styles.cardTitle}>Bundle Adjustment</span>
@@ -44,57 +46,57 @@ export const BundleAdjustmentCard: React.FC<
 
 const styles: Record<string, React.CSSProperties> = {
   card: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '8px',
-    padding: '12px',
-    borderRadius: '10px',
-    backgroundColor: '#131720',
-    border: '1px solid #1e2430',
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    padding: "12px",
+    borderRadius: "10px",
+    backgroundColor: "#131720",
+    border: "1px solid #1e2430",
   },
   cardHeader: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '7px',
-    minHeight: '17px',
+    display: "flex",
+    alignItems: "center",
+    gap: "7px",
+    minHeight: "17px",
   },
   cardTitle: {
-    fontSize: '11.5px',
+    fontSize: "11.5px",
     fontWeight: 800,
-    color: '#e2e8f0',
-    letterSpacing: '0.2px',
+    color: "#e2e8f0",
+    letterSpacing: "0.2px",
     flex: 1,
   },
   discountValue: {
-    fontSize: '12px',
+    fontSize: "12px",
     fontWeight: 900,
-    color: '#38bdf8',
+    color: "#38bdf8",
   },
   range: {
-    width: '100%',
-    accentColor: '#2563eb',
-    cursor: 'pointer',
+    width: "100%",
+    accentColor: "#2563eb",
+    cursor: "pointer",
   },
   rangeLabels: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    fontSize: '9.5px',
+    display: "flex",
+    justifyContent: "space-between",
+    fontSize: "9.5px",
     fontWeight: 700,
-    color: '#64748b',
+    color: "#64748b",
   },
   rangeHint: {
-    textAlign: 'center',
-    fontSize: '9px',
+    textAlign: "center",
+    fontSize: "9px",
     fontWeight: 700,
-    letterSpacing: '0.2px',
-    color: '#475569',
+    letterSpacing: "0.2px",
+    color: "#475569",
   },
 };
 
 function getAdjustmentValueStyle(value: number): React.CSSProperties {
   return {
     ...styles.discountValue,
-    color: value > 0 ? '#fbbf24' : value < 0 ? '#38bdf8' : '#e2e8f0',
+    color: value > 0 ? "#fbbf24" : value < 0 ? "#38bdf8" : "#e2e8f0",
   };
 }
 
@@ -102,6 +104,6 @@ function getRangeStyle(disabled: boolean): React.CSSProperties {
   return {
     ...styles.range,
     opacity: disabled ? 0.45 : 1,
-    cursor: disabled ? 'not-allowed' : 'pointer',
+    cursor: disabled ? "not-allowed" : "pointer",
   };
 }

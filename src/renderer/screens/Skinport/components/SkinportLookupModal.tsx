@@ -1,6 +1,6 @@
 import React from "react";
-import { ItemPreviewModal } from "../../../components/ItemPreviewModal";
 import type { ItemPreviewData } from "../../../components/ItemPreviewModal";
+import { ItemPreviewModal } from "../../../components/ItemPreviewModal";
 
 export type SkinportLookupItem = ItemPreviewData;
 

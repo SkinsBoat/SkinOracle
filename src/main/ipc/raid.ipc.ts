@@ -1,11 +1,11 @@
 import { app, BrowserWindow, clipboard, dialog, ipcMain } from "electron";
 import * as fs from "fs";
 import * as path from "path";
-import { RaidOfferPayload } from "../../shared/types/raid.types";
-import { DealExportPayload } from "../../shared/types/dealExport.types";
-import { buildOfferHtml } from "../../shared/offerHtml";
 import { buildDealHtml } from "../../shared/dealHtml";
+import { buildOfferHtml } from "../../shared/offerHtml";
 import { parseStorefrontClipboard } from "../../shared/raidStorefront";
+import { DealExportPayload } from "../../shared/types/dealExport.types";
+import { RaidOfferPayload } from "../../shared/types/raid.types";
 
 // ─────────────────────────────────────────────────────────────────
 // RAID — Purchase Offer PDF export
@@ -36,64 +36,66 @@ ipcMain.handle("raid:paste-storefront", () =>
   parseStorefrontClipboard(clipboard.readText()),
 );
 
-ipcMain.handle("raid:export-offer", async (event, payload: RaidOfferPayload) => {
-  if (!payload || !payload.seller || !Array.isArray(payload.rows)) {
-    throw new Error("Invalid offer payload.");
-  }
-
-  const parent = BrowserWindow.fromWebContents(event.sender);
-  const date = new Date().toISOString().slice(0, 10);
-  const defaultPath = `purchase-offer-${sanitizeFileName(
-    payload.seller.name,
-  )}-${date}.pdf`;
-  const dialogOptions = {
-    title: "Export Purchase Offer",
-    defaultPath,
-    filters: [{ name: "PDF", extensions: ["pdf"] }],
-  };
-
-  const result = parent
-    ? await dialog.showSaveDialog(parent, dialogOptions)
-    : await dialog.showSaveDialog(dialogOptions);
-
-  if (result.canceled || !result.filePath) {
-    return { canceled: true as const };
-  }
-
-  const html = buildOfferHtml(payload);
-  const tmpHtml = path.join(
-    app.getPath("temp"),
-    `purchase-offer-${Date.now()}.html`,
-  );
-  fs.writeFileSync(tmpHtml, html, "utf8");
-
-  const win = new BrowserWindow({
-    show: false,
-    webPreferences: {
-      sandbox: true,
-      contextIsolation: true,
-      nodeIntegration: false,
-    },
-  });
-
-  try {
-    await win.loadFile(tmpHtml);
-    const pdf = await win.webContents.printToPDF({
-      printBackground: true,
-      preferCSSPageSize: true,
-    });
-    fs.writeFileSync(result.filePath, pdf);
-    return { canceled: false as const, filePath: result.filePath };
-  } finally {
-    win.destroy();
-    try {
-      fs.unlinkSync(tmpHtml);
-    } catch {
-      // Temp cleanup is best-effort.
+ipcMain.handle(
+  "raid:export-offer",
+  async (event, payload: RaidOfferPayload) => {
+    if (!payload || !payload.seller || !Array.isArray(payload.rows)) {
+      throw new Error("Invalid offer payload.");
     }
-  }
-});
 
+    const parent = BrowserWindow.fromWebContents(event.sender);
+    const date = new Date().toISOString().slice(0, 10);
+    const defaultPath = `purchase-offer-${sanitizeFileName(
+      payload.seller.name,
+    )}-${date}.pdf`;
+    const dialogOptions = {
+      title: "Export Purchase Offer",
+      defaultPath,
+      filters: [{ name: "PDF", extensions: ["pdf"] }],
+    };
+
+    const result = parent
+      ? await dialog.showSaveDialog(parent, dialogOptions)
+      : await dialog.showSaveDialog(dialogOptions);
+
+    if (result.canceled || !result.filePath) {
+      return { canceled: true as const };
+    }
+
+    const html = buildOfferHtml(payload);
+    const tmpHtml = path.join(
+      app.getPath("temp"),
+      `purchase-offer-${Date.now()}.html`,
+    );
+    fs.writeFileSync(tmpHtml, html, "utf8");
+
+    const win = new BrowserWindow({
+      show: false,
+      webPreferences: {
+        sandbox: true,
+        contextIsolation: true,
+        nodeIntegration: false,
+      },
+    });
+
+    try {
+      await win.loadFile(tmpHtml);
+      const pdf = await win.webContents.printToPDF({
+        printBackground: true,
+        preferCSSPageSize: true,
+      });
+      fs.writeFileSync(result.filePath, pdf);
+      return { canceled: false as const, filePath: result.filePath };
+    } finally {
+      win.destroy();
+      try {
+        fs.unlinkSync(tmpHtml);
+      } catch {
+        // Temp cleanup is best-effort.
+      }
+    }
+  },
+);
 
 ipcMain.handle(
   "raid:export-negotiation-deal",

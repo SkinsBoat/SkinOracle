@@ -10,20 +10,19 @@
  * rebroadcast. Ceilings/spreads never enter `NegotiationState`.
  */
 
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
-import Peer from 'peerjs';
-import type { DataConnection } from 'peerjs';
+import type { DataConnection } from "peerjs";
+import Peer from "peerjs";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type {
   RaidAuditRow,
   RaidSeller,
-} from '../../../../shared/types/raid.types';
-import { SKINSBOAT_DEAL_URL } from '../../../constants/brandUrls';
+} from "../../../../shared/types/raid.types";
+import type {
+  WebRtcIceServer,
+  WebRtcSessionInitFailure,
+  WebRtcSessionInitResult,
+} from "../../../../shared/types/webrtc.types";
+import { SKINSBOAT_DEAL_URL } from "../../../constants/brandUrls";
 import type {
   NegotiationChatMessage,
   NegotiationState,
@@ -31,25 +30,20 @@ import type {
   PeerMessage,
   PeerWireMessage,
   RaidPeerStatus,
-} from '../types/negotiation.types';
+} from "../types/negotiation.types";
+import { buildDealShareUrl } from "../utils/negotiationRoom";
 import {
   applyPeerMessage,
   clampGlobalDiscountPct,
   createNegotiationState,
   isNegotiationMarketplace,
   parsePeerMessage,
-} from '../utils/negotiationState';
-import { buildDealShareUrl } from '../utils/negotiationRoom';
-import type {
-  WebRtcIceServer,
-  WebRtcSessionInitFailure,
-  WebRtcSessionInitResult,
-} from '../../../../shared/types/webrtc.types';
+} from "../utils/negotiationState";
 
 const DEFAULT_STUN_SERVERS: WebRtcIceServer[] = [
-  { urls: 'stun:stun.l.google.com:19302' },
-  { urls: 'stun:stun1.l.google.com:19302' },
-  { urls: 'stun:global.stun.twilio.com:3478' },
+  { urls: "stun:stun.l.google.com:19302" },
+  { urls: "stun:stun1.l.google.com:19302" },
+  { urls: "stun:global.stun.twilio.com:3478" },
 ];
 
 const HEARTBEAT_INTERVAL_MS = 3000;
@@ -126,20 +120,20 @@ function createLocalId(): string {
 
 function describePeerError(type: string | undefined): string {
   switch (type) {
-    case 'browser-incompatible':
-      return 'This environment does not support WebRTC peer connections.';
-    case 'unavailable-id':
-      return 'Room code collision — start a new negotiation table.';
-    case 'network':
-    case 'socket-error':
-    case 'socket-closed':
-      return 'Signaling network unavailable. Check your connection and retry.';
-    case 'server-error':
-      return 'Signaling server unavailable. Retry in a moment.';
-    case 'peer-unavailable':
-      return 'Seller room is no longer available.';
+    case "browser-incompatible":
+      return "This environment does not support WebRTC peer connections.";
+    case "unavailable-id":
+      return "Room code collision — start a new negotiation table.";
+    case "network":
+    case "socket-error":
+    case "socket-closed":
+      return "Signaling network unavailable. Check your connection and retry.";
+    case "server-error":
+      return "Signaling server unavailable. Retry in a moment.";
+    case "peer-unavailable":
+      return "Seller room is no longer available.";
     default:
-      return 'Live connection failed. Retry the table.';
+      return "Live connection failed. Retry the table.";
   }
 }
 
@@ -155,14 +149,12 @@ export function useRaidPeerHost({
   const [remainingBalanceCents, setRemainingBalanceCents] = useState<
     number | null
   >(null);
-  const [sessionExpiresAt, setSessionExpiresAt] = useState<string | null>(
-    null,
-  );
+  const [sessionExpiresAt, setSessionExpiresAt] = useState<string | null>(null);
   const [billingError, setBillingError] =
     useState<WebRtcSessionInitFailure | null>(null);
-  const [status, setStatus] = useState<RaidPeerStatus>('idle');
+  const [status, setStatus] = useState<RaidPeerStatus>("idle");
   const [transportMode, setTransportMode] =
-    useState<NegotiationTransportMode>('connecting');
+    useState<NegotiationTransportMode>("connecting");
   const [peerRegistered, setPeerRegistered] = useState(false);
   const peerRegisteredRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
@@ -183,9 +175,7 @@ export function useRaidPeerHost({
   const stateRef = useRef<NegotiationState | null>(null);
   const chatRef = useRef<NegotiationChatMessage[]>([]);
   const heartbeatRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const reconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
-    null,
-  );
+  const reconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const watchdogRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const stoppedRef = useRef(true);
   const startingRef = useRef(false);
@@ -218,7 +208,7 @@ export function useRaidPeerHost({
       watchdogRef.current = null;
       if (stoppedRef.current) return;
       if (!connRef.current?.open && !peerRegisteredRef.current) {
-        setTransportMode('offline');
+        setTransportMode("offline");
       }
     }, P2P_CONNECT_TIMEOUT_MS);
   }, [clearWatchdog]);
@@ -279,8 +269,8 @@ export function useRaidPeerHost({
     setBillingError(null);
     setGuestConnected(false);
     setLatencyMs(null);
-    setStatus('idle');
-    setTransportMode('connecting');
+    setStatus("idle");
+    setTransportMode("connecting");
     peerRegisteredRef.current = false;
     setPeerRegistered(false);
     setError(null);
@@ -293,30 +283,30 @@ export function useRaidPeerHost({
     const initializeSession = initSessionRef.current;
 
     if (!currentSeller) {
-      setError('Scan a seller storefront before starting a live table.');
-      setStatus('error');
-      setTransportMode('offline');
+      setError("Scan a seller storefront before starting a live table.");
+      setStatus("error");
+      setTransportMode("offline");
       return;
     }
     const marketplace = currentSeller.marketplace;
     if (!isNegotiationMarketplace(marketplace)) {
       setError(
-        'Live negotiation is available for Skinport, CSFloat, and DMarket storefronts.',
+        "Live negotiation is available for Skinport, CSFloat, and DMarket storefronts.",
       );
-      setStatus('error');
-      setTransportMode('offline');
+      setStatus("error");
+      setTransportMode("offline");
       return;
     }
-    if (typeof RTCPeerConnection === 'undefined') {
-      setError('This environment does not support WebRTC peer connections.');
-      setStatus('error');
-      setTransportMode('offline');
+    if (typeof RTCPeerConnection === "undefined") {
+      setError("This environment does not support WebRTC peer connections.");
+      setStatus("error");
+      setTransportMode("offline");
       return;
     }
     if (!initializeSession) {
-      setError('Live session billing is unavailable. Restart the desktop app.');
-      setStatus('error');
-      setTransportMode('offline');
+      setError("Live session billing is unavailable. Restart the desktop app.");
+      setStatus("error");
+      setTransportMode("offline");
       return;
     }
 
@@ -328,8 +318,8 @@ export function useRaidPeerHost({
     clearReconnectTimer();
     clearWatchdog();
 
-    setStatus('initializing');
-    setTransportMode('connecting');
+    setStatus("initializing");
+    setTransportMode("connecting");
     peerRegisteredRef.current = false;
     setPeerRegistered(false);
     setError(null);
@@ -345,7 +335,7 @@ export function useRaidPeerHost({
     setChat([]);
 
     if (import.meta.env.DEV) {
-      console.info('[negotiation] deal page base', dealPageUrl);
+      console.info("[negotiation] deal page base", dealPageUrl);
     }
 
     const startHeartbeat = () => {
@@ -353,14 +343,11 @@ export function useRaidPeerHost({
       heartbeatRef.current = setInterval(() => {
         const conn = connRef.current;
         if (!conn || !conn.open) return;
-        send({ type: 'PEER_PING', sentAt: Date.now() });
+        send({ type: "PEER_PING", sentAt: Date.now() });
       }, HEARTBEAT_INTERVAL_MS);
     };
 
-    const launchPeer = (
-      nextRoomId: string,
-      iceServers: WebRtcIceServer[],
-    ) => {
+    const launchPeer = (nextRoomId: string, iceServers: WebRtcIceServer[]) => {
       if (stoppedRef.current || generationRef.current !== runId) return;
 
       const initial = createNegotiationState({
@@ -375,8 +362,8 @@ export function useRaidPeerHost({
       setState(initial);
       setChat([]);
       setRoomId(nextRoomId);
-      setStatus('initializing');
-      setTransportMode('connecting');
+      setStatus("initializing");
+      setTransportMode("connecting");
       peerRegisteredRef.current = false;
       setPeerRegistered(false);
       setError(null);
@@ -397,9 +384,9 @@ export function useRaidPeerHost({
         stoppedRef.current = true;
         startingRef.current = false;
         clearWatchdog();
-        setError('Could not initialize the live connection.');
-        setStatus('error');
-        setTransportMode('offline');
+        setError("Could not initialize the live connection.");
+        setStatus("error");
+        setTransportMode("offline");
         return;
       }
       peerRef.current = peer;
@@ -407,10 +394,10 @@ export function useRaidPeerHost({
       const syncToGuest = () => {
         const current = stateRef.current;
         if (!current) return;
-        send({ type: 'INIT_DEAL_STATE', state: current });
+        send({ type: "INIT_DEAL_STATE", state: current });
         for (const entry of chatRef.current) {
           send({
-            type: 'CHAT_MESSAGE',
+            type: "CHAT_MESSAGE",
             sender: entry.sender,
             text: entry.text,
             timestamp: entry.timestamp,
@@ -434,96 +421,96 @@ export function useRaidPeerHost({
         }
 
         connRef.current = conn;
-        setStatus('initializing');
+        setStatus("initializing");
 
-        conn.on('open', () => {
+        conn.on("open", () => {
           if (connRef.current !== conn) return;
           if (import.meta.env.DEV) {
-            console.info('[negotiation] guest connected', nextRoomId);
+            console.info("[negotiation] guest connected", nextRoomId);
           }
-          setStatus('connected');
-          setTransportMode('p2p');
+          setStatus("connected");
+          setTransportMode("p2p");
           setGuestConnected(true);
           setError(null);
           setLatencyMs(null);
           clearWatchdog();
           syncToGuest();
-          send({ type: 'PEER_PING', sentAt: Date.now() });
+          send({ type: "PEER_PING", sentAt: Date.now() });
           startHeartbeat();
         });
 
-        conn.on('data', (raw: unknown) => {
+        conn.on("data", (raw: unknown) => {
           if (connRef.current !== conn) return;
           const message = parsePeerMessage(raw);
           if (!message) return;
 
-          if (message.type === 'PEER_PING') {
-            send({ type: 'PEER_PONG', sentAt: message.sentAt });
+          if (message.type === "PEER_PING") {
+            send({ type: "PEER_PONG", sentAt: message.sentAt });
             return;
           }
-          if (message.type === 'PEER_PONG') {
+          if (message.type === "PEER_PONG") {
             setLatencyMs(Math.max(0, Date.now() - message.sentAt));
             return;
           }
-          if (message.type === 'CHAT_MESSAGE') {
+          if (message.type === "CHAT_MESSAGE") {
             appendChat({
               id: createLocalId(),
-              role: 'seller',
+              role: "seller",
               sender: message.sender,
               text: message.text,
               timestamp: message.timestamp,
             });
             return;
           }
-          if (message.type === 'SYNC_STATE') {
+          if (message.type === "SYNC_STATE") {
             // The host is the state authority; guest snapshots are never applied.
             return;
           }
 
           const current = stateRef.current;
           if (!current) return;
-          const next = applyPeerMessage(current, message, 'seller');
+          const next = applyPeerMessage(current, message, "seller");
           if (next === current) return;
 
           stateRef.current = next;
           setState(next);
-          send({ type: 'SYNC_STATE', state: next });
+          send({ type: "SYNC_STATE", state: next });
         });
 
-        conn.on('close', () => {
+        conn.on("close", () => {
           if (connRef.current !== conn) return;
           connRef.current = null;
           clearHeartbeat();
           setGuestConnected(false);
           setLatencyMs(null);
           if (!stoppedRef.current && peerRef.current === peer) {
-            setStatus('waiting');
-            setTransportMode('offline');
+            setStatus("waiting");
+            setTransportMode("offline");
           }
         });
 
-        conn.on('error', () => {
+        conn.on("error", () => {
           // `close` follows; the table simply returns to the waiting state.
         });
       };
 
-      peer.on('open', () => {
+      peer.on("open", () => {
         if (peerRef.current !== peer) return;
         peerRegisteredRef.current = true;
         setPeerRegistered(true);
-        setStatus(connRef.current?.open ? 'connected' : 'waiting');
+        setStatus(connRef.current?.open ? "connected" : "waiting");
         if (import.meta.env.DEV) {
-          console.info('[negotiation] signaling registered', nextRoomId);
+          console.info("[negotiation] signaling registered", nextRoomId);
         }
       });
 
-      peer.on('connection', handleConnection);
+      peer.on("connection", handleConnection);
 
-      peer.on('disconnected', () => {
+      peer.on("disconnected", () => {
         if (peerRef.current !== peer || stoppedRef.current) return;
         peerRegisteredRef.current = false;
         setPeerRegistered(false);
-        setStatus(connRef.current?.open ? 'connected' : 'waiting');
+        setStatus(connRef.current?.open ? "connected" : "waiting");
         clearReconnectTimer();
         reconnectTimerRef.current = setTimeout(() => {
           reconnectTimerRef.current = null;
@@ -531,26 +518,26 @@ export function useRaidPeerHost({
           try {
             peer.reconnect();
           } catch {
-            setError(describePeerError('network'));
-            setStatus('error');
-            setTransportMode('offline');
+            setError(describePeerError("network"));
+            setStatus("error");
+            setTransportMode("offline");
           }
         }, RECONNECT_DELAY_MS);
       });
 
-      peer.on('error', (err: { type?: string }) => {
+      peer.on("error", (err: { type?: string }) => {
         if (peerRef.current !== peer || stoppedRef.current) return;
         if (import.meta.env.DEV) {
-          console.warn('[negotiation] peer error', err?.type);
+          console.warn("[negotiation] peer error", err?.type);
         }
         peerRegisteredRef.current = false;
         setPeerRegistered(false);
         setError(describePeerError(err?.type));
-        setStatus('error');
-        if (!connRef.current?.open) setTransportMode('offline');
+        setStatus("error");
+        if (!connRef.current?.open) setTransportMode("offline");
       });
 
-      peer.on('close', () => {
+      peer.on("close", () => {
         if (peerRef.current !== peer) return;
         peerRef.current = null;
         connRef.current = null;
@@ -562,9 +549,9 @@ export function useRaidPeerHost({
         setGuestConnected(false);
         setLatencyMs(null);
         if (!stoppedRef.current) {
-          setError('Live session closed. Start a new table.');
-          setStatus('error');
-          setTransportMode('offline');
+          setError("Live session closed. Start a new table.");
+          setStatus("error");
+          setTransportMode("offline");
         }
       });
     };
@@ -578,8 +565,8 @@ export function useRaidPeerHost({
           startingRef.current = false;
           setBillingError(init);
           setError(init.message);
-          setStatus('error');
-          setTransportMode('offline');
+          setStatus("error");
+          setTransportMode("offline");
           return;
         }
 
@@ -599,10 +586,10 @@ export function useRaidPeerHost({
         setError(
           error instanceof Error && error.message
             ? error.message
-            : 'Could not initialize the paid live session.',
+            : "Could not initialize the paid live session.",
         );
-        setStatus('error');
-        setTransportMode('offline');
+        setStatus("error");
+        setTransportMode("offline");
       }
     };
 
@@ -621,11 +608,11 @@ export function useRaidPeerHost({
     (message: PeerMessage) => {
       const current = stateRef.current;
       if (!current) return;
-      const next = applyPeerMessage(current, message, 'trader');
+      const next = applyPeerMessage(current, message, "trader");
       if (next === current) return;
       stateRef.current = next;
       setState(next);
-      send({ type: 'SYNC_STATE', state: next });
+      send({ type: "SYNC_STATE", state: next });
     },
     [send],
   );
@@ -633,12 +620,12 @@ export function useRaidPeerHost({
   const resync = useCallback(() => {
     const current = stateRef.current;
     if (!current) return;
-    send({ type: 'SYNC_STATE', state: current });
+    send({ type: "SYNC_STATE", state: current });
   }, [send]);
 
   const toggleItem = useCallback(
     (itemId: string, selected: boolean) => {
-      applyLocal({ type: 'TOGGLE_ITEM', itemId, selected });
+      applyLocal({ type: "TOGGLE_ITEM", itemId, selected });
     },
     [applyLocal],
   );
@@ -646,7 +633,7 @@ export function useRaidPeerHost({
   const setItemsSelected = useCallback(
     (itemIds: string[], selected: boolean) => {
       if (itemIds.length === 0) return;
-      applyLocal({ type: 'TOGGLE_ITEMS', itemIds, selected });
+      applyLocal({ type: "TOGGLE_ITEMS", itemIds, selected });
     },
     [applyLocal],
   );
@@ -654,7 +641,7 @@ export function useRaidPeerHost({
   const setGlobalDiscount = useCallback(
     (discountPct: number) => {
       applyLocal({
-        type: 'SET_GLOBAL_DISCOUNT',
+        type: "SET_GLOBAL_DISCOUNT",
         discountPct: clampGlobalDiscountPct(discountPct),
       });
     },
@@ -663,7 +650,7 @@ export function useRaidPeerHost({
 
   const setItemCounter = useCallback(
     (itemId: string, counterPrice: number) => {
-      applyLocal({ type: 'SET_ITEM_COUNTER', itemId, counterPrice });
+      applyLocal({ type: "SET_ITEM_COUNTER", itemId, counterPrice });
     },
     [applyLocal],
   );
@@ -671,14 +658,14 @@ export function useRaidPeerHost({
   const setItemCounters = useCallback(
     (itemIds: string[], counterPrice: number) => {
       if (itemIds.length === 0) return;
-      applyLocal({ type: 'SET_ITEM_COUNTERS', itemIds, counterPrice });
+      applyLocal({ type: "SET_ITEM_COUNTERS", itemIds, counterPrice });
     },
     [applyLocal],
   );
 
   const acceptCounter = useCallback(
     (itemId: string) => {
-      applyLocal({ type: 'ACCEPT_COUNTER', itemId });
+      applyLocal({ type: "ACCEPT_COUNTER", itemId });
     },
     [applyLocal],
   );
@@ -686,14 +673,14 @@ export function useRaidPeerHost({
   const acceptCounters = useCallback(
     (itemIds: string[]) => {
       if (itemIds.length === 0) return;
-      applyLocal({ type: 'ACCEPT_COUNTERS', itemIds });
+      applyLocal({ type: "ACCEPT_COUNTERS", itemIds });
     },
     [applyLocal],
   );
 
   const declineCounter = useCallback(
     (itemId: string) => {
-      applyLocal({ type: 'DECLINE_COUNTER', itemId });
+      applyLocal({ type: "DECLINE_COUNTER", itemId });
     },
     [applyLocal],
   );
@@ -701,36 +688,36 @@ export function useRaidPeerHost({
   const declineCounters = useCallback(
     (itemIds: string[]) => {
       if (itemIds.length === 0) return;
-      applyLocal({ type: 'DECLINE_COUNTERS', itemIds });
+      applyLocal({ type: "DECLINE_COUNTERS", itemIds });
     },
     [applyLocal],
   );
 
   const setReady = useCallback(
     (ready: boolean) => {
-      applyLocal({ type: 'SET_READY', role: 'trader', ready });
+      applyLocal({ type: "SET_READY", role: "trader", ready });
     },
     [applyLocal],
   );
 
   const lockDeal = useCallback(() => {
-    applyLocal({ type: 'LOCK_DEAL' });
+    applyLocal({ type: "LOCK_DEAL" });
   }, [applyLocal]);
 
   const sendChat = useCallback(
     (text: string) => {
-      const trimmed = String(text || '').trim();
+      const trimmed = String(text || "").trim();
       if (!trimmed) return;
       const entry: NegotiationChatMessage = {
         id: createLocalId(),
-        role: 'trader',
-        sender: 'Trader',
+        role: "trader",
+        sender: "Trader",
         text: trimmed.slice(0, 500),
         timestamp: Date.now(),
       };
       appendChat(entry);
       send({
-        type: 'CHAT_MESSAGE',
+        type: "CHAT_MESSAGE",
         sender: entry.sender,
         text: entry.text,
         timestamp: entry.timestamp,
@@ -746,8 +733,8 @@ export function useRaidPeerHost({
 
   const linkReady = Boolean(
     shareUrl &&
-      guestToken &&
-      (peerRegistered || transportMode !== 'connecting'),
+    guestToken &&
+    (peerRegistered || transportMode !== "connecting"),
   );
 
   const sellerKey = seller ? `${seller.marketplace}:${seller.id}` : null;
