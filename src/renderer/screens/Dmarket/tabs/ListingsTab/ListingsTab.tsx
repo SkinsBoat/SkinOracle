@@ -25,6 +25,7 @@ export interface ListingsTabProps {
     targetPrice?: number,
     marketPrice?: number,
     iconUrl?: string,
+    nexusDelta?: number,
   ) => void;
   onOpenMarket: (title: string) => void;
   driftThresholdPercent?: number;

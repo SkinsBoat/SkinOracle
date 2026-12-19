@@ -41,6 +41,8 @@ export interface BuyOrdersTabProps {
     name: string,
     acceptedPrice?: number,
     currentPrice?: number,
+    iconUrl?: string,
+    nexusDelta?: number,
   ) => void;
   isSidebarExpanded: boolean;
   selectedOrdersTotal?: number;

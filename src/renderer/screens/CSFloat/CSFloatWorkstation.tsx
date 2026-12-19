@@ -130,6 +130,7 @@ export default function CSFloatWorkstation() {
   const [lookupModalItem, setLookupModalItem] = useState<{
     name: string;
     acceptedPrice?: number;
+    nexusDelta?: number;
     marketPrice?: number;
     iconUrl?: string;
     cacheItem?: any;
@@ -200,8 +201,9 @@ export default function CSFloatWorkstation() {
     acceptedPrice?: number,
     marketPrice?: number,
     iconUrl?: string,
+    nexusDelta?: number,
   ) => {
-    setLookupModalItem({ name, acceptedPrice, marketPrice, iconUrl });
+    setLookupModalItem({ name, acceptedPrice, nexusDelta, marketPrice, iconUrl });
     try {
       const cache = await window.electronAPI.marketCache.get();
       const cacheItem = cache ? cache[name] : null;
@@ -296,6 +298,7 @@ export default function CSFloatWorkstation() {
           isHyperStable: priceEntry.isHyperStable,
           currentPrice: currentPriceDollar,
           trendMomentum14d: priceEntry.trendMomentum14d,
+          nexusDelta: priceEntry.nexusDelta,
         };
       });
 
@@ -338,6 +341,7 @@ export default function CSFloatWorkstation() {
       isOverbid,
       isUnderbid,
       trendMomentum14d: analysis.trendMomentum14d,
+      nexusDelta: analysis.nexusDelta,
     };
   };
 
@@ -557,14 +561,7 @@ export default function CSFloatWorkstation() {
 
     try {
       const acceptedRes: {
-        map: Record<
-          string,
-          {
-            acceptedPrice: number;
-            supplyStabilityScore?: number;
-            trendMomentum14d?: number;
-          }
-        >;
+        map: Record<string, AcceptedPriceEntry>;
         itemCount: number;
       } = await (window.electronAPI.oracle as any).getAcceptedPrices();
 
@@ -647,8 +644,9 @@ export default function CSFloatWorkstation() {
             closenessPercent: parseFloat(((closeness - 1) * 100).toFixed(1)),
             hasExistingOrder: hasExisting,
             iconUrl: cacheItem?.icon_url,
-            trendMomentum14d: (acceptedEntry as any)?.trendMomentum14d,
+            trendMomentum14d: acceptedEntry.trendMomentum14d,
             supplyStabilityScore: sss,
+            nexusDelta: acceptedEntry.nexusDelta,
           });
         }
       }

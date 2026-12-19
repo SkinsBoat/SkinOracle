@@ -38,6 +38,7 @@ export interface InventoryItemCardProps {
     targetPrice?: number,
     marketPrice?: number,
     iconUrl?: string,
+    nexusDelta?: number,
   ) => void;
   onCreateOffer: (item: DmarketInventoryItem, price: number) => void;
   onOpenCreateModal: (item: DmarketInventoryItem) => void;

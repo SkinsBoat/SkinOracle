@@ -46,6 +46,7 @@ export interface SoCloseTabProps {
     targetPrice?: number,
     marketPrice?: number,
     iconUrl?: string,
+    nexusDelta?: number,
   ) => void;
   onOpenMarket: (title: string) => void;
 }
@@ -1081,6 +1082,7 @@ export const SoCloseTab: React.FC<SoCloseTabProps> = ({
                           item.acceptedPrice,
                           item.currentMarketPrice,
                           item.iconUrl,
+                          item.nexusDelta,
                         );
                       }}
                       className="btn btn-sm"
@@ -1260,6 +1262,7 @@ export const SoCloseTab: React.FC<SoCloseTabProps> = ({
                         item.acceptedPrice,
                         item.currentMarketPrice,
                         item.iconUrl,
+                        item.nexusDelta,
                       )
                     }
                   />

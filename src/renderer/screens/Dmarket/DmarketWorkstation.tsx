@@ -104,6 +104,7 @@ export default function DmarketWorkstation() {
   const [lookupModalItem, setLookupModalItem] = useState<{
     name: string;
     acceptedPrice?: number;
+    nexusDelta?: number;
     marketPrice?: number;
     iconUrl?: string;
     cacheItem?: any;
@@ -308,8 +309,9 @@ export default function DmarketWorkstation() {
     acceptedPrice?: number,
     marketPrice?: number,
     iconUrl?: string,
+    nexusDelta?: number,
   ) => {
-    setLookupModalItem({ name: title, acceptedPrice, marketPrice, iconUrl });
+    setLookupModalItem({ name: title, acceptedPrice, nexusDelta, marketPrice, iconUrl });
     try {
       const singleItem = await window.electronAPI.marketCache.getItem(title);
       if (singleItem) {

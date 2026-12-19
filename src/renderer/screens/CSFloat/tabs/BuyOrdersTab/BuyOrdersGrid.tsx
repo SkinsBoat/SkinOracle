@@ -32,6 +32,8 @@ export interface BuyOrdersGridProps {
     name: string,
     acceptedPrice?: number,
     currentPrice?: number,
+    iconUrl?: string,
+    nexusDelta?: number,
   ) => void;
   onUpdateQuantity: (orderId: string, newQty: number) => void;
   onResetFilter: () => void;

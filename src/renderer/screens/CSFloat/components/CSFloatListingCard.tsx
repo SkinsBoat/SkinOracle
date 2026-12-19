@@ -51,6 +51,7 @@ interface CSFloatListingCardProps {
     acceptedPrice?: number,
     currentListedPrice?: number,
     iconUrl?: string,
+    nexusDelta?: number,
   ) => void;
   wearShortcut: string;
 }

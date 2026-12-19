@@ -38,6 +38,7 @@ export interface ActiveOfferCardProps {
     targetPrice?: number,
     currentPriceDollar?: number,
     imageUrl?: string,
+    nexusDelta?: number,
   ) => void;
   onQuickUpdate: (offer: DmarketOfferItem, targetPrice: number) => void;
   onEdit: (offer: DmarketOfferItem) => void;

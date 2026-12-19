@@ -117,6 +117,7 @@ export interface WorkstationOrderAnalysis {
   isHyperStable: boolean;
   currentPrice: number;
   trendMomentum14d?: number;
+  nexusDelta?: number;
 }
 
 export type OrderAnalysis = WorkstationOrderAnalysis;
@@ -138,6 +139,7 @@ export interface SoCloseResultItem {
   iconUrl?: string;
   trendMomentum14d?: number;
   supplyStabilityScore?: number;
+  nexusDelta?: number;
 }
 
 export interface OracleBatchStartResult {

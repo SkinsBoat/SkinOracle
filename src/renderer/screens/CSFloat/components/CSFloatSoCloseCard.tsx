@@ -28,6 +28,7 @@ interface CSFloatSoCloseCardProps {
     acceptedPrice?: number,
     currentMarketPrice?: number,
     iconUrl?: string,
+    nexusDelta?: number,
   ) => void;
   wearShortcut: string;
 }
@@ -82,6 +83,7 @@ export const CSFloatSoCloseCard: React.FC<CSFloatSoCloseCardProps> = ({
                 item.acceptedPrice,
                 item.currentMarketPrice,
                 item.iconUrl,
+                item.nexusDelta,
               );
             }}
             className="btn btn-sm"

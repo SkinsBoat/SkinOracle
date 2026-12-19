@@ -76,6 +76,7 @@ export default function SoCloseWorkstationScreen() {
     setLookupModalItem({
       name: item.name,
       acceptedPrice: item.acceptedPrice,
+      nexusDelta: item.nexusDelta,
       marketPrice: item.currentMarketPrice,
       iconUrl: item.iconUrl,
       market: item.market,

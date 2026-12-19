@@ -42,6 +42,7 @@ export interface TargetCardProps {
     acceptedPrice?: number,
     marketPrice?: number,
     iconUrl?: string,
+    nexusDelta?: number,
   ) => void;
   onOpenEditModal: (
     target: DmarketTargetItem,
@@ -266,6 +267,7 @@ export const TargetCard: React.FC<TargetCardProps> = ({
               driftDetails?.acceptedPrice,
               currentPrice,
               target.attributes?.image,
+              driftDetails?.nexusDelta,
             )
           }
         />

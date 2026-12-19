@@ -5,6 +5,7 @@ export interface AcceptedPriceEntry {
   acceptedPrice: number;
   supplyStabilityScore: number;
   isHyperStable?: boolean;
+  nexusDelta?: number;
 }
 
 export interface AcceptedPricesMeta {

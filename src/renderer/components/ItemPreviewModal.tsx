@@ -1,4 +1,4 @@
-import { ExternalLink, Layers, Tag, X } from "lucide-react";
+import { ExternalLink, Layers, Tag, TrendingUp, X } from "lucide-react";
 import React from "react";
 import { getMarketDisplayName } from "../../shared/canonicalMarkets";
 import {
@@ -16,6 +16,8 @@ export interface ItemPreviewData {
   name: string;
   /** Oracle Buy Ceiling (accepted price) in USD dollars. */
   acceptedPrice?: number;
+  /** Oracle Nexus Delta adjustment in USD dollars. */
+  nexusDelta?: number;
   /** Live market price in USD dollars. */
   marketPrice?: number;
   /** Optional suggested sell price in USD dollars. */
@@ -157,6 +159,7 @@ export const ItemPreviewModal: React.FC<ItemPreviewModalProps> = ({
 
   const acceptedPrice =
     item.acceptedPrice && item.acceptedPrice > 0 ? item.acceptedPrice : null;
+  const itemNexusDelta = item.nexusDelta ?? cacheItem?.nexusDelta ?? null;
   const ceilingHeadroom =
     acceptedPrice !== null && lowestPrice !== null
       ? acceptedPrice - lowestPrice
@@ -210,6 +213,19 @@ export const ItemPreviewModal: React.FC<ItemPreviewModalProps> = ({
                   <MarketLogo marketId={marketId} size={13} />
                   {marketName}
                 </span>
+                {itemNexusDelta !== null && itemNexusDelta !== undefined && (
+                  <span
+                    style={getNexusDeltaBadgeStyle(itemNexusDelta)}
+                  >
+                    <TrendingUp size={11} />
+                    NEXUS{" "}
+                    {itemNexusDelta > 0
+                      ? `+$${itemNexusDelta.toFixed(2)}`
+                      : itemNexusDelta < 0
+                        ? `-$${Math.abs(itemNexusDelta).toFixed(2)}`
+                        : "$0.00"}
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -440,6 +456,32 @@ const MetricCard: React.FC<{
 
 function formatUsd(value: number | null | undefined): string {
   return typeof value === "number" && value > 0 ? `$${value.toFixed(2)}` : "—";
+}
+
+function getNexusDeltaBadgeStyle(delta: number): React.CSSProperties {
+  const isPos = delta > 0;
+  const isNeg = delta < 0;
+  return {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "4px",
+    backgroundColor: isPos
+      ? "rgba(16, 185, 129, 0.15)"
+      : isNeg
+        ? "rgba(239, 68, 68, 0.15)"
+        : "rgba(99, 102, 241, 0.15)",
+    color: isPos
+      ? "var(--so-success-text)"
+      : isNeg
+        ? "var(--so-danger-text)"
+        : "var(--so-primary)",
+    border: `1px solid ${isPos
+      ? "rgba(16, 185, 129, 0.3)"
+      : isNeg
+        ? "rgba(239, 68, 68, 0.3)"
+        : "rgba(99, 102, 241, 0.3)"}`,
+    fontWeight: 700,
+  };
 }
 
 function getHeadroomValueStyle(headroom: number | null): React.CSSProperties {

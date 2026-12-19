@@ -19,6 +19,7 @@ export interface TargetDriftDetails {
   isOverbid: boolean;
   isUnderbid: boolean;
   trendMomentum14d?: number;
+  nexusDelta?: number;
 }
 
 export interface TargetTabProps {
@@ -34,6 +35,7 @@ export interface TargetTabProps {
     acceptedPrice?: number,
     marketPrice?: number,
     iconUrl?: string,
+    nexusDelta?: number,
   ) => void;
   onOpenEditModal: (
     target: DmarketTargetItem,

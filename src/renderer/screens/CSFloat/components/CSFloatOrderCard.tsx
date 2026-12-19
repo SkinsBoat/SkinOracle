@@ -23,6 +23,7 @@ export interface OrderDriftDetails {
   isOverbid: boolean;
   isUnderbid: boolean;
   trendMomentum14d?: number;
+  nexusDelta?: number;
 }
 
 interface CSFloatOrderCardProps {
@@ -45,6 +46,8 @@ interface CSFloatOrderCardProps {
     name: string,
     acceptedPrice?: number,
     currentPrice?: number,
+    iconUrl?: string,
+    nexusDelta?: number,
   ) => void;
   onUpdateQuantity: (id: string, qty: number) => void;
 }
@@ -151,6 +154,8 @@ export const CSFloatOrderCard: React.FC<CSFloatOrderCardProps> = ({
                 order.market_hash_name,
                 driftDetails?.acceptedPrice,
                 currentPrice,
+                undefined,
+                driftDetails?.nexusDelta,
               );
             }}
             className="btn btn-sm"
@@ -256,6 +261,8 @@ export const CSFloatOrderCard: React.FC<CSFloatOrderCardProps> = ({
               order.market_hash_name,
               driftDetails?.acceptedPrice,
               currentPrice,
+              undefined,
+              driftDetails?.nexusDelta,
             )
           }
         />

@@ -59,6 +59,7 @@ interface SoCloseTabProps {
     acceptedPrice?: number,
     currentMarketPrice?: number,
     iconUrl?: string,
+    nexusDelta?: number,
   ) => void;
   getWearShortcut: (wearText?: string) => string;
   isSidebarExpanded: boolean;
