@@ -1,9 +1,8 @@
-import { CheckCircle2, Eye, Lock } from "lucide-react";
+import { CheckCircle2, Lock } from "lucide-react";
 import React from "react";
 import { getMarketDisplayName } from "../../../../shared/canonicalMarkets";
 import { SoCloseResultItem } from "../../../../shared/types";
 import { resolveItemImageUrl } from "../../../../shared/utils/itemImageUrl";
-import { CopyMarketHashButton } from "../../../components/CopyMarketHashButton";
 import { ExternalLinkButton } from "../../../components/ExternalLinkButton";
 import { MarketLogo } from "../../../components/MarketLogo";
 import { SkinImage } from "../../../components/SkinImage";
@@ -79,7 +78,7 @@ export const SoCloseResultRow: React.FC<SoCloseResultRowProps> = ({
         e.preventDefault();
         onContextMenu(e, item);
       }}
-      title="Click to open in market • Ctrl+Click to lock/unlock • Right-click for card actions"
+      title="Click to open in market • Right-click for card actions"
     >
       {/* Row 1: Actions (left) & Market (right) */}
       <div style={styles.cardTopRow}>
@@ -88,23 +87,6 @@ export const SoCloseResultRow: React.FC<SoCloseResultRowProps> = ({
           data-export-ignore="true"
           onClick={(e) => e.stopPropagation()}
         >
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onInspect(item);
-            }}
-            title="Inspect item details & all marketplace price breakdown"
-            className="btn btn-sm"
-            style={styles.cardInspectBtn}
-          >
-            <Eye size={13} />
-          </button>
-
-          <div onClick={(e) => e.stopPropagation()}>
-            <CopyMarketHashButton name={item.name} size={13} />
-          </div>
-
           <div
             onClick={(e) => e.stopPropagation()}
             onContextMenu={(e) => e.stopPropagation()}

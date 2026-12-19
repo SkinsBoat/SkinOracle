@@ -1,4 +1,4 @@
-import { Ban, Clock, Download, Lock, Star } from "lucide-react";
+import { Ban, Clock, Copy, Download, Eye, Lock, Star } from "lucide-react";
 import React from "react";
 import { SoCloseResultItem } from "../../../../shared/types";
 import { SnoozeOption, SNOOZE_OPTIONS } from "../hooks/useSnoozeStore";
@@ -68,6 +68,17 @@ export const SoCloseContextMenu: React.FC<SoCloseContextMenuProps> = ({
         <button
           type="button"
           role="menuitem"
+          style={styles.contextMenuItem}
+          onClick={() => {
+            onInspect(menu.item);
+            onClose();
+          }}
+        >
+          <Eye size={13} style={styles.contextMenuIcon} /> Inspect item
+        </button>
+        <button
+          type="button"
+          role="menuitem"
           style={styles.blockMenuItem}
           onClick={() => {
             onBlock(menu.item);
@@ -75,6 +86,17 @@ export const SoCloseContextMenu: React.FC<SoCloseContextMenuProps> = ({
           }}
         >
           <Ban size={13} style={styles.blockMenuIcon} /> Block skin
+        </button>
+        <button
+          type="button"
+          role="menuitem"
+          style={styles.contextMenuItem}
+          onClick={() => {
+            onCopyName(menu.item.name);
+            onClose();
+          }}
+        >
+          <Copy size={13} style={styles.contextMenuIcon} /> Copy item name
         </button>
 
         {lockedSkins.includes(
