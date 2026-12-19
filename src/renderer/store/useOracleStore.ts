@@ -113,15 +113,16 @@ export const DEFAULT_SELECTED_MARKETS: SkinsnipeMarketId[] = [
   "csmoney_p2p",
   "csgofloat",
   "dmarket",
-  "exeskins",
+  "avanmarket",
+
   "tradeitgg_store",
-  "shadowpay",
+  "buffmarket",
   // SkinLand is temporarily unavailable on Skinsnipe.
   // "skinland",
   "skinswap",
   "waxpeer",
   "skinflow",
-  "market_csgo",
+
   "lisskins",
 ];
 
@@ -170,6 +171,7 @@ interface OracleStoreState {
   cs2capScopes: MarketScopePresets<string>;
   preFilters: BuildPreFilters;
   blockedSkins: string[];
+  favoriteSkins: string[];
   selectedEngine: "standard" | "nexus";
   strategyProfile: OracleStrategyProfile;
   nexusProfile: NexusStrategyProfile;
@@ -207,6 +209,10 @@ interface OracleStoreState {
   unblockSkin: (name: string) => void;
   clearBlockedSkins: () => void;
 
+  favoriteSkin: (name: string) => void;
+  unfavoriteSkin: (name: string) => void;
+  clearFavoriteSkins: () => void;
+
   setStrategyProfile: (
     profile:
       | OracleStrategyProfile
@@ -240,6 +246,7 @@ export const useOracleStore = create<OracleStoreState>()(
       cs2capScopes: DEFAULT_CS2CAP_SCOPES,
       preFilters: DEFAULT_PRE_FILTERS,
       blockedSkins: [],
+      favoriteSkins: [],
       selectedEngine: "standard",
       strategyProfile: DEFAULT_STRATEGY_PROFILE,
       nexusProfile: DEFAULT_NEXUS_PROFILE,
@@ -422,6 +429,18 @@ export const useOracleStore = create<OracleStoreState>()(
         })),
       clearBlockedSkins: () => set({ blockedSkins: [] }),
 
+      favoriteSkin: (name) =>
+        set((state) => {
+          const trimmed = name.trim();
+          if (!trimmed || state.favoriteSkins.includes(trimmed)) return state;
+          return { favoriteSkins: [...state.favoriteSkins, trimmed] };
+        }),
+      unfavoriteSkin: (name) =>
+        set((state) => ({
+          favoriteSkins: state.favoriteSkins.filter((s) => s !== name),
+        })),
+      clearFavoriteSkins: () => set({ favoriteSkins: [] }),
+
       setStrategyProfile: (profile) =>
         set((state) => ({
           strategyProfile:
@@ -455,7 +474,7 @@ export const useOracleStore = create<OracleStoreState>()(
     }),
     {
       name: "oracle_dashboard_store",
-      version: 9,
+      version: 10,
       migrate: (persistedState: any, version: number) => {
         if (!persistedState || typeof persistedState !== "object") {
           return persistedState;
@@ -479,6 +498,11 @@ export const useOracleStore = create<OracleStoreState>()(
         // v4: initialize blocked skins list
         if (!Array.isArray(persistedState.blockedSkins)) {
           persistedState.blockedSkins = [];
+        }
+
+        // v10: initialize favorite skins list (full skin name incl. wear)
+        if (!Array.isArray(persistedState.favoriteSkins)) {
+          persistedState.favoriteSkins = [];
         }
 
         // v5: Market Scope presets. Preserve the trader's existing market

@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Settings, KeyRound, Database, Cpu, Ban, Bell, Clock, Sliders } from "lucide-react";
+import { Settings, KeyRound, Database, Cpu, Ban, Bell, Clock, Sliders, Star } from "lucide-react";
 import { ApiKeysSection } from "./components/ApiKeysSection";
 import { NotificationsSection } from "./components/NotificationsSection";
 import { DataFreshnessSection } from "./components/DataFreshnessSection";
 import { DatabaseStorageSection } from "./components/DatabaseStorageSection";
 import { SystemDiagnosticsSection } from "./components/SystemDiagnosticsSection";
 import { BlockedSkinsSection } from "./components/BlockedSkinsSection";
+import { FavoriteSkinsSection } from "./components/FavoriteSkinsSection";
 import { AdvancedToolsSection } from "./components/AdvancedToolsSection";
 import { useOracleStore } from "../../store/useOracleStore";
 
@@ -16,7 +17,12 @@ export type SettingsTabId =
   | "data-storage"
   | "diagnostics";
 
-export type SettingsSubTabId = "data-freshness" | "database" | "blocked-skins" | "advanced";
+export type SettingsSubTabId =
+  | "data-freshness"
+  | "database"
+  | "blocked-skins"
+  | "favorite-skins"
+  | "advanced";
 
 interface SettingsTab {
   id: SettingsTabId;
@@ -43,6 +49,7 @@ const SUB_TABS: SettingsSubTabId[] = [
   "data-freshness",
   "database",
   "blocked-skins",
+  "favorite-skins",
   "advanced",
 ];
 
@@ -54,6 +61,7 @@ const LEGACY_TAB_MAP: Record<
   "data-freshness": { tab: "data-storage", sub: "data-freshness" },
   database: { tab: "data-storage", sub: "database" },
   "blocked-skins": { tab: "data-storage", sub: "blocked-skins" },
+  "favorite-skins": { tab: "data-storage", sub: "favorite-skins" },
   advanced: { tab: "data-storage", sub: "advanced" },
 };
 
@@ -80,7 +88,7 @@ export default function SettingsScreen() {
   const [activeSubTab, setActiveSubTab] =
     useState<SettingsSubTabId>(initialSub);
 
-  const { blockedSkins } = useOracleStore();
+  const { blockedSkins, favoriteSkins } = useOracleStore();
 
   useEffect(() => {
     const resolved = resolveTab(searchParams.get("tab"));
@@ -147,6 +155,12 @@ export default function SettingsScreen() {
       label: "Blocked Skins",
       icon: <Ban size={14} />,
       badge: blockedSkins.length > 0 ? `${blockedSkins.length}` : undefined,
+    },
+    {
+      id: "favorite-skins",
+      label: "Favorite Skins",
+      icon: <Star size={14} />,
+      badge: favoriteSkins.length > 0 ? `${favoriteSkins.length}` : undefined,
     },
     {
       id: "advanced",
@@ -252,6 +266,7 @@ export default function SettingsScreen() {
               {activeSubTab === "data-freshness" && <DataFreshnessSection />}
               {activeSubTab === "database" && <DatabaseStorageSection />}
               {activeSubTab === "blocked-skins" && <BlockedSkinsSection />}
+              {activeSubTab === "favorite-skins" && <FavoriteSkinsSection />}
               {activeSubTab === "advanced" && <AdvancedToolsSection />}
             </div>
           </>
