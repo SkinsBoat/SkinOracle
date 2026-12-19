@@ -1,7 +1,8 @@
 import React from "react";
-import { CheckCircle2, Eye } from "lucide-react";
+import { CheckCircle2, Eye, Lock, Star } from "lucide-react";
 import { SoCloseResultItem } from "../../../../shared/types";
 import { getMarketDisplayName } from "../../../../shared/canonicalMarkets";
+import { useOracleStore } from "../../../store/useOracleStore";
 import { MarketLogo } from "../../../components/MarketLogo";
 import { CopyMarketHashButton } from "../../../components/CopyMarketHashButton";
 import { ExternalLinkButton } from "../../../components/ExternalLinkButton";
@@ -19,6 +20,9 @@ export interface SoCloseResultRowProps {
     event: React.MouseEvent<HTMLDivElement>,
     item: SoCloseResultItem,
   ) => void;
+  onLock: (item: SoCloseResultItem) => void;
+  onUnlock: (item: SoCloseResultItem) => void;
+  lockedSkins: string[];
 }
 
 /**
@@ -30,9 +34,17 @@ export const SoCloseResultRow: React.FC<SoCloseResultRowProps> = ({
   onInspect,
   onOpenMarket,
   onContextMenu,
+  onLock,
+  onUnlock,
+  lockedSkins,
 }) => {
   const isInstantProfit = item.closeness <= 1.0;
   const marketUrl = getMarketItemUrl(item.market || "csfloat", item.name);
+
+  const favoriteSkins = useOracleStore((state) => state.favoriteSkins);
+  const favoriteColor = useOracleStore((state) => state.favoriteColor);
+  const isFavorited = favoriteSkins.includes(item.name);
+  const isLocked = lockedSkins.includes(`${item.name}__${item.market || "csfloat"}`);
 
   const match = item.name.match(
     /^(.*?)(?:\s*\((Factory New|Minimal Wear|Field-Tested|Well-Worn|Battle-Scarred)\))?$/i,
@@ -46,12 +58,26 @@ export const SoCloseResultRow: React.FC<SoCloseResultRowProps> = ({
     <div
       className={`card ${isInstantProfit ? "stream-row-pulse" : ""}`}
       style={getOpportunityCardStyle(isInstantProfit, !!marketUrl)}
-      onClick={marketUrl ? () => onOpenMarket(item) : undefined}
+      onClick={(e) => {
+        if (e.ctrlKey) {
+          e.stopPropagation();
+          e.preventDefault();
+          if (isLocked) {
+            onUnlock(item);
+          } else {
+            onLock(item);
+          }
+          return;
+        }
+        if (marketUrl) {
+          onOpenMarket(item);
+        }
+      }}
       onContextMenu={(e) => {
         e.preventDefault();
         onContextMenu(e, item);
       }}
-      title="Click to open in market • Right-click for card actions"
+      title="Click to open in market • Ctrl+Click to lock/unlock • Right-click for card actions"
     >
       {/* Row 1: Actions (left) & Market (right) */}
       <div style={styles.cardTopRow}>
@@ -92,6 +118,26 @@ export const SoCloseResultRow: React.FC<SoCloseResultRowProps> = ({
               size={13}
             />
           </div>
+
+          {isLocked && (
+            <div onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onUnlock(item);
+                }}
+                title="Unlock from Card"
+                className="btn btn-sm"
+                style={{
+                  ...styles.cardInspectBtn,
+                  color: "#22d3ee",
+                }}
+              >
+                <Lock size={13} />
+              </button>
+            </div>
+          )}
         </div>
 
         <div style={styles.cardMarketInfo} onClick={(e) => e.stopPropagation()}>
@@ -143,7 +189,13 @@ export const SoCloseResultRow: React.FC<SoCloseResultRowProps> = ({
       />
 
       <div style={styles.titleWearRow}>
-        <div style={styles.cardTitle} title={item.name}>
+        <div
+          style={{
+            ...styles.cardTitle,
+            ...(isFavorited ? { color: favoriteColor } : {}),
+          }}
+          title={item.name}
+        >
           {cleanTitle}
         </div>
         {wearShortcut && <span style={styles.wearTag}>{wearShortcut}</span>}

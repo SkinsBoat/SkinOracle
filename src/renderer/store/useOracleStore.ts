@@ -172,6 +172,7 @@ interface OracleStoreState {
   preFilters: BuildPreFilters;
   blockedSkins: string[];
   favoriteSkins: string[];
+  favoriteColor: string;
   selectedEngine: "standard" | "nexus";
   strategyProfile: OracleStrategyProfile;
   nexusProfile: NexusStrategyProfile;
@@ -213,6 +214,8 @@ interface OracleStoreState {
   unfavoriteSkin: (name: string) => void;
   clearFavoriteSkins: () => void;
 
+  setFavoriteColor: (color: string) => void;
+
   setStrategyProfile: (
     profile:
       | OracleStrategyProfile
@@ -247,6 +250,7 @@ export const useOracleStore = create<OracleStoreState>()(
       preFilters: DEFAULT_PRE_FILTERS,
       blockedSkins: [],
       favoriteSkins: [],
+      favoriteColor: "#22d3ee",
       selectedEngine: "standard",
       strategyProfile: DEFAULT_STRATEGY_PROFILE,
       nexusProfile: DEFAULT_NEXUS_PROFILE,
@@ -440,6 +444,8 @@ export const useOracleStore = create<OracleStoreState>()(
           favoriteSkins: state.favoriteSkins.filter((s) => s !== name),
         })),
       clearFavoriteSkins: () => set({ favoriteSkins: [] }),
+
+      setFavoriteColor: (color) => set({ favoriteColor: color }),
 
       setStrategyProfile: (profile) =>
         set((state) => ({

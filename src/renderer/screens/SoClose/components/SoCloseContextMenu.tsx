@@ -1,7 +1,6 @@
 import React from "react";
-import { Ban, Clock, Copy, Download, ExternalLink, Eye } from "lucide-react";
+import { Ban, Clock, Download, Lock, Star } from "lucide-react";
 import { SoCloseResultItem } from "../../../../shared/types";
-import { getMarketDisplayName } from "../../../../shared/canonicalMarkets";
 import { SNOOZE_OPTIONS, SnoozeOption } from "../hooks/useSnoozeStore";
 
 export interface SoCloseContextMenuState {
@@ -20,6 +19,10 @@ export interface SoCloseContextMenuProps {
   onCopyName: (name: string) => void;
   onBlock: (item: SoCloseResultItem) => void;
   onSnooze: (item: SoCloseResultItem, durationMs: number | null) => void;
+  onFavorite: (item: SoCloseResultItem) => void;
+  onLock: (item: SoCloseResultItem) => void;
+  onUnlock: (item: SoCloseResultItem) => void;
+  lockedSkins: string[];
 }
 
 export const SoCloseContextMenu: React.FC<SoCloseContextMenuProps> = ({
@@ -31,6 +34,10 @@ export const SoCloseContextMenu: React.FC<SoCloseContextMenuProps> = ({
   onCopyName,
   onBlock,
   onSnooze,
+  onFavorite,
+  onLock,
+  onUnlock,
+  lockedSkins,
 }) => {
   return (
     <>
@@ -61,40 +68,6 @@ export const SoCloseContextMenu: React.FC<SoCloseContextMenuProps> = ({
         <button
           type="button"
           role="menuitem"
-          style={styles.contextMenuItem}
-          onClick={() => {
-            onOpenMarket(menu.item);
-            onClose();
-          }}
-        >
-          <ExternalLink size={13} style={styles.contextMenuIcon} /> Open on{" "}
-          {getMarketDisplayName(menu.item.market)}
-        </button>
-        <button
-          type="button"
-          role="menuitem"
-          style={styles.contextMenuItem}
-          onClick={() => {
-            onInspect(menu.item);
-            onClose();
-          }}
-        >
-          <Eye size={13} style={styles.contextMenuIcon} /> Inspect details
-        </button>
-        <button
-          type="button"
-          role="menuitem"
-          style={styles.contextMenuItem}
-          onClick={() => {
-            onCopyName(menu.item.name);
-            onClose();
-          }}
-        >
-          <Copy size={13} style={styles.contextMenuIcon} /> Copy item name
-        </button>
-        <button
-          type="button"
-          role="menuitem"
           style={styles.blockMenuItem}
           onClick={() => {
             onBlock(menu.item);
@@ -102,6 +75,48 @@ export const SoCloseContextMenu: React.FC<SoCloseContextMenuProps> = ({
           }}
         >
           <Ban size={13} style={styles.blockMenuIcon} /> Block skin
+        </button>
+
+        {lockedSkins.includes(`${menu.item.name}__${menu.item.market || "csfloat"}`) ? (
+          <button
+            type="button"
+            role="menuitem"
+            style={styles.lockMenuItem}
+            onClick={() => {
+              onUnlock(menu.item);
+              onClose();
+            }}
+          >
+            <Lock size={13} style={styles.lockMenuIcon} />
+            <span>Unlock</span>
+            <span style={styles.lockShortcut}>⌃Ctrl+Click</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            role="menuitem"
+            style={styles.lockMenuItem}
+            onClick={() => {
+              onLock(menu.item);
+              onClose();
+            }}
+          >
+            <Lock size={13} style={styles.lockMenuIcon} />
+            <span>Lock</span>
+            <span style={styles.lockShortcut}>⌃Ctrl+Click</span>
+          </button>
+        )}
+
+        <button
+          type="button"
+          role="menuitem"
+          style={styles.favoriteMenuItem}
+          onClick={() => {
+            onFavorite(menu.item);
+            onClose();
+          }}
+        >
+          <Star size={13} style={styles.favoriteMenuIcon} /> Add to Favorites
         </button>
 
         <div style={styles.contextMenuDivider} />
@@ -213,6 +228,59 @@ const styles: Record<string, React.CSSProperties> = {
     color: "var(--so-danger, #ef4444)",
     flexShrink: 0,
     opacity: 0.85,
+  },
+  favoriteMenuItem: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    width: "100%",
+    padding: "7px 10px",
+    border: "none",
+    borderRadius: "var(--so-radius-sm)",
+    background: "transparent",
+    color: "var(--so-primary-light, #818cf8)",
+    fontSize: "12.5px",
+    fontWeight: 600,
+    cursor: "pointer",
+    textAlign: "left",
+  },
+  favoriteMenuIcon: {
+    color: "var(--so-primary-light, #818cf8)",
+    flexShrink: 0,
+    opacity: 0.85,
+  },
+  lockMenuItem: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "8px",
+    width: "100%",
+    padding: "7px 10px",
+    border: "none",
+    borderRadius: "var(--so-radius-sm)",
+    background: "transparent",
+    color: "var(--so-warning, #f59e0b)",
+    fontSize: "12.5px",
+    fontWeight: 600,
+    cursor: "pointer",
+    textAlign: "left",
+  },
+  lockMenuIcon: {
+    color: "#22d3ee",
+    flexShrink: 0,
+    opacity: 0.85,
+  },
+  lockShortcut: {
+    fontSize: "10px",
+    fontWeight: 700,
+    color: "#22d3ee",
+    flexShrink: 0,
+    whiteSpace: "nowrap",
+    background: "rgba(34, 211, 238, 0.1)",
+    border: "1px solid rgba(34, 211, 238, 0.25)",
+    borderRadius: "4px",
+    padding: "1px 6px",
+    marginLeft: "auto",
   },
   contextMenuDivider: {
     height: "1px",

@@ -42,6 +42,11 @@ function loadConfigOpen(): boolean {
 export default function SoCloseWorkstationScreen() {
   const scanner = useSoCloseScanner();
   const blockSkin = useOracleStore((state) => state.blockSkin);
+  const favoriteSkin = useOracleStore((state) => state.favoriteSkin);
+  const favoriteSkins = useOracleStore((state) => state.favoriteSkins);
+  const favoriteColor = useOracleStore((state) => state.favoriteColor);
+  const { favoriteFilterOnly, handleToggleFavoriteFilter } = scanner;
+  const [lockedSkins, setLockedSkins] = useState<string[]>([]);
   const [lookupModalItem, setLookupModalItem] =
     useState<LookupModalItemData | null>(null);
   const [contextMenu, setContextMenu] =
@@ -124,6 +129,48 @@ export default function SoCloseWorkstationScreen() {
     });
   };
 
+  const handleAddToFavorite = (item: SoCloseResultItem) => {
+    favoriteSkin(item.name);
+    toast.success(`Added to Favorites: ${item.name}`, {
+      id: "soclose-favorite-toast",
+      duration: 2000,
+    });
+  };
+
+  const handleLockItem = (item: SoCloseResultItem) => {
+    const key = `${item.name}__${item.market || "csfloat"}`;
+    setLockedSkins((prev) => {
+      if (prev.includes(key)) return prev;
+      const next = [...prev, key];
+      toast.success(`Locked to cart: ${item.name}`, {
+        id: "soclose-lock-toast",
+        duration: 2000,
+      });
+      return next;
+    });
+  };
+
+  const handleUnlockItem = (item: SoCloseResultItem) => {
+    const key = `${item.name}__${item.market || "csfloat"}`;
+    setLockedSkins((prev) => {
+      const next = prev.filter((k) => k !== key);
+      toast.success(`Unlocked: ${item.name}`, {
+        id: "soclose-unlock-toast",
+        duration: 2000,
+      });
+      return next;
+    });
+  };
+
+  const handleUnlockAll = () => {
+    if (lockedSkins.length === 0) return;
+    setLockedSkins([]);
+    toast.success(`Unlocked ${lockedSkins.length} item(s) from cart`, {
+      id: "soclose-unlock-all-toast",
+      duration: 2000,
+    });
+  };
+
   const handleSnoozeItem = (
     item: SoCloseResultItem,
     durationMs: number | null,
@@ -160,6 +207,15 @@ export default function SoCloseWorkstationScreen() {
     scanner.soCloseResults.length > 0
       ? scanner.soCloseResults[0].closenessPercent
       : null;
+
+  // Locked items (session cart) pinned to top of results
+  const lockedResults = scanner.soCloseResults.filter((item) =>
+    lockedSkins.includes(`${item.name}__${item.market || "csfloat"}`),
+  );
+  const lockedTotalBuyPrice = lockedResults.reduce(
+    (sum, item) => sum + item.acceptedPrice,
+    0,
+  );
 
   return (
     <div style={styles.container}>
@@ -213,6 +269,8 @@ export default function SoCloseWorkstationScreen() {
           onToggle={toggleConfig}
           isScanning={scanner.isScanning}
           onScan={scanner.runUniversalSoCloseScan}
+          favoriteFilterOnly={favoriteFilterOnly}
+          onToggleFavoriteFilter={handleToggleFavoriteFilter}
         />
 
         <SoCloseResultsGrid
@@ -225,6 +283,11 @@ export default function SoCloseWorkstationScreen() {
           onScan={scanner.runUniversalSoCloseScan}
           onInspect={handleOpenLookupModal}
           onOpenMarket={openItemMarket}
+          lockedSkins={lockedSkins}
+          lockedTotalBuyPrice={lockedTotalBuyPrice}
+          onLock={handleLockItem}
+          onUnlock={handleUnlockItem}
+          onUnlockAll={handleUnlockAll}
           onContextMenu={(event, item) => {
             event.preventDefault();
             setContextMenu({
@@ -247,6 +310,10 @@ export default function SoCloseWorkstationScreen() {
           onCopyName={(name) => copyToClipboard(name, "market hash name")}
           onBlock={handleBlockItem}
           onSnooze={handleSnoozeItem}
+          onFavorite={handleAddToFavorite}
+          onLock={handleLockItem}
+          onUnlock={handleUnlockItem}
+          lockedSkins={lockedSkins}
         />
       )}
 

@@ -10,13 +10,22 @@ import {
   AlertTriangle,
   Plus,
   Info,
+  Sliders,
 } from "lucide-react";
 import { useOracleStore } from "../../../store/useOracleStore";
 import { confirmModal } from "../../../store/useConfirmStore";
 import toast from "react-hot-toast";
 
+// Dark-theme safe accent colors for favorite highlight
+export const COLOR_PRESETS: { label: string; value: string }[] = [
+  { label: "Cyan", value: "#22d3ee" },
+  { label: "Purple", value: "#a855f7" },
+  { label: "Emerald", value: "#10b981" },
+  { label: "Amber", value: "#f59e0b" },
+];
+
 export const FavoriteSkinsSection: React.FC = () => {
-  const { favoriteSkins, favoriteSkin, unfavoriteSkin, clearFavoriteSkins } =
+  const { favoriteSkins, favoriteSkin, unfavoriteSkin, clearFavoriteSkins, favoriteColor, setFavoriteColor } =
     useOracleStore();
 
   const [inputValue, setInputValue] = React.useState("");
@@ -193,7 +202,7 @@ export const FavoriteSkinsSection: React.FC = () => {
             style={getAddBtnStyle()}
           >
             <Star size={13} />
-            Favorite
+            Add to Favorites
           </button>
         </div>
 
@@ -203,6 +212,37 @@ export const FavoriteSkinsSection: React.FC = () => {
           and StatTrak™ / Souvenir prefixes are kept as-is so each entry
           matches exactly one variant.
         </p>
+      </div>
+
+      {/* ── Favorite color picker ────────────────────────────────────────── */}
+      <div style={styles.colorCard}>
+        <div style={styles.colorCardHeader}>
+          <Sliders size={15} style={styles.colorCardIcon} />
+          <span style={styles.colorCardTitle}>Favorite Highlight Color</span>
+        </div>
+        <p style={styles.colorHelp}>
+          Choose the highlight color used for favorited item names on SoClose
+          cards.
+        </p>
+        <div style={styles.colorPresets}>
+          {COLOR_PRESETS.map((preset) => (
+            <button
+              key={preset.label}
+              type="button"
+              onClick={() => setFavoriteColor(preset.value)}
+              style={getColorChipStyle(preset.value, favoriteColor === preset.value)}
+              title={preset.label}
+            />
+          ))}
+          <div style={styles.colorCustomWrap}>
+            <input
+              type="color"
+              value={favoriteColor}
+              onChange={(e) => setFavoriteColor(e.target.value)}
+              style={styles.colorCustomInput}
+            />
+          </div>
+        </div>
       </div>
 
       {/* ── Stats + action bar ──────────────────────────────────────────── */}
@@ -404,6 +444,22 @@ function getClearBtnStyle(disabled: boolean): React.CSSProperties {
     color: disabled ? "var(--so-text-muted)" : "var(--so-danger-text, #ef4444)",
     opacity: disabled ? 0.45 : 1,
     cursor: disabled ? "not-allowed" : "pointer",
+  };
+}
+
+function getColorChipStyle(color: string, active: boolean): React.CSSProperties {
+  return {
+    width: "26px",
+    height: "26px",
+    borderRadius: "50%",
+    border: active
+      ? "2px solid #ffffff"
+      : "1px solid var(--so-border-medium)",
+    backgroundColor: color,
+    cursor: "pointer",
+    flexShrink: 0,
+    boxShadow: active ? "0 0 0 2px rgba(0, 0, 0, 0.4)" : "none",
+    transition: "transform 0.1s ease, border-color 0.15s ease",
   };
 }
 
@@ -721,5 +777,54 @@ const styles: Record<string, React.CSSProperties> = {
     margin: 0,
     maxWidth: "360px",
     lineHeight: 1.5,
+  },
+  // ── Color picker ──
+  colorCard: {
+    padding: "18px 20px",
+    borderRadius: "var(--so-radius-md)",
+    backgroundColor: "var(--so-surface-panel)",
+    border: "1px solid var(--so-border-medium)",
+  },
+  colorCardHeader: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    marginBottom: "8px",
+  },
+  colorCardIcon: {
+    color: "var(--so-primary)",
+  },
+  colorCardTitle: {
+    fontSize: "13.5px",
+    fontWeight: 800,
+    color: "var(--so-text-primary)",
+  },
+  colorHelp: {
+    fontSize: "11.5px",
+    color: "var(--so-text-muted)",
+    margin: "0 0 12px 0",
+    lineHeight: 1.55,
+  },
+  colorPresets: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    flexWrap: "wrap",
+  },
+  colorCustomWrap: {
+    marginLeft: "auto",
+    display: "flex",
+    alignItems: "center",
+    gap: "6px",
+  },
+  colorCustomInput: {
+    width: "32px",
+    height: "26px",
+    border: "none",
+    borderRadius: "50%",
+    background: "none",
+    cursor: "pointer",
+    overflow: "hidden",
+    padding: 0,
   },
 };

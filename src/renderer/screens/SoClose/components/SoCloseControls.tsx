@@ -49,6 +49,8 @@ export interface SoCloseControlsProps {
   onToggle: () => void;
   isScanning: boolean;
   onScan: () => void;
+  favoriteFilterOnly: boolean;
+  onToggleFavoriteFilter: () => void;
 }
 
 /**
@@ -86,6 +88,8 @@ export const SoCloseControls: React.FC<SoCloseControlsProps> = ({
   onToggle,
   isScanning,
   onScan,
+  favoriteFilterOnly,
+  onToggleFavoriteFilter,
 }) => {
   const closenessPercent = (
     (Math.max(1.0, parseFloat(soCloseMaxCloseness) || 1.0) - 1) *
@@ -124,6 +128,12 @@ export const SoCloseControls: React.FC<SoCloseControlsProps> = ({
           <FilterChip label="Distance" value={`≤ +${closenessPercent}%`} />
           <FilterChip label="SSS" value={`≥ ${soCloseMinSssScore || "0"}`} />
           <FilterChip label="Wears" value={wearSummary} />
+          <FilterChip
+            label="Favorites Only"
+            value={favoriteFilterOnly ? "ON" : "OFF"}
+            active={favoriteFilterOnly}
+            onClick={onToggleFavoriteFilter}
+          />
         </div>
 
         <button
@@ -362,12 +372,32 @@ export const SoCloseControls: React.FC<SoCloseControlsProps> = ({
 const FilterChip: React.FC<{
   label: string;
   value: string;
-}> = ({ label, value }) => (
-  <span style={styles.filterChip}>
-    <span style={styles.filterChipLabel}>{label}</span>
-    <span style={styles.filterChipValue}>{value}</span>
-  </span>
-);
+  active?: boolean;
+  onClick?: () => void;
+}> = ({ label, value, active = false, onClick }) => {
+  const chipStyle: React.CSSProperties = {
+    ...styles.filterChip,
+    ...(active
+      ? {
+          backgroundColor: "rgba(56, 189, 248, 0.18)",
+          borderColor: "rgba(56, 189, 248, 0.5)",
+          color: "#38bdf8",
+        }
+      : {}),
+    cursor: onClick ? "pointer" : "default",
+  };
+  return (
+    <span
+      style={chipStyle}
+      onClick={onClick}
+      role="checkbox"
+      aria-checked={active}
+    >
+      <span style={styles.filterChipLabel}>{label}</span>
+      <span style={styles.filterChipValue}>{value}</span>
+    </span>
+  );
+};
 
 function getCollapsibleStyle(isOpen: boolean): React.CSSProperties {
   return {

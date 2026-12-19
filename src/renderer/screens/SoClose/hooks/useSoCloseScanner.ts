@@ -91,6 +91,7 @@ export function loadScannerParams(): PersistedScannerParams {
  */
 export function useSoCloseScanner() {
   const { selectedMarkets: buildMarkets } = useOracleStore();
+  const favoriteSkins = useOracleStore((state) => state.favoriteSkins);
   const snoozedItems = useSnoozeStore((state) => state.snoozedItems);
   const snoozeItem = useSnoozeStore((state) => state.snoozeItem);
   const unsnoozeItem = useSnoozeStore((state) => state.unsnoozeItem);
@@ -125,6 +126,7 @@ export function useSoCloseScanner() {
   const [cachedMarkets, setCachedMarkets] = useState<string[]>([]);
   const [isLoadingMarkets, setIsLoadingMarkets] = useState<boolean>(true);
   const [isRefreshingStatus, setIsRefreshingStatus] = useState(false);
+  const [favoriteFilterOnly, setFavoriteFilterOnly] = useState<boolean>(false);
 
   const [selectedFilterMarkets, setSelectedFilterMarkets] = useState<string[]>(
     () => {
@@ -413,6 +415,10 @@ export function useSoCloseScanner() {
     } catch (e) {}
   };
 
+  const handleToggleFavoriteFilter = () => {
+    setFavoriteFilterOnly((prev) => !prev);
+  };
+
   const handleToggleMarketFilter = (marketId: string) => {
     setSelectedFilterMarkets((prev) => {
       const current = prev.includes("ALL") ? [...availableMarkets] : [...prev];
@@ -583,11 +589,15 @@ export function useSoCloseScanner() {
     }
   };
 
-  // Filter Results for UI Rendering (fixed default ordering: closest to ceiling first)
+  // Filter Results for UI Rendering (closest to ceiling first)
   const processedResults = useMemo(() => {
     let list = soCloseResults.filter(
       (item) => !isSnoozeItemActive(makeSnoozeKey(item)),
     );
+
+    if (favoriteFilterOnly) {
+      list = list.filter((item) => favoriteSkins.includes(item.name));
+    }
 
     if (!isAllSelected) {
       list = list.filter((item) =>
@@ -602,6 +612,7 @@ export function useSoCloseScanner() {
     selectedFilterMarkets,
     isAllSelected,
     isSnoozeItemActive,
+    favoriteFilterOnly,
   ]);
 
   const activeSnoozeCount = useMemo(
@@ -651,6 +662,9 @@ export function useSoCloseScanner() {
     selectedCount,
     scanSummary,
     activeSnoozeCount,
+    // filters
+    favoriteFilterOnly,
+    handleToggleFavoriteFilter,
     // params
     minPrice,
     setMinPrice,
