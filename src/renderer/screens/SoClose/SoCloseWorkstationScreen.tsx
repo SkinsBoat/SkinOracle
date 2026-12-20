@@ -288,6 +288,7 @@ export default function SoCloseWorkstationScreen() {
           lockedTotalBuyPrice={lockedTotalBuyPrice}
           onLock={handleLockItem}
           onUnlock={handleUnlockItem}
+          onCopy={(item) => copyToClipboard(item.name, "market hash name")}
           onUnlockAll={handleUnlockAll}
           onContextMenu={(event, item) => {
             event.preventDefault();

@@ -1,4 +1,4 @@
-import { CheckCircle2, Lock } from "lucide-react";
+import { CheckCircle2, Copy, Lock } from "lucide-react";
 import React from "react";
 import { getMarketDisplayName } from "../../../../shared/canonicalMarkets";
 import { SoCloseResultItem } from "../../../../shared/types";
@@ -21,6 +21,7 @@ export interface SoCloseResultRowProps {
   ) => void;
   onLock: (item: SoCloseResultItem) => void;
   onUnlock: (item: SoCloseResultItem) => void;
+  onCopy: (item: SoCloseResultItem) => void;
   lockedSkins: string[];
 }
 
@@ -35,6 +36,7 @@ export const SoCloseResultRow: React.FC<SoCloseResultRowProps> = ({
   onContextMenu,
   onLock,
   onUnlock,
+  onCopy,
   lockedSkins,
 }) => {
   const isInstantProfit = item.closeness <= 1.0;
@@ -101,6 +103,27 @@ export const SoCloseResultRow: React.FC<SoCloseResultRowProps> = ({
               onOpen={() => onOpenMarket(item)}
               size={13}
             />
+          </div>
+
+          <div
+            onClick={(e) => e.stopPropagation()}
+            onContextMenu={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onCopy(item);
+              }}
+              title="Copy market hash name"
+              className="btn btn-sm"
+              style={{
+                ...styles.cardInspectBtn,
+                color: "var(--so-text-secondary)",
+              }}
+            >
+              <Copy size={13} />
+            </button>
           </div>
 
           {isLocked && (

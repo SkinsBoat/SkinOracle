@@ -23,6 +23,7 @@ export interface SoCloseResultsGridProps {
   lockedTotalBuyPrice: number;
   onLock: (item: SoCloseResultItem) => void;
   onUnlock: (item: SoCloseResultItem) => void;
+  onCopy: (item: SoCloseResultItem) => void;
   onUnlockAll: () => void;
 }
 
@@ -41,6 +42,7 @@ export const SoCloseResultsGrid: React.FC<SoCloseResultsGridProps> = ({
   lockedTotalBuyPrice,
   onLock,
   onUnlock,
+  onCopy,
   onUnlockAll,
 }) => {
   if (results.length === 0) {
@@ -146,6 +148,7 @@ export const SoCloseResultsGrid: React.FC<SoCloseResultsGridProps> = ({
               onContextMenu={onContextMenu}
               onLock={onLock}
               onUnlock={onUnlock}
+              onCopy={onCopy}
               lockedSkins={lockedSkins}
             />
           ))
