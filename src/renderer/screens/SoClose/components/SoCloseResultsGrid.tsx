@@ -62,149 +62,96 @@ export const SoCloseResultsGrid: React.FC<SoCloseResultsGridProps> = ({
   const lockedResultItems = results.filter(isLocked);
   const unlockedResultItems = results.filter((item) => !isLocked(item));
 
-  // Group locked items by market, preserving first-appearance order of markets
-  // and insertion order within each market group.
-  const lockedGroups = React.useMemo(() => {
-    const marketOrder: string[] = [];
-    const map: Record<string, SoCloseResultItem[]> = {};
-    for (const item of lockedResultItems) {
-      const m = item.market || "unknown";
-      if (!map[m]) {
-        marketOrder.push(m);
-        map[m] = [];
-      }
-      map[m].push(item);
-    }
-    return { marketOrder, map };
-  }, [lockedResultItems]);
+  // Single sorted list: locked items pinned to top, unlocked below.
+  // All cards live in the same cardsGrid — no separate containers per market.
+  // Stable `name__market` keys let React reuse DOM nodes on lock/unlock so the
+  // grid doesn't snap and you don't lose your place.
+  const sortedResults: SoCloseResultItem[] = [
+    ...lockedResultItems,
+    ...unlockedResultItems,
+  ];
 
   return (
     <div style={styles.wrapper}>
       {lockedResultItems.length > 0 && (
-        <>
-          <div style={styles.lockedSummaryCard}>
-            {/* Header Row */}
-            <div style={styles.lockedHeaderRow}>
-              <div style={styles.lockedHeaderLeft}>
-                <Lock size={13} style={styles.lockedHeaderIcon} />
-                <span style={styles.lockedHeaderTitle}>Locked</span>
-                <span className="tabular-nums" style={styles.lockedCountBadge}>
-                  {lockedResultItems.length} / {results.length}
-                </span>
-              </div>
-              <div style={styles.lockedHeaderRight}>
-                <span style={styles.lockedStatusBadge}>Active</span>
-                <button
-                  type="button"
-                  onClick={onUnlockAll}
-                  disabled={lockedResultItems.length === 0}
-                  style={styles.unlockAllBtn}
-                  title="Unlock all locked items"
-                >
-                  <span>Unlock All</span>
-                </button>
-              </div>
+        <div style={styles.lockedSummaryCard}>
+          {/* Header Row */}
+          <div style={styles.lockedHeaderRow}>
+            <div style={styles.lockedHeaderLeft}>
+              <Lock size={13} style={styles.lockedHeaderIcon} />
+              <span style={styles.lockedHeaderTitle}>Locked</span>
+              <span className="tabular-nums" style={styles.lockedCountBadge}>
+                {lockedResultItems.length} / {results.length}
+              </span>
             </div>
-
-            {/* Market Breakdown Row */}
-            <div style={styles.lockedBreakdownRow}>
-              {lockedGroups.marketOrder.map((marketId) => {
-                const items = lockedGroups.map[marketId];
-                const marketTotal = items.reduce(
-                  (sum, it) => sum + it.acceptedPrice,
-                  0,
-                );
-                return (
-                  <div key={marketId} style={styles.lockedMarketChip}>
-                    <span style={styles.lockedMarketName}>
-                      {getMarketDisplayName(marketId)}
-                    </span>
-                    <span style={styles.lockedMarketCount}>{items.length}</span>
-                    <span
-                      className="tabular-nums"
-                      style={styles.lockedMarketTotal}
-                    >
-                      ${marketTotal.toFixed(2)}
-                    </span>
-                  </div>
-                );
-              })}
-              <div style={styles.lockedMarketSpacer} />
-              <div style={styles.lockedGrandTotalChip}>
-                <span style={styles.lockedGrandTotalLabel}>
-                  Grand Total Buy Ceiling
-                </span>
-                <strong
-                  className="tabular-nums"
-                  style={styles.lockedGrandTotalValue}
-                >
-                  ${lockedTotalBuyPrice.toFixed(2)}
-                </strong>
-              </div>
+            <div style={styles.lockedHeaderRight}>
+              <span style={styles.lockedStatusBadge}>Active</span>
+              <button
+                type="button"
+                onClick={onUnlockAll}
+                disabled={lockedResultItems.length === 0}
+                style={styles.unlockAllBtn}
+                title="Unlock all locked items"
+              >
+                <span>Unlock All</span>
+              </button>
             </div>
           </div>
 
-          {/* Divider line separating locked from unlocked */}
-          <div style={styles.lockedDivider} />
-
-          {/* Locked cards grouped by market */}
-          <div style={styles.lockedCardsGrid}>
-            {lockedGroups.marketOrder.map((marketId) => {
-              const items = lockedGroups.map[marketId];
-              return (
-                <div key={marketId} style={styles.lockedMarketGroup}>
-                  <div style={styles.lockedMarketGroupHeader}>
-                    {getMarketDisplayName(marketId)}
-                    <span style={styles.lockedMarketGroupCount}>
-                      ({items.length})
-                    </span>
-                  </div>
-                  <div style={styles.lockedMarketItems}>
-                    {items.map((item, idx) => (
-                      <SoCloseResultRow
-                        key={`${item.name}-${item.market}-locked-${idx}`}
-                        item={item}
-                        index={idx}
-                        onInspect={onInspect}
-                        onOpenMarket={onOpenMarket}
-                        onContextMenu={onContextMenu}
-                        onLock={onLock}
-                        onUnlock={onUnlock}
-                        lockedSkins={lockedSkins}
-                      />
-                    ))}
-                  </div>
+          {/* Market Breakdown Row */}
+          <div style={styles.lockedBreakdownRow}>
+            {lockedResultItems.length > 0 ? (
+              <>
+                <div style={styles.lockedMarketChip}>
+                  <span style={styles.lockedMarketName}>Locked</span>
+                  <span style={styles.lockedMarketCount}>
+                    {lockedResultItems.length}
+                  </span>
+                  <span
+                    className="tabular-nums"
+                    style={styles.lockedMarketTotal}
+                  >
+                    ${lockedTotalBuyPrice.toFixed(2)}
+                  </span>
                 </div>
-              );
-            })}
+                <div style={styles.lockedMarketSpacer} />
+                <div style={styles.lockedGrandTotalChip}>
+                  <span style={styles.lockedGrandTotalLabel}>
+                    Grand Total Buy Ceiling
+                  </span>
+                  <strong
+                    className="tabular-nums"
+                    style={styles.lockedGrandTotalValue}
+                  >
+                    ${lockedTotalBuyPrice.toFixed(2)}
+                  </strong>
+                </div>
+              </>
+            ) : null}
           </div>
-        </>
+        </div>
       )}
 
-      {/* Divider line separating locked from unlocked */}
-      <div style={styles.lockedDivider} />
-
-      {/* Unlocked cards */}
-      <div style={styles.unlockedSection}>
-        {unlockedResultItems.length > 0 ? (
-          <div style={styles.cardsGrid}>
-            {unlockedResultItems.map((item, index) => (
-              <SoCloseResultRow
-                key={`${item.name}-${item.market}-unlocked-${index}`}
-                item={item}
-                index={index}
-                onInspect={onInspect}
-                onOpenMarket={onOpenMarket}
-                onContextMenu={onContextMenu}
-                onLock={onLock}
-                onUnlock={onUnlock}
-                lockedSkins={lockedSkins}
-              />
-            ))}
-          </div>
+      {/* Single main grid: all cards in one container. Locked items sorted to
+          top, unlocked below. Stable keys reuse DOM nodes on lock/unlock so the
+          grid doesn't snap and you don't lose your place. */}
+      <div style={styles.cardsGrid}>
+        {sortedResults.length > 0 ? (
+          sortedResults.map((item) => (
+            <SoCloseResultRow
+              key={`${item.name}-${item.market}`}
+              item={item}
+              onInspect={onInspect}
+              onOpenMarket={onOpenMarket}
+              onContextMenu={onContextMenu}
+              onLock={onLock}
+              onUnlock={onUnlock}
+              lockedSkins={lockedSkins}
+            />
+          ))
         ) : (
           <div style={styles.emptyUnlocked}>
-            All items are locked. Unlock an item to see more opportunities here.
+            No results. Run a scan to surface opportunities.
           </div>
         )}
       </div>
@@ -218,14 +165,9 @@ const styles: Record<string, React.CSSProperties> = {
     flexDirection: "column",
     gap: "12px",
     width: "100%",
+    transition: "opacity var(--so-duration-fast) var(--so-ease-out), transform var(--so-duration-fast) var(--so-ease-out)",
   },
   cardsGrid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))",
-    gap: "12px",
-    flex: 1,
-  },
-  lockedCardsGrid: {
     display: "grid",
     gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))",
     gap: "12px",
@@ -377,49 +319,6 @@ const styles: Record<string, React.CSSProperties> = {
     whiteSpace: "nowrap",
     transition: "all 0.15s ease",
     flexShrink: 0,
-  },
-  lockedDivider: {
-    height: "1px",
-    backgroundColor: "var(--so-border-medium)",
-    margin: "12px 0",
-    width: "100%",
-  },
-  lockedMarketGroup: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "8px",
-    gridColumn: "1 / -1",
-  },
-  lockedMarketGroupHeader: {
-    display: "flex",
-    alignItems: "center",
-    gap: "6px",
-    padding: "6px 12px",
-    backgroundColor: "rgba(34, 211, 238, 0.08)",
-    border: "1px solid rgba(34, 211, 238, 0.2)",
-    borderRadius: "var(--so-radius-sm)",
-    fontSize: "11px",
-    fontWeight: 800,
-    color: "#22d3ee",
-    textTransform: "uppercase",
-    letterSpacing: "0.4px",
-    whiteSpace: "nowrap",
-  },
-  lockedMarketGroupCount: {
-    fontSize: "10px",
-    fontWeight: 700,
-    color: "var(--so-text-muted)",
-    textTransform: "none",
-  },
-  lockedMarketItems: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))",
-    gap: "12px",
-  },
-  unlockedSection: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "8px",
   },
   emptyUnlocked: {
     padding: "24px",

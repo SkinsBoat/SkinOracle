@@ -12,7 +12,7 @@ import { getMarketItemUrl } from "../../../utils/marketUrls";
 
 export interface SoCloseResultRowProps {
   item: SoCloseResultItem;
-  index: number;
+  index?: number;
   onInspect: (item: SoCloseResultItem) => void;
   onOpenMarket: (item: SoCloseResultItem) => void;
   onContextMenu: (
@@ -237,7 +237,7 @@ function getOpportunityCardStyle(
     gap: "8px",
     position: "relative",
     cursor: hasUrl ? "pointer" : "default",
-    transition: "border-color var(--so-duration-fast) var(--so-ease-out)",
+    transition: "border-color var(--so-duration-fast) var(--so-ease-out), box-shadow var(--so-duration-fast) var(--so-ease-out), background-color var(--so-duration-fast) var(--so-ease-out)",
   };
 }
 
