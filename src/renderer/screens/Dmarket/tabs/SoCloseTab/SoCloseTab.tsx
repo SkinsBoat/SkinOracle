@@ -48,7 +48,7 @@ export interface SoCloseTabProps {
     iconUrl?: string,
     nexusDelta?: number,
   ) => void;
-  onOpenMarket: (title: string) => void;
+  onOpenMarket: (title: string, exterior?: string) => void;
 }
 
 export const SoCloseTab: React.FC<SoCloseTabProps> = ({

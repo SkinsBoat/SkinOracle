@@ -329,8 +329,8 @@ export default function DmarketWorkstation() {
   };
 
   // Open item in external DMarket marketplace
-  const handleOpenDmarketMarket = (title: string) => {
-    const url = handleDmarketReferenceLink(title);
+  const handleOpenDmarketMarket = (title: string, exterior?: string) => {
+    const url = handleDmarketReferenceLink(title, exterior);
     if (window.electronAPI?.app?.openExternal) {
       window.electronAPI.app.openExternal(url);
     } else {

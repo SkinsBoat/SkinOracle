@@ -16,7 +16,7 @@ export interface TargetHistoryViewProps {
   closedTrades: any[];
   closedLoading: boolean;
   onFetchClosedTargets: () => void;
-  onOpenMarket: (title: string) => void;
+  onOpenMarket: (title: string, exterior?: string) => void;
 }
 
 export const TargetHistoryView: React.FC<TargetHistoryViewProps> = ({

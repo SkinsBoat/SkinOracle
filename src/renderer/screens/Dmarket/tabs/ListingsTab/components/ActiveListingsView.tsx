@@ -17,7 +17,7 @@ export interface ActiveListingsViewProps {
   onToggleSelect: (id: string) => void;
   onFetchOffers: () => void;
   onResetFilters: () => void;
-  onOpenMarket: (title: string) => void;
+  onOpenMarket: (title: string, exterior?: string) => void;
   onOpenLookupModal: (
     title: string,
     targetPrice?: number,

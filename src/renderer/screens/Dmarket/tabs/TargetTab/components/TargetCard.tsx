@@ -36,8 +36,7 @@ export interface TargetCardProps {
   isSelected: boolean;
   isProcessing: boolean;
   onToggleSelect: (targetId: string) => void;
-  onOpenMarket: (title: string) => void;
-  onOpenLookupModal: (
+  onOpenMarket: (title: string, exterior?: string) => void;  onOpenLookupModal: (
     title: string,
     acceptedPrice?: number,
     marketPrice?: number,
@@ -118,7 +117,7 @@ export const TargetCard: React.FC<TargetCardProps> = ({
           <button
             onClick={(e) => {
               e.stopPropagation();
-              onOpenMarket(target.title);
+              onOpenMarket(target.title, target.attributes?.cs2?.exterior);
             }}
             className="btn btn-sm"
             style={styles.openMarketButton}

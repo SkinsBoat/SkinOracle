@@ -21,6 +21,8 @@ export function handleCsfloatReferenceLink(
 
 export function handleDmarketReferenceLink(
   name: string | undefined | null,
+  exterior?: string | null,
+  stickers?: Array<{ name?: string; image?: string }> | null,
 ): string {
   if (!name) return "https://dmarket.com/ingame-items/item-list/csgo-skins";
   const encodedTitle = encodeURIComponent(name);
@@ -36,6 +38,19 @@ export function handleDmarketReferenceLink(
   if (!isStatTrak) {
     queryParams.push("stattrak=false");
   }
+
+  // Vanilla items have no wear/exterior condition (e.g. knives and gloves).
+  // Stickers also lack wear but are their own category: only add family=vanilla
+  // when there is no exterior AND no stickers applied.
+  const wearPattern = /\(\s*(Factory New|Minimal Wear|Field-Tested|Well-Worn|Battle-Scarred|FN|MW|FT|WW|BS)\s*\)/i;
+  const hasExteriorWear = exterior != null && String(exterior).trim() !== "";
+  const hasNameWear = wearPattern.test(name);
+  const hasStickers = stickers && stickers.length > 0;
+  const isVanilla = !hasExteriorWear && !hasNameWear && !hasStickers;
+  if (isVanilla) {
+    queryParams.push("family=vanilla");
+  }
+
   queryParams.push("orderBy=price", "orderDir=asc");
 
   return `${base}?${queryParams.join("&")}`;

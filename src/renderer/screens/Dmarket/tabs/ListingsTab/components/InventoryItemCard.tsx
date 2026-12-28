@@ -32,7 +32,7 @@ export interface InventoryItemCardProps {
   isProcessing: boolean;
   isDepositing: boolean;
   onToggleSelect: (assetId: string) => void;
-  onOpenMarket: (title: string) => void;
+  onOpenMarket: (title: string, exterior?: string, stickers?: any) => void;
   onOpenLookupModal: (
     title: string,
     targetPrice?: number,
@@ -136,7 +136,11 @@ export const InventoryItemCard: React.FC<InventoryItemCardProps> = ({
           <button
             onClick={(e) => {
               e.stopPropagation();
-              onOpenMarket(title);
+              onOpenMarket(
+                title,
+                item.attributes?.cs2?.exterior,
+                item.attributes?.cs2?.stickers,
+              );
             }}
             className="btn btn-sm"
             style={{

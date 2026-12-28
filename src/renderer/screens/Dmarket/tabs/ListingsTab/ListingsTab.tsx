@@ -27,7 +27,7 @@ export interface ListingsTabProps {
     iconUrl?: string,
     nexusDelta?: number,
   ) => void;
-  onOpenMarket: (title: string) => void;
+  onOpenMarket: (title: string, exterior?: string) => void;
   driftThresholdPercent?: number;
   onRegisterLoadOracle?: (fn: () => Promise<void>) => void;
   onListingPricesLoaded?: (meta: {

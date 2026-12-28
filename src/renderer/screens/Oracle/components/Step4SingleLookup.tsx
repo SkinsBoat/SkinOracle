@@ -158,28 +158,13 @@ export const Step4SingleLookup: React.FC<Step4SingleLookupProps> = ({
 
                 <div style={styles.resultsList}>
                   {results.map((r) => {
-                    if (!r.oracle) {
-                      return (
-                        <div key={r.name} style={styles.notFoundCard}>
-                          <div style={styles.notFoundTitle}>
-                            <AlertCircle size={16} /> "{r.name}" not found in
-                            price cache.
-                          </div>
-                          <div style={styles.notFoundDesc}>
-                            Ensure you enter the full item hash name including
-                            the wear condition in parentheses (e.g. AK-47 |
-                            Redline (Field-Tested)).
-                          </div>
-                        </div>
-                      );
-                    }
-
                     const match = r.name.match(/^(.+?)\s*\(([^)]+)\)$/);
                     const cleanTitle = match ? match[1] : r.name;
                     const wear = match ? match[2] : "";
                     const imageUrl = buildSteamApisImageUrl(r.name);
 
-                    const oracle = r.oracle;
+                    const hasOracle = Boolean(r.oracle);
+                    const oracle = r.oracle || null;
                     const listings: {
                       m: string;
                       p: number;
@@ -204,7 +189,9 @@ export const Step4SingleLookup: React.FC<Step4SingleLookupProps> = ({
                       .filter((l) => l.price > 0)
                       .sort((a, b) => a.price - b.price);
 
-                    const buyTarget = oracle.finalAcceptedPrice || 0;
+                    const buyTarget = hasOracle
+                      ? Number(oracle!.finalAcceptedPrice || 0)
+                      : 0;
                     const maxQuantity = marketListings.reduce(
                       (max, m) => Math.max(max, m.quantity || 0),
                       0,
@@ -215,17 +202,20 @@ export const Step4SingleLookup: React.FC<Step4SingleLookupProps> = ({
                       .filter((p) => p > 0);
                     const hasMarketPrices =
                       itemPrices.length > 0 ||
-                      Boolean(oracle.lowestPrice && oracle.lowestPrice > 0) ||
                       Boolean(
-                        oracle.averageMarketPrice &&
-                        oracle.averageMarketPrice > 0,
+                        hasOracle && oracle!.lowestPrice && oracle!.lowestPrice > 0,
+                      ) ||
+                      Boolean(
+                        hasOracle &&
+                          oracle!.averageMarketPrice &&
+                          oracle!.averageMarketPrice > 0,
                       );
                     const suggestedListing = hasMarketPrices
                       ? calculateSuggestedListingPrice(
                           itemPrices.length > 0
                             ? itemPrices
-                            : [oracle.lowestPrice || 0],
-                          oracle.averageMarketPrice || 0,
+                            : [hasOracle ? oracle!.lowestPrice || 0 : 0],
+                          hasOracle ? oracle!.averageMarketPrice || 0 : 0,
                           listingStrategy,
                         )
                       : 0;
@@ -264,49 +254,62 @@ export const Step4SingleLookup: React.FC<Step4SingleLookupProps> = ({
                                 {wear && (
                                   <span style={styles.wearText}>({wear})</span>
                                 )}
+                                {!hasOracle && (
+                                  <span
+                                    className="badge badge-ghost"
+                                    style={styles.noOracleBadge}
+                                  >
+                                    No calculated accepted price
+                                  </span>
+                                )}
                                 {r.source === "oracle_api" && (
                                   <span className="badge badge-cyan">
                                     ORACLE API
                                   </span>
                                 )}
-                                {oracle.nexusDelta !== undefined &&
-                                  oracle.nexusDelta !== null && (
-                                    <span
-                                      className="badge"
-                                      style={getNexusDeltaBadgeStyle(
-                                        oracle.nexusDelta,
-                                      )}
-                                    >
-                                      <TrendingUp size={11} />
-                                      NEXUS{" "}
-                                      {oracle.nexusDelta > 0
-                                        ? `+$${oracle.nexusDelta.toFixed(2)}`
-                                        : oracle.nexusDelta < 0
-                                          ? `-$${Math.abs(oracle.nexusDelta).toFixed(2)}`
-                                          : "$0.00"}
-                                    </span>
-                                  )}
-                                {oracle.trendConfidence && (
+                                {hasOracle &&
+                                  oracle!.nexusDelta !== undefined &&
+                                  oracle!.nexusDelta !== null && (
+                                  <span
+                                    className="badge"
+                                    style={getNexusDeltaBadgeStyle(
+                                      oracle!.nexusDelta,
+                                    )}
+                                  >
+                                    <TrendingUp size={11} />
+                                    NEXUS{" "}
+                                    {oracle!.nexusDelta > 0
+                                      ? `+$${oracle!.nexusDelta.toFixed(2)}`
+                                      : oracle!.nexusDelta < 0
+                                        ? `-$${Math.abs(
+                                            oracle!.nexusDelta,
+                                          ).toFixed(2)}`
+                                        : "$0.00"}
+                                  </span>
+                                )}
+                                {hasOracle &&
+                                  oracle!.trendConfidence && (
                                   <span
                                     className="badge badge-ghost"
                                     style={styles.gradeBadge}
                                   >
-                                    GRADE {oracle.trendConfidence}
+                                    GRADE {oracle!.trendConfidence}
                                   </span>
                                 )}
-                                {oracle.supplyStabilityScore !== undefined && (
+                                {hasOracle &&
+                                  oracle!.supplyStabilityScore !== undefined && (
                                   <span
                                     className="badge"
                                     style={getSssBadgeStyle(
-                                      oracle.supplyStabilityScore,
+                                      oracle!.supplyStabilityScore,
                                     )}
                                     title="Supply Stability Score (SSS) measures cross-market availability, anti-monopoly supply distribution across markets (HHI), and listed stock depth relative to price bracket."
                                   >
                                     SSS:{" "}
-                                    {oracle.supplyStabilityScore.toFixed(1)}
+                                    {oracle!.supplyStabilityScore.toFixed(1)}
                                   </span>
                                 )}
-                                {oracle.isHyperStable && (
+                                {hasOracle && oracle!.isHyperStable && (
                                   <span className="badge badge-cyan">
                                     HYPER STABLE
                                   </span>
@@ -330,10 +333,25 @@ export const Step4SingleLookup: React.FC<Step4SingleLookupProps> = ({
                               <Download size={13} /> Export PNG
                             </button>
                           </div>
-                        </div>
+                          </div>
 
-                        {/* Market Metrics — reorganized into typed groups */}
-                        <div style={styles.metricGroups}>
+                          {/* Marketplace data note when no accepted price */}
+                          {!hasOracle && (
+                            <div style={styles.noOracleNotice}>
+                              <AlertCircle
+                                size={14}
+                                style={styles.noOracleIcon}
+                              />
+                              <span>
+                                No calculated buy ceiling for "{cleanTitle}"
+                                {wear ? ` (${wear})` : ""}. Showing live
+                                marketplace data from other markets below.
+                              </span>
+                            </div>
+                          )}
+
+                          {/* Market Metrics — reorganized into typed groups */}
+                          <div style={styles.metricGroups}>
                           {/* Pricing type: actionable buy-side numbers first */}
                           <div style={styles.metricGroup}>
                             <div style={styles.metricGroupLabel}>
@@ -355,10 +373,15 @@ export const Step4SingleLookup: React.FC<Step4SingleLookupProps> = ({
                                   className="tabular-nums"
                                   style={styles.metricTextValue}
                                 >
-                                  {typeof oracle.lowestPrice === "number" &&
-                                  oracle.lowestPrice > 0
-                                    ? `$${oracle.lowestPrice.toFixed(2)}`
-                                    : "—"}
+                                  {hasOracle &&
+                                  typeof oracle!.lowestPrice === "number" &&
+                                  oracle!.lowestPrice > 0
+                                    ? `$${oracle!.lowestPrice.toFixed(2)}`
+                                    : marketListings.length > 0
+                                      ? `$${marketListings[0].price.toFixed(
+                                          2,
+                                        )}`
+                                      : "—"}
                                 </div>
                               </div>
 
@@ -370,10 +393,21 @@ export const Step4SingleLookup: React.FC<Step4SingleLookupProps> = ({
                                   className="tabular-nums"
                                   style={styles.metricPrimaryValue}
                                 >
-                                  {typeof oracle.averageMarketPrice ===
-                                    "number" && oracle.averageMarketPrice > 0
-                                    ? `$${oracle.averageMarketPrice.toFixed(2)}`
-                                    : "—"}
+                                  {hasOracle &&
+                                  typeof oracle!.averageMarketPrice ===
+                                    "number" &&
+                                  oracle!.averageMarketPrice > 0
+                                    ? `$${oracle!.averageMarketPrice.toFixed(
+                                        2,
+                                      )}`
+                                    : marketListings.length > 0
+                                      ? `$${(
+                                          itemPrices.reduce(
+                                            (a, b) => a + b,
+                                            0,
+                                          ) / itemPrices.length
+                                        ).toFixed(2)}`
+                                      : "—"}
                                 </div>
                               </div>
                             </div>
@@ -441,7 +475,7 @@ export const Step4SingleLookup: React.FC<Step4SingleLookupProps> = ({
                                   style={styles.metricCyanValue}
                                 >
                                   {marketListings.length ||
-                                    oracle.marketCount ||
+                                    (hasOracle ? oracle!.marketCount : 0) ||
                                     0}{" "}
                                   Markets
                                 </div>
@@ -453,8 +487,10 @@ export const Step4SingleLookup: React.FC<Step4SingleLookupProps> = ({
                         {/* 14-Day Historical Trend Intelligence Graph */}
                         <TrendDetailedChart name={r.name} height={115} />
 
-                        {/* Centralized Buy & Listing Target Box */}
-                        <div style={styles.targetBox}>
+                        {hasOracle && (
+                          <>
+                            {/* Centralized Buy & Listing Target Box */}
+                            <div style={styles.targetBox}>
                           {/* Left Column: Target Buy Ceiling */}
                           <div>
                             <div style={styles.targetLabel}>
@@ -467,31 +503,33 @@ export const Step4SingleLookup: React.FC<Step4SingleLookupProps> = ({
                               ${buyTarget.toFixed(2)}
                             </div>
                             <div style={styles.buyCeilingDesc}>
-                              {oracle.nexusDelta !== undefined &&
-                              oracle.nexusDelta !== null ? (
+                              {oracle!.nexusDelta !== undefined &&
+                              oracle!.nexusDelta !== null ? (
                                 <span style={styles.nexusInlineMeta}>
                                   <span>
                                     Base: $
-                                    {oracle.v1Benchmark
-                                      ? oracle.v1Benchmark.toFixed(2)
+                                    {oracle!.v1Benchmark
+                                      ? oracle!.v1Benchmark.toFixed(2)
                                       : "—"}
                                   </span>
                                   <span
                                     style={getNexusDeltaTextStyle(
-                                      oracle.nexusDelta,
+                                      oracle!.nexusDelta,
                                     )}
                                   >
-                                    {oracle.nexusDelta > 0
-                                      ? `+$${oracle.nexusDelta.toFixed(2)}`
-                                      : oracle.nexusDelta < 0
-                                        ? `-$${Math.abs(oracle.nexusDelta).toFixed(2)}`
+                                    {oracle!.nexusDelta > 0
+                                      ? `+$${oracle!.nexusDelta.toFixed(2)}`
+                                      : oracle!.nexusDelta < 0
+                                        ? `-$${Math.abs(
+                                            oracle!.nexusDelta,
+                                          ).toFixed(2)}`
                                         : "$0.00"}{" "}
                                     Nexus
                                   </span>
-                                  {oracle.trendAdjustment !== undefined && (
+                                  {oracle!.trendAdjustment !== undefined && (
                                     <span style={styles.trendAdjText}>
                                       (
-                                      {(oracle.trendAdjustment * 100).toFixed(
+                                      {(oracle!.trendAdjustment * 100).toFixed(
                                         1,
                                       )}
                                       %)
@@ -519,15 +557,17 @@ export const Step4SingleLookup: React.FC<Step4SingleLookupProps> = ({
                                 ? `$${suggestedListing.toFixed(2)}`
                                 : "—"}
                             </div>
+                            </div>
                           </div>
-                        </div>
+                        </>
+                        )}
 
                         {/* Individual Market Breakdown Grid */}
                         <MarketBreakdownGrid
                           itemName={r.name}
                           listings={marketListings}
                           maxQuantity={maxQuantity}
-                          averagePrice={oracle.averageMarketPrice || 0}
+                          averagePrice={hasOracle ? oracle!.averageMarketPrice : 0}
                         />
                       </div>
                     );
@@ -964,5 +1004,25 @@ const styles: Record<string, React.CSSProperties> = {
     fontWeight: 900,
     color: "var(--so-success-text, #38bdf8)",
     marginTop: "2px",
+  },
+  noOracleBadge: {
+    fontSize: "11px",
+    fontWeight: 700,
+    color: "var(--so-warning-text, #f59e0b)",
+    marginLeft: "6px",
+  },
+  noOracleNotice: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    padding: "10px 14px",
+    marginTop: "10px",
+    borderRadius: "var(--so-radius-sm)",
+    backgroundColor: "rgba(245, 158, 11, 0.08)",
+    border: "1px solid rgba(245, 158, 11, 0.25)",
+  },
+  noOracleIcon: {
+    flexShrink: 0,
+    color: "var(--so-warning-text, #f59e0b)",
   },
 };

@@ -32,7 +32,7 @@ export interface ActiveOfferCardProps {
   isProcessing: boolean;
   cooldown?: { remainingSeconds: number; formatted: string } | null;
   onToggleSelect: (id: string) => void;
-  onOpenMarket: (title: string) => void;
+  onOpenMarket: (title: string, exterior?: string, stickers?: any) => void;
   onOpenLookupModal: (
     title: string,
     targetPrice?: number,
@@ -129,7 +129,11 @@ export const ActiveOfferCard: React.FC<ActiveOfferCardProps> = ({
           <button
             onClick={(e) => {
               e.stopPropagation();
-              onOpenMarket(offer.title);
+              onOpenMarket(
+                offer.title,
+                offer.attributes?.cs2?.exterior,
+                offer.attributes?.cs2?.stickers,
+              );
             }}
             className="btn btn-sm"
             style={{

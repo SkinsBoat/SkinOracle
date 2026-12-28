@@ -41,7 +41,7 @@ export interface TargetTabProps {
     target: DmarketTargetItem,
     analysis?: TargetAnalysis,
   ) => void;
-  onOpenMarket: (title: string) => void;
+  onOpenMarket: (title: string, exterior?: string) => void;
   driftThresholdPercent?: number;
   setDriftThresholdPercent?: React.Dispatch<React.SetStateAction<number>>;
   userBalance?: number;

@@ -51,6 +51,32 @@ describe("Market Link Generators", () => {
     );
   });
 
+  it("handleDmarketReferenceLink appends family=vanilla for items without wear", () => {
+    expect(
+      handleDmarketReferenceLink("★ Karambit | Doppler", null),
+    ).toBe(
+      "https://dmarket.com/ingame-items/item-list/csgo-skins?title=%E2%98%85%20Karambit%20%7C%20Doppler&souvenir=false&stattrak=false&family=vanilla&orderBy=price&orderDir=asc",
+    );
+    expect(
+      handleDmarketReferenceLink("★ Gut Knife", undefined),
+    ).toContain("family=vanilla");
+  });
+
+  it("handleDmarketReferenceLink omits family=vanilla when wear is present", () => {
+    expect(
+      handleDmarketReferenceLink(
+        "AK-47 | Redline (Field-Tested)",
+        "EXTERIOR_FIELD_TESTED",
+      ),
+    ).not.toContain("family=vanilla");
+  });
+
+  it("handleDmarketReferenceLink keeps existing URL shape when no exterior given", () => {
+    expect(handleDmarketReferenceLink("MAC-10 | Fade (Minimal Wear)")).toBe(
+      "https://dmarket.com/ingame-items/item-list/csgo-skins?title=MAC-10%20%7C%20Fade%20(Minimal%20Wear)&souvenir=false&stattrak=false&orderBy=price&orderDir=asc",
+    );
+  });
+ 
   it("handleWaxpeerReferenceLink creates search query link with exact search format", () => {
     expect(handleWaxpeerReferenceLink("Glock-18 | Shinobu (Factory New)")).toBe(
       "https://waxpeer.com/?game=csgo&sort=ASC&order=price&all=0&exact=0&search=Glock-18%20%7C%20Shinobu%20(Factory%20New)",
