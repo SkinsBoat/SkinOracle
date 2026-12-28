@@ -837,7 +837,7 @@ export default function OracleDashboard() {
         });
       } else {
         setResults([
-          { name: hashName, source: "not_found", oracle: null, listings: [] },
+          { name: hashName, source: "not_found", oracle: null, listings: rawListings },
         ]);
         toast.error(
           `Item "${hashName}" is not in the Calculated Accepted Prices list.`,
