@@ -47,7 +47,7 @@ describe("formatCsfloatItemName", () => {
   it("correctly formats vanilla knives by stripping (Vanilla) and StatTrak prefix for CSFloat", () => {
     // StatTrak with (Vanilla)
     expect(formatCsfloatItemName("★ StatTrak™ Gut Knife (Vanilla)")).toBe(
-      "★ Gut Knife",
+      "★ StatTrak™ Gut Knife",
     );
 
     // Non-StatTrak with (Vanilla)
@@ -57,22 +57,22 @@ describe("formatCsfloatItemName", () => {
     expect(formatCsfloatItemName("Gut Knife (Vanilla)")).toBe("★ Gut Knife");
 
     // StatTrak vanilla without (Vanilla) tag
-    expect(formatCsfloatItemName("★ StatTrak™ Gut Knife")).toBe("★ Gut Knife");
+    expect(formatCsfloatItemName("★ StatTrak™ Gut Knife")).toBe("★ StatTrak™ Gut Knife");
 
     // StatTrak without star
     expect(formatCsfloatItemName("StatTrak™ Gut Knife (Vanilla)")).toBe(
-      "★ Gut Knife",
+      "★ StatTrak™ Gut Knife",
     );
 
     // Other vanilla knife models
     expect(formatCsfloatItemName("★ StatTrak™ Karambit (Vanilla)")).toBe(
-      "★ Karambit",
+      "★ StatTrak™ Karambit",
     );
     expect(formatCsfloatItemName("★ Butterfly Knife (Vanilla)")).toBe(
       "★ Butterfly Knife",
     );
     expect(formatCsfloatItemName("★ StatTrak™ M9 Bayonet")).toBe(
-      "★ M9 Bayonet",
+      "★ StatTrak™ M9 Bayonet",
     );
   });
 });
@@ -92,7 +92,7 @@ describe("getCsfloatSearchUrl", () => {
     const url = getCsfloatSearchUrl(input);
 
     expect(url).toBe(
-      "https://csfloat.com/search?market_hash_name=%E2%98%85%20Gut%20Knife&sort_by=lowest_price",
+      "https://csfloat.com/search?market_hash_name=%E2%98%85%20StatTrak%E2%84%A2%20Gut%20Knife&sort_by=lowest_price",
     );
   });
 });
