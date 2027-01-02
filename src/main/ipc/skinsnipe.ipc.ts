@@ -106,6 +106,7 @@ type SkinsnipeProgressPayload = {
   status: "fetching" | "waiting" | "completed" | "aborted" | "error";
   sleepRemaining?: number;
   marketCounts: Record<string, number>;
+  failedMarkets?: Array<{ market: string; error: string; statusCode: number | null }>;
 };
 
 function broadcastSkinsnipeProgress(payload: SkinsnipeProgressPayload) {
@@ -304,6 +305,7 @@ async function mergeAndBuild(
       status,
       sleepRemaining,
       marketCounts: getMarketCounts(mergedCache),
+      failedMarkets: failedMarkets.map((f) => ({ ...f })),
     });
   };
 

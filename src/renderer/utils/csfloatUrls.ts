@@ -55,7 +55,10 @@ export function formatCsfloatItemName(name: string | undefined | null): string {
   const hasFinish = base.includes("|");
 
   if (isKnife && !hasFinish) {
-    // Vanilla knife on CSFloat is always indexed simply as "★ <Knife Name>"
+    // Vanilla knife on CSFloat is always indexed as "★ <Knife Name>" or "★ StatTrak™ <Knife Name>"
+    if (hasStatTrak) {
+      return `★ StatTrak™ ${base}`.replace(/\s+/g, " ").trim();
+    }
     return `★ ${base}`.replace(/\s+/g, " ").trim();
   }
 

@@ -257,6 +257,50 @@ export const Step1MarketCache: React.FC<Step1MarketCacheProps> = ({
     notifyOnCacheComplete,
   ]);
 
+  // Debug: surface provider/scan errors to the console for diagnostics.
+  useEffect(() => {
+    if (!fetchProgress) return;
+    const status = fetchProgress.status;
+    const criticalError = fetchProgress.criticalError;
+    const errorCount = fetchProgress.errorCount;
+    const lastError = fetchProgress.lastError;
+    if (
+      status === "error" ||
+      criticalError ||
+      (typeof errorCount === "number" && errorCount > 0) ||
+      lastError
+    ) {
+      const failedMarkets = fetchProgress?.failedMarkets;
+      const lastFailed = Array.isArray(failedMarkets)
+        ? failedMarkets[failedMarkets.length - 1]
+        : null;
+      const reason =
+        (typeof criticalError === "string" && criticalError) ||
+        (typeof lastError === "string" && lastError) ||
+        (typeof fetchProgress?.message === "string" && fetchProgress.message) ||
+        (typeof fetchProgress?.error === "string" && fetchProgress.error) ||
+        (typeof lastFailed?.error === "string" && lastFailed.error) ||
+        (fetchProgress?.error && String(fetchProgress.error)) ||
+        "unknown error";
+      console.error(
+        `[Step1MarketCache] provider/scan error: ${reason}`,
+        {
+          pricingProvider,
+          status,
+          currentMarket: fetchProgress?.currentMarket,
+          currentMarketIndex: fetchProgress?.currentMarketIndex,
+          totalMarkets: fetchProgress?.totalMarkets,
+          completedMarkets: fetchProgress?.completedMarkets,
+          errorCount,
+          criticalError,
+          lastError,
+          failedMarkets,
+          fetchProgress,
+        },
+      );
+    }
+  }, [fetchProgress, pricingProvider]);
+
   // Auto-refresh timer mirror: surface a static badge while collapsed (no
   // live countdown — it is distracting in the header).
   const autoRefreshStatus = useAutoRefreshStore((s) => s.status);
