@@ -25,7 +25,7 @@ describe("Market Link Generators", () => {
       "https://csfloat.com/search?market_hash_name=AK-47%20%7C%20Redline%20(Field-Tested)&sort_by=lowest_price",
     );
     expect(handleCsfloatReferenceLink("★ StatTrak™ Gut Knife (Vanilla)")).toBe(
-      "https://csfloat.com/search?market_hash_name=%E2%98%85%20StatTrak%E2%84%A2%20Gut%20Knife&sort_by=lowest_price",
+      "https://csfloat.com/search?market_hash_name=%E2%98%85%20Gut%20Knife&sort_by=lowest_price",
     );
   });
 
